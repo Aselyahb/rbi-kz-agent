@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Хранилище агента Regional Banking Intelligence KZ v2.2.
+"""Хранилище агента Regional Banking Intelligence KZ v3.0 (дашборд 3.0: разделы, регионы, история).
 
 Скрипт запускает агент (плановая задача Claude Code). Менеджеру его открывать не нужно.
 Он отвечает за то, что нельзя доверять памяти модели:
@@ -29,6 +29,10 @@ STATUS = P("data", "state", "status.json")
 LOG = P("data", "state", "run_log.csv")
 LATEST = P("data", "latest.json")
 PREVIOUS = P("data", "previous.json")
+REGIONS_REF = P("config", "regions.json")
+GEO = P("dashboard", "geo", "kz_regions.geojson")
+SCHEMA = "3.0"
+HISTORY_LIMIT = 4000  # строк каждой таблицы, передаваемых в дашборд (CSV-история не обрезается)
 LOCK_TTL_HOURS = 3
 TZ = dt.timezone(dt.timedelta(hours=5))  # Казахстан, UTC+5
 
@@ -231,6 +235,207 @@ def region():
     return ""
 
 
+
+# ---------- классификация данных для дашборда ----------
+OFFICIAL_DOMAINS = (
+    "stat.gov.kz", "nationalbank.kz", "finreg.kz", "kase.kz", "data.egov.kz", "egov.kz", "gov.kz", "adilet.zan.kz",
+    "zan.kz", "akorda.kz", "primeminister.kz", "parlam.kz", "imf.org", "worldbank.org", "ebrd.com", "adb.org",
+    "eabr.org", "aifc.kz", "kdb.kz", "baiterek.gov.kz", "damu.kz", "kazakhexport.kz", "invest.gov.kz",
+    # официальные сайты банков — первоисточник по условиям собственных продуктов
+    "halykbank.kz", "bcc.kz", "kaspi.kz", "fortebank.com", "jusan.kz", "freedombank.kz", "bankffin.kz", "homecredit.kz",
+    "berekebank.kz", "otbasybank.kz", "eubank.kz", "shinhan.kz", "alataucitybank.kz", "vtb.kz", "bankrbk.kz",
+    "altynbank.kz", "nurbank.kz", "kzi.kz", "citibank.kz", "hcsbk.kz", "atfbank.kz", "sberbank.kz",
+)
+# Пометки агента о том, что сообщение не подтверждено официальным источником
+UNVERIFIED_MARKS = ("в пересказе", "не подтвержд", "в ограничениях", "не открылась", "не удалось открыть", "по данным сми",
+                    "по сообщениям сми", "неофициальн")
+EVIDENCE = ("official", "media", "unverified")
+KINDS = ("index", "growth", "rate", "level")
+
+
+def domain(url):
+    m = re.match(r"https?://([^/\s]+)", str(url or "").strip())
+    return m.group(1).lower().split(":")[0] if m else ""
+
+
+def is_official(url):
+    d = domain(url)
+    return bool(d) and any(d == x or d.endswith("." + x) for x in OFFICIAL_DOMAINS)
+
+
+def event_evidence(text, url):
+    """official — первоисточник (госорган, регулятор, статистика, сайт банка); media — сообщение СМИ;
+    unverified — сообщение, которое агент сам пометил как неподтверждённое."""
+    t = norm(text)
+    if any(m in t for m in UNVERIFIED_MARKS):
+        return "unverified"
+    first = URL_RE.search(str(url or ""))
+    return "official" if first and is_official(first.group(0)) else "media"
+
+
+def indicator_kind(i):
+    """index — индекс в % к базе (104,2 = +4,2%); growth — уже темп прироста, %; rate — уровень в % (ставка,
+    инфляция, безработица; изменения в п.п.); level — абсолютная величина (изменения в %)."""
+    k = i.get("kind")
+    if k in KINDS:
+        return k
+    name, unit = norm(i.get("name")), norm(i.get("unit"))
+    if "г/г" in unit or name.startswith("рост") or name.startswith("прирост"):
+        return "growth"
+    if unit.startswith("%") and ("индекс" in name or "ифо" in name):
+        return "index"
+    if unit.startswith("%"):
+        return "rate"
+    return "level"
+
+
+MONTHS = ["январ", "феврал", "март", "апрел", "ма", "июн", "июл", "август", "сентябр", "октябр", "ноябр", "декабр"]
+MONTHS_SHORT = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"]
+
+
+def _month(word):
+    w = word.lower()
+    for k, m in enumerate(MONTHS):
+        if k == 4 and not (w.startswith("май") or w.startswith("мая") or w.startswith("мае")):
+            continue
+        if w.startswith(m):
+            return k + 1
+    for k, m in enumerate(MONTHS_SHORT):
+        if w.startswith(m):
+            return k + 1
+    return 0
+
+
+def period_info(s):
+    """Отчётный период -> (дата конца периода ГГГГ-ММ-ДД или "", тип периода).
+    Типы: date (на дату / решение), month, quarter, cum<N> (январь–месяц N, нарастающим итогом), year, other."""
+    s = str(s or "").strip()
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", s)
+    if m:
+        return m.group(1), "date"
+    m = re.search(r"\b([IV]+|[1-4])\s*(?:кв\.?|квартал)\w*\s*(\d{4})", s)
+    if m:
+        g = m.group(1)
+        q = int(g) if g.isdigit() else {"I": 1, "II": 2, "III": 3, "IV": 4}.get(g, 0)
+        if q:
+            return _end(int(m.group(2)), q * 3), "quarter"
+    m = re.search(r"январ\w*\s*[–—-]\s*([а-яё]+)\.?\s*(\d{4})", s, re.I) or re.search(r"янв\.?\s*[–—-]\s*([а-яё]+)\.?\s*(\d{4})", s, re.I)
+    if m and _month(m.group(1)):
+        n = _month(m.group(1))
+        return _end(int(m.group(2)), n), "cum%d" % n
+    m = re.match(r"^([а-яё]+)\s+(\d{4})$", s, re.I)
+    if m and _month(m.group(1)):
+        return _end(int(m.group(2)), _month(m.group(1))), "month"
+    m = re.match(r"^(\d{4})(?:\s*г(?:од)?\.?)?$", s)
+    if m:
+        return m.group(1) + "-12-31", "year"
+    return "", "other"
+
+
+def _end(y, mth):
+    nxt = dt.date(y + (mth == 12), mth % 12 + 1, 1)
+    return (nxt - dt.timedelta(days=1)).isoformat()
+
+
+def regions_ref():
+    return (rjson(REGIONS_REF) or {}).get("regions", [])
+
+
+def match_region(level, ref=None):
+    """Значение колонки «Уровень (регион/РК)» -> id региона из config/regions.json ("" — РК или не распознано)."""
+    v = norm(level).replace("г.", "").replace("город", "").strip()
+    if not v or v in ("рк", "республика казахстан", "казахстан"):
+        return ""
+    for r in ref if ref is not None else regions_ref():
+        names = [r["name"], r.get("short", "")] + r.get("aliases", [])
+        for n in names:
+            n2 = norm(n).replace("г.", "").replace("город", "").strip()
+            if n2 and (v == n2 or v == n2 + " область" or v == n2 + " обл." or v == n2 + " обл"):
+                return r["id"]
+    return ""
+
+
+def num(v):
+    try:
+        return float(str(v).replace(" ", "").replace(" ", "").replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+
+
+def history_payload():
+    """Компактная копия накопленной истории для графиков дашборда (CSV-файлы не меняются)."""
+    ref = regions_ref()
+    out = {}
+    _, rows = read_table("pokazateli")
+    pk = []
+    for r in rows[-HISTORY_LIMIT:]:
+        pe, pt = period_info(r.get("Отчётный период"))
+        pk.append({"d": r.get("Дата исследования", ""), "n": r.get("Показатель", ""), "v": r.get("Значение", ""),
+                   "x": num(r.get("Значение")), "u": r.get("Единица", ""), "p": r.get("Отчётный период", ""),
+                   "pe": pe, "pt": pt, "lvl": r.get("Уровень (регион/РК)", ""),
+                   "reg": match_region(r.get("Уровень (регион/РК)"), ref), "src": r.get("Источник", ""),
+                   "url": r.get("Ссылка", ""), "pub": r.get("Дата публикации", ""),
+                   "note": r.get("Пометка (новый период / пересмотр)", ""), "run": r.get("run_id", "")})
+    out["pokazateli"] = pk
+    _, rows = read_table("early_warning")
+    out["early_warning"] = [{"d": r.get("Дата исследования", ""), "n": r.get("Индикатор", ""), "v": r.get("Значение", ""),
+                             "p": r.get("Отчётный период", ""), "s": r.get("Статус", ""), "url": r.get("Ссылка", ""),
+                             "run": r.get("run_id", "")} for r in rows[-HISTORY_LIMIT:]]
+    _, rows = read_table("radar")
+    out["radar"] = [{"d": r.get("Дата исследования", ""), "n": r.get("Возможность", ""), "sig": r.get("Сигнал", ""),
+                     "st": r.get("Статус проекта", ""), "a": r.get("A", ""), "b": r.get("B", ""), "c": r.get("C", ""),
+                     "conf": r.get("Уверенность", ""), "urls": URL_RE.findall(r.get("Ссылки", "")),
+                     "run": r.get("run_id", "")} for r in rows[-HISTORY_LIMIT:]]
+    _, rows = read_table("konkurenty")
+    out["konkurenty"] = [{"d": r.get("Дата проверки", ""), "bank": r.get("Банк", ""), "prod": r.get("Продукт", ""),
+                          "rate": r.get("Номинальная ставка", ""), "apr": r.get("ГЭСВ", ""), "fees": r.get("Комиссии", ""),
+                          "term": r.get("Срок", ""), "sum": r.get("Сумма", ""), "coll": r.get("Залог", ""),
+                          "lim": r.get("Ограничения", ""), "req": r.get("Требования к клиенту", ""),
+                          "url": r.get("Ссылка", ""), "run": r.get("run_id", "")} for r in rows[-HISTORY_LIMIT:]]
+    _, rows = read_table("sobytiya")
+    ev = []
+    for r in rows[-HISTORY_LIMIT:]:
+        src = r.get("Источники (все ссылки)", "")
+        ev.append({"key": r.get("Ключ события (дата | объект | тип)", ""), "date": r.get("Дата первой публикации", ""),
+                   "obj": r.get("Объект", ""), "etype": r.get("Тип события", ""), "rub": r.get("Рубрика", ""),
+                   "title": r.get("Описание", ""), "type": r.get("Тип (возможность/риск/нейтрально)", ""),
+                   "sig": r.get("Значимость", ""), "urls": URL_RE.findall(src),
+                   "evidence": event_evidence(r.get("Описание", ""), src), "run": r.get("run_id", "")})
+    out["sobytiya"] = ev
+    _, rows = read_table("issledovaniya")
+    out["issledovaniya"] = [{"d": r.get("Дата", ""), "per": r.get("Период анализа", ""), "mod": r.get("Модули", ""),
+                             "facts": r.get("Включено фактов (все ✅)", ""), "gaps": r.get("Вынесено в ограничения", ""),
+                             "sum": r.get("Главные выводы (кратко)", ""), "file": r.get("Файл отчёта", ""),
+                             "run": r.get("run_id", "")} for r in rows[-HISTORY_LIMIT:]]
+    runs = []
+    if os.path.exists(LOG):
+        with open(LOG, encoding="utf-8-sig", newline="") as f:
+            runs = list(csv.DictReader(f))
+    out["runs"] = [{"run": r.get("run_id", ""), "task": r.get("задача", ""), "start": r.get("начало", ""),
+                    "end": r.get("окончание", ""), "res": r.get("результат", ""), "added": r.get("добавлено строк", ""),
+                    "dups": r.get("дублей пропущено", ""), "rej": r.get("отклонено строк", ""),
+                    "msg": r.get("сообщение", "")} for r in runs[-200:]]
+    return out
+
+
+def enrich(data):
+    """Готовит данные для шаблона: не меняет latest.json, только копию для страницы."""
+    data = json.loads(json.dumps(data))
+    for i in data.get("indicators", []):
+        i["kind"] = indicator_kind(i)
+    for e in data.get("events", []) or []:
+        if e.get("evidence") not in EVIDENCE:
+            e["evidence"] = event_evidence(e.get("title", ""), e.get("url", ""))
+    data["regions_ref"] = regions_ref()
+    data["history"] = history_payload()
+    prev = rjson(PREVIOUS)
+    data["previous"] = {"run_id": prev.get("run_id", ""), "updated": prev.get("updated", ""),
+                        "indicators": [{k: x.get(k) for k in ("name", "value", "unit", "period")}
+                                       for x in prev.get("indicators", [])]} if prev else None
+    data["schema"] = SCHEMA
+    return data
+
+
 # ---------- команды ----------
 def cmd_start(a, g):
     g.pull()
@@ -338,6 +543,27 @@ def validate_snapshot(s):
     for e in s.get("events", []) or []:
         if not URL_RE.search(str(e.get("url", ""))):
             probs.append(f"у события «{e.get('title')}» нет ссылки")
+    for i in s.get("indicators", []):
+        if i.get("kind") is not None and i.get("kind") not in KINDS:
+            probs.append(f"у показателя «{i.get('name')}» неизвестный kind (index|growth|rate|level)")
+    for e in s.get("events", []) or []:
+        ev = e.get("evidence")
+        if ev is not None and ev not in EVIDENCE:
+            probs.append(f"у события «{e.get('title')}» неизвестный evidence (official|media|unverified)")
+        if ev == "official" and not is_official(e.get("url")):
+            probs.append(f"событие «{e.get('title')}» помечено official, но ссылка не на официальный источник")
+    if s.get("regions") is not None:
+        if not isinstance(s.get("regions"), list):
+            probs.append("regions должен быть списком")
+        else:
+            ids = {r["id"] for r in regions_ref()}
+            for r in s["regions"]:
+                if r.get("id") not in ids:
+                    probs.append(f"регион «{r.get('id')}» не найден в config/regions.json")
+                for i in r.get("indicators", []) or []:
+                    if i.get("status") != "verified" or not URL_RE.search(str(i.get("url", ""))) \
+                            or not isinstance(i.get("value"), (int, float)):
+                        probs.append(f"регион {r.get('id')}: показатель «{i.get('name')}» не подтверждён, без ссылки или не число")
     for o in s.get("opportunities", []):
         for c in "abc":
             if not (isinstance(o.get(c), int) and 1 <= o[c] <= 5):
@@ -357,7 +583,13 @@ def changes(prev, cur):
         elif p.get("period") == i.get("period") and p.get("value") != i.get("value"):
             out.append(f"Пересмотр: {i['name']} за {i.get('period')}: {p.get('value')} → {i['value']}")
         elif p.get("period") != i.get("period"):
-            out.append(f"Новый период: {i['name']}: {p.get('value')} ({p.get('period')}) → {i['value']} ({i.get('period')})")
+            d = ""
+            if isinstance(p.get("value"), (int, float)) and isinstance(i.get("value"), (int, float)):
+                if indicator_kind(i) in ("rate", "growth"):
+                    d = ", " + f"{i['value'] - p['value']:+.2f}".replace(".", ",") + " п.п."
+                elif indicator_kind(i) == "level" and p["value"]:
+                    d = f", {(i['value'] - p['value']) / abs(p['value']) * 100:+.1f}%".replace(".", ",")
+            out.append(f"Новый период: {i['name']}: {p.get('value')} ({p.get('period')}) → {i['value']} ({i.get('period')}){d}")
     pw = {w["indicator"]: w.get("level") for w in prev.get("warnings", [])}
     names = {"green": "🟢", "yellow": "🟡", "red": "🔴", "na": "⚪"}
     for w in cur.get("warnings", []):
@@ -438,13 +670,18 @@ def cmd_commit(a, g):
             pi = {i["name"]: i for i in (prev or {}).get("indicators", [])}
             for i in snap.get("indicators", []):
                 p = pi.get(i["name"])
-                if i.get("change_pct") is None and p and p.get("period") != i.get("period") \
-                        and isinstance(p.get("value"), (int, float)) and p["value"] != 0:
+                if i.get("change_pct") is None and i.get("prev_value") is None and p \
+                        and p.get("period") != i.get("period") and isinstance(p.get("value"), (int, float)):
                     i["prev_value"], i["prev_period"] = p["value"], p.get("period", "")
-                    i["change_pct"] = round((i["value"] - p["value"]) / abs(p["value"]) * 100, 2)
+                    if indicator_kind(i) == "level" and p["value"] != 0:
+                        i["change_pct"] = round((i["value"] - p["value"]) / abs(p["value"]) * 100, 2)
+                    # для ставок, индексов и темпов изменение — в п.п.; шаблон считает его из prev_value
             snap["changes"] = changes(prev, snap)
             if prev:
                 wjson(PREVIOUS, prev)
+        for e in snap.get("events", []) or []:
+            if e.get("evidence") not in EVIDENCE:
+                e["evidence"] = event_evidence(e.get("title", ""), e.get("url", ""))
         snap["updated"] = iso(t)
         snap["run_id"] = a.run
         wjson(LATEST, snap)
@@ -528,11 +765,18 @@ def build_dashboard():
                              "gaps": [], "changes": [], "events": []}
     st = status()
     data["status"] = {k: st.get(k, "") for k in ("last_success", "last_attempt", "last_result", "last_error",
-                                                  "consecutive_failures")}
+                                                  "consecutive_failures", "runs_total", "dashboard_url",
+                                                  "last_rejected")}
+    data = enrich(data)
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     start, end = "/*DATA-START*/", "/*DATA-END*/"
     i, j = tpl.index(start), tpl.index(end)
     html = tpl[:i + len(start)] + "\nconst DATA = " + blob + ";\n" + tpl[j:]
+    gs, ge = "/*GEO-START*/", "/*GEO-END*/"
+    if gs in html and ge in html:
+        geo = open(GEO, encoding="utf-8").read().strip() if os.path.exists(GEO) else "null"
+        i, j = html.index(gs), html.index(ge)
+        html = html[:i + len(gs)] + "\nconst GEO = " + geo.replace("</", "<\\/") + ";\n" + html[j:]
     os.makedirs(P("dashboard", "build"), exist_ok=True)
     with open(P("dashboard", "build", "index.html"), "w", encoding="utf-8") as f:
         f.write(html)

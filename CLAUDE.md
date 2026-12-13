@@ -1,4 +1,4 @@
-# Regional Banking Intelligence Agent KZ — версия 2.2 (автономный режим)
+# Regional Banking Intelligence Agent KZ — версия 3.0 (автономный режим, дашборд 3.0)
 
 Этот файл — главные инструкции агента. Claude Code читает его автоматически в каждом запуске плановой задачи.
 При расхождении с навыками или текстом задачи действуют правила этого файла.
@@ -55,9 +55,14 @@
 8. Итог сессии — коротко: что собрано, сколько строк добавлено, сколько дублей пропущено, что отклонено, ссылка на дашборд.
 
 ## ЗАДАЧИ
-- `weekly` — полное исследование. Порядок: Regional Pulse → Opportunity Radar → Early Warning → Competitor Intelligence →
-  Source Verification (проход 1) → Management Action Plan 30/60/90 → Source Verification (проход 2, обязательно) →
-  Executive Dashboard (snapshot.json) → строки истории → report.md.
+- `weekly` — полное исследование. Порядок: Regional Pulse (страна и регионы) → Opportunity Radar → Early Warning →
+  Competitor Intelligence → Source Verification (проход 1) → Management Action Plan 30/60/90 →
+  Source Verification (проход 2, обязательно) → Executive Dashboard (snapshot.json) → строки истории → report.md.
+  Регионы: 17 областей и 3 города республиканского значения из `config/regions.json`. Собирай региональные значения
+  из таблиц, где все регионы опубликованы в одном файле (stat.gov.kz, nationalbank.kz) — так дешевле и сопоставимо.
+  Каждое региональное значение — строка `pokazateli` с «Уровень (регион/РК)» = название региона из `config/regions.json`
+  и элемент `regions` в snapshot.json. Нет опубликованных данных по региону — регион не заполняй (на панели будет
+  «данные ещё не собраны»). Никогда не подставляй значения по РК вместо региональных.
 - `monitoring` — Automated Monitoring: события по 5 рубрикам с `collect_since` (или за 7 дней) и проверка изменений
   тарифов конкурентов. snapshot.json = копия `data/latest.json`, в которой обновлены только `events` (последние 20 событий,
   новые сверху) и, если изменились проверенные условия, `competitors`. Поля `changes`, `updated`, `run_id`, `status`
@@ -85,7 +90,33 @@ opportunities[{title,signal,url,status,segment,products,a,b,c(целые 1–5),
 competitors[{category,bank,condition,url,checked}], actions[{horizon:30|60|90,action,signal_id,segment,kpi,priority}],
 gaps[строки], events[{date,title,type,significance,url}].
 В indicators — только подтверждённые (✅) значения. Всё остальное — в gaps с причиной.
-Если change_pct не указан, скрипт сам посчитает его к прошлому исследованию.
+Если change_pct не указан, скрипт сам посчитает его к прошлому исследованию (для ставок и индексов — в п.п. из prev_value).
+
+Необязательные поля дашборда 3.0 (заполняй, когда знаешь; без них панель выводит значения сама):
+- indicators: `kind` — index (индекс в %, 104,2 = рост на 4,2%) | growth (уже темп прироста, %) | rate (уровень в %:
+  ставка, инфляция, безработица; изменения в п.п.) | level (абсолютная величина; изменения в %);
+  `base` — база индекса («к III кварталу 2025»); `note` — методологическое пояснение источника;
+  `meaning`, `why`, `decision` — что означает, почему важно банку [ВЫВОД], какое решение рассмотреть [РЕКОМЕНДАЦИЯ].
+  Сравнение «за год», «за месяц» и «с прошлого исследования» не смешивай: prev_value/prev_period — база самого показателя.
+- warnings: `id` (W1, W2… как в плане действий), `nature` — economic | methodology (смена учёта, а не экономическое
+  ухудшение; например, переход ИП в режим самозанятых).
+- opportunities: `id` (R1…), `kind` — project (подтверждённый инвестпроект) | trend (отраслевая тенденция) | hypothesis,
+  `region` (если возможность региональная).
+- actions: `why` (зачем), `expected` (ожидаемый качественный результат; без выдуманных чисел, доходов и внутренних целей).
+- events: `evidence` — official (первоисточник) | media (сообщение СМИ) | unverified (не подтверждено). Скрипт ставит его
+  по ссылке сам; official со ссылкой на СМИ отклоняется. Цифра, вынесенная в gaps, не может быть событием official.
+- competitors: раздельные поля `rate`, `apr` (ГЭСВ), `fees`, `term`, `amount`, `collateral`, `restrictions`, `requirements`
+  (если не указаны — панель берёт их из `konkurenty.csv` по ссылке).
+- summary: [{label: ФАКТ|ВЫВОД|ГИПОТЕЗА|РЕКОМЕНДАЦИЯ, text}] — управленческое резюме из 4–7 пунктов.
+- regions: [{id (из config/regions.json), indicators[как indicators, status "verified"], industries[{name,signal,url}],
+  risks[{indicator,value,period,level,url}], recommendations[{text,basis}]}].
+Monitoring копирует latest.json целиком: все эти поля сохраняются.
+
+## ДАШБОРД 3.0
+Дизайн и логика — `dashboard/template.html` (11 разделов, карта `dashboard/geo/kz_regions.geojson`, © OpenStreetMap, ODbL).
+Скрипт при каждом запуске вставляет данные и историю в этот шаблон, поэтому дизайн сохраняется сам. Не меняй шаблон
+во время плановых задач. Проверки: `python3 -m unittest discover -s tests` и `node tests/ui_test.js`.
+Резервная копия прошлой версии — `dashboard/archive/`.
 
 ═══ БЛОК 0. ФИЛЬТР ЗАКРЫТЫХ ДАННЫХ И БЕЗОПАСНОСТЬ ═══
 0.1. Используй только открытый интернет (веб-поиск и открытие страниц) и файлы этого репозитория.

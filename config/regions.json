@@ -1,0 +1,209 @@
+{
+ "_описание": "Справочник 20 регионов РК (17 областей и 3 города республиканского значения, после реформы 2022 г.). kato — первые 2 цифры кода КАТО (как в региональных таблицах stat.gov.kz). osm_relation — отношение OpenStreetMap, из которого взяты границы для карты. aliases — варианты написания для сопоставления колонки «Уровень (регион/РК)».",
+ "regions": [
+  {
+   "id": "abai",
+   "name": "Абайская область",
+   "short": "Абайская",
+   "kind": "oblast",
+   "kato": "10",
+   "osm_relation": 14243026,
+   "aliases": [
+    "Абай",
+    "область Абай"
+   ]
+  },
+  {
+   "id": "akmola",
+   "name": "Акмолинская область",
+   "short": "Акмолинская",
+   "kind": "oblast",
+   "kato": "11",
+   "osm_relation": 215743,
+   "aliases": []
+  },
+  {
+   "id": "aktobe",
+   "name": "Актюбинская область",
+   "short": "Актюбинская",
+   "kind": "oblast",
+   "kato": "15",
+   "osm_relation": 215683,
+   "aliases": []
+  },
+  {
+   "id": "almaty-obl",
+   "name": "Алматинская область",
+   "short": "Алматинская",
+   "kind": "oblast",
+   "kato": "19",
+   "osm_relation": 215718,
+   "aliases": []
+  },
+  {
+   "id": "atyrau",
+   "name": "Атырауская область",
+   "short": "Атырауская",
+   "kind": "oblast",
+   "kato": "23",
+   "osm_relation": 214834,
+   "aliases": []
+  },
+  {
+   "id": "zko",
+   "name": "Западно-Казахстанская область",
+   "short": "Западно-Казахстанская",
+   "kind": "oblast",
+   "kato": "27",
+   "osm_relation": 215441,
+   "aliases": [
+    "ЗКО"
+   ]
+  },
+  {
+   "id": "zhambyl",
+   "name": "Жамбылская область",
+   "short": "Жамбылская",
+   "kind": "oblast",
+   "kato": "31",
+   "osm_relation": 215722,
+   "aliases": []
+  },
+  {
+   "id": "zhetisu",
+   "name": "Жетысуская область",
+   "short": "Жетысуская",
+   "kind": "oblast",
+   "kato": "33",
+   "osm_relation": 14312169,
+   "aliases": [
+    "Жетысу",
+    "область Жетісу"
+   ]
+  },
+  {
+   "id": "karaganda",
+   "name": "Карагандинская область",
+   "short": "Карагандинская",
+   "kind": "oblast",
+   "kato": "35",
+   "osm_relation": 215776,
+   "aliases": []
+  },
+  {
+   "id": "kostanay",
+   "name": "Костанайская область",
+   "short": "Костанайская",
+   "kind": "oblast",
+   "kato": "39",
+   "osm_relation": 1288730,
+   "aliases": []
+  },
+  {
+   "id": "kyzylorda",
+   "name": "Кызылординская область",
+   "short": "Кызылординская",
+   "kind": "oblast",
+   "kato": "43",
+   "osm_relation": 215727,
+   "aliases": []
+  },
+  {
+   "id": "mangystau",
+   "name": "Мангистауская область",
+   "short": "Мангистауская",
+   "kind": "oblast",
+   "kato": "47",
+   "osm_relation": 215686,
+   "aliases": []
+  },
+  {
+   "id": "pavlodar",
+   "name": "Павлодарская область",
+   "short": "Павлодарская",
+   "kind": "oblast",
+   "kato": "55",
+   "osm_relation": 215772,
+   "aliases": []
+  },
+  {
+   "id": "sko",
+   "name": "Северо-Казахстанская область",
+   "short": "Северо-Казахстанская",
+   "kind": "oblast",
+   "kato": "59",
+   "osm_relation": 215760,
+   "aliases": [
+    "СКО"
+   ]
+  },
+  {
+   "id": "turkestan",
+   "name": "Туркестанская область",
+   "short": "Туркестанская",
+   "kind": "oblast",
+   "kato": "61",
+   "osm_relation": 215739,
+   "aliases": []
+  },
+  {
+   "id": "ulytau",
+   "name": "Улытауская область",
+   "short": "Улытауская",
+   "kind": "oblast",
+   "kato": "62",
+   "osm_relation": 14312737,
+   "aliases": [
+    "Улытау",
+    "область Ұлытау"
+   ]
+  },
+  {
+   "id": "vko",
+   "name": "Восточно-Казахстанская область",
+   "short": "Восточно-Казахстанская",
+   "kind": "oblast",
+   "kato": "63",
+   "osm_relation": 215699,
+   "aliases": [
+    "ВКО"
+   ]
+  },
+  {
+   "id": "astana",
+   "name": "Астана",
+   "short": "Астана",
+   "kind": "city",
+   "kato": "71",
+   "osm_relation": 3087155,
+   "aliases": [
+    "г. Астана",
+    "город Астана"
+   ]
+  },
+  {
+   "id": "almaty",
+   "name": "Алматы",
+   "short": "Алматы",
+   "kind": "city",
+   "kato": "75",
+   "osm_relation": 2465058,
+   "aliases": [
+    "г. Алматы",
+    "город Алматы"
+   ]
+  },
+  {
+   "id": "shymkent",
+   "name": "Шымкент",
+   "short": "Шымкент",
+   "kind": "city",
+   "kato": "79",
+   "osm_relation": 3389772,
+   "aliases": [
+    "г. Шымкент",
+    "город Шымкент"
+   ]
+  }
+ ]
+}
