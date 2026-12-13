@@ -1,6 +1,6 @@
 {
  "last_success": "",
- "last_attempt": "2026-12-13T22:26:11+05:00",
+ "last_attempt": "2026-12-13T22:31:33+05:00",
  "last_result": "ошибка",
  "last_error": "нет доступа к открытию страниц источников: сетевые настройки облачной среды блокируют stat.gov.kz, nationalbank.kz, kapital.kz, bes.media (HTTP 403); веб-поиск работает, но без открытия страниц факты нельзя подтвердить",
  "consecutive_failures": 1,
