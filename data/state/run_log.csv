@@ -9,3 +9,4 @@
 20261217-083745-monitoring,monitoring,2026-12-17T08:37:45+05:00,,начат,,,,,
 20261217-083745-monitoring,monitoring,2026-12-17T08:37:45+05:00,2026-12-17T08:40:59+05:00,успех,"{""pokazateli"": 0, ""early_warning"": 0, ""radar"": 0, ""konkurenty"": 0, ""sobytiya"": 9, ""issledovaniya"": 1}",0,0,"pokazateli:00515b86a1dc68db,early_warning:a57f6f669bbead53,radar:ead4c68ee0f23075,konkurenty:2365bbbb4f3da5e1,sobytiya:1a39a448ebe3a197,issledovaniya:72e12cb8c78d1a21",
 20261217-083745-monitoring,,,2026-12-17T08:41:12+05:00,предупреждение,,,,,"дашборд-артефакт не обновлён: по ссылке по-прежнему опубликована версия 3.0 из ветки claude/dreamy-johnson-n9gk6p, не влитой в main; сборка из main (шаблон 2.x) откатила бы новый дизайн. Данные запуска сохранены в истории и data/latest.json; после слияния ветки 3.0 следующий запуск обновит артефакт"
+20261221-071026-weekly,weekly,2026-12-21T07:10:26+05:00,,начат,,,,,
