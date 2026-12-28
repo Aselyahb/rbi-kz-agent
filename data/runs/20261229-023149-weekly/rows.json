@@ -1,0 +1,18 @@
+{
+ "pokazateli": [],
+ "early_warning": [],
+ "radar": [],
+ "konkurenty": [],
+ "sobytiya": [],
+ "issledovaniya": [
+  {
+   "Дата": "2026-12-29",
+   "Период анализа": "последние опубликованные данные на 29.12.2026; новые события по 28.12.2026",
+   "Модули": "Работодатели (24); Source Verification; Regional Pulse, Radar, Early Warning, Competitor Intelligence, Action Plan — перенос и выборочная перепроверка; Executive Dashboard",
+   "Включено фактов (все ✅)": 41,
+   "Вынесено в ограничения": 24,
+   "Главные выводы (кратко)": "Разобраны 24 работодателя, в очереди 379; новые зацепки GARANTI EXPORT и КазГПЗ; показатели без изменений",
+   "Файл отчёта": "data/runs/20261229-023149-weekly/report.md"
+  }
+ ]
+}
