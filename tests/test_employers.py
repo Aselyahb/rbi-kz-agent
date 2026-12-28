@@ -19,6 +19,27 @@ class EmployerTests(unittest.TestCase):
         self.assertEqual(queue['pending'], 25)
         self.assertEqual(len(queue['items']), 20)
 
+    def test_queue_all_and_verified_size_priority(self):
+        companies = [dict(bin=f'{n:012}', name=str(n), evidence=[dict(url='https://example.org/')]) for n in range(25)]
+        state = dict(day='2026-12-29', companies=companies)
+        item = dict(bin=companies[-1]['bin'], employee_count=800, size_source_url='https://example.org/')
+        queue = analysis_queue(state, dict(items=[item]))
+        self.assertEqual(len(queue['items']), 25)
+        self.assertEqual(queue['items'][0]['bin'], item['bin'])
+        item['size_source_url'] = 'https://unrelated.org/'
+        self.assertIsNone(next(v for v in analysis_queue(state, dict(items=[item]))['items'] if v['bin'] == item['bin'])['employee_count'])
+
+    def test_research_sources_published_with_valid_base_evidence(self):
+        state = dict(day='2026-12-29', companies=[dict(bin='123456789012', evidence=[dict(url='https://example.org/')])])
+        item = dict(bin='123456789012', analyzed_at=state['day'], evidence_urls=['https://example.org/'],
+                    hypothesis='h', proposal='p', reason='r', opening='o', next_step='n',
+                    research_sources=[dict(url='https://company.kz/news', title='Новость', checked=state['day'], claim='Открыт филиал'),
+                                      dict(url='http://localhost/', title='x', checked='x', claim='x')],
+                    employee_count=800, size_source_url='https://company.kz/news')
+        result = reviewed_analysis(state, dict(items=[item]))[item['bin']]
+        self.assertEqual(len(result['research_sources']), 1)
+        self.assertEqual(result['employee_count'], 800)
+
     def test_registry_details_allowlist_and_bin(self):
         page = '''<table><tr><th>БИН участника</th><td>123456789012</td></tr>
         <tr><th>E-Mail:</th><td>office@example.kz</td></tr>

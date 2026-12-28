@@ -504,6 +504,7 @@ function companyDialogContent(c,kind,review){
     </section>
     <section class="plan-panel" role="tabpanel" id="plan-panel-sources" aria-labelledby="plan-tab-sources" hidden>
       <h3>Сигналы компании</h3>${signals.length?'<ul>'+signals.map(v=>'<li>'+link(v.url,v.text)+' · '+esc(v.published||v.checked||'дата неизвестна')+'</li>').join('')+'</ul>':'<p>Свежих сигналов нет.</p>'}
+      <h3>Найдено при исследовании Claude</h3>${review?.research_sources?.length?'<ul>'+review.research_sources.map(v=>'<li>'+link(v.url,v.title)+' · '+esc(v.checked)+'<br>'+esc(v.claim)+'</li>').join('')+'</ul>':'<p>Дополнительные источники пока не указаны.</p>'}
       <h3>Источники</h3>${evidence.length?'<ul>'+evidence.map(e=>'<li>'+link(e.url,e.source)+' · проверено '+esc(e.checked)+'</li>').join('')+'</ul>':'<p>Источники не указаны.</p>'}
     </section>
     <p class="plan-foot">Интерес компании, численность и условия подключения требуют подтверждения.</p>`;

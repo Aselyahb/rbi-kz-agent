@@ -264,8 +264,21 @@ def employer_fingerprint(company):
     return hashlib.sha256(json.dumps(material, ensure_ascii=False, sort_keys=True).encode('utf8')).hexdigest()
 
 
-def analysis_queue(state, document, limit=20):
-    """Return a bounded, resumable queue for the scheduled Claude agent."""
+def public_research_url(url):
+    if not isinstance(url, str) or len(url) > 1500:
+        return False
+    try:
+        parts = urlsplit(url)
+        host = (parts.hostname or '').lower()
+        return (parts.scheme == 'https' and not parts.username and not parts.password
+                and '.' in host and not host.replace('.', '').isdigit()
+                and not host.endswith(('.local', '.localhost', '.internal')))
+    except ValueError:
+        return False
+
+
+def analysis_queue(state, document, limit=None):
+    """Return all pending employers, with known larger employers first."""
     saved = {i.get('bin'): i for i in document.get('items', []) if isinstance(i, dict)}
     valid = reviewed_analysis(state, document)
     pending = []
@@ -280,12 +293,22 @@ def analysis_queue(state, document, limit=20):
             age = 999
         if item.get('fingerprint') == fingerprint and 0 <= age <= 30 and company['bin'] in valid:
             continue
+        count = item.get('employee_count')
+        size_url = item.get('size_source_url')
+        size_refs = {e.get('url') for e in company.get('evidence', [])}
+        research = item.get('research_sources')
+        if isinstance(research, list):
+            size_refs.update(v['url'] for v in research if isinstance(v, dict) and public_research_url(v.get('url')))
+        count = count if type(count) is int and count > 0 and public_research_url(size_url) and size_url in size_refs else None
         reason = 'нет анализа' if not item else 'обновить анализ'
         ready = score(company, state['day'])['ready']
-        pending.append((not ready, bool(item), company['bin'], dict(bin=company['bin'], fingerprint=fingerprint, reason=reason)))
-    pending.sort(key=lambda p: p[:3])
+        # Unknown size remains eligible for research. No inferred headcount from a company name.
+        priority = 0 if count is not None and count >= 250 else 1 if count is None else 2
+        pending.append((priority, -(count or 0), bool(item), not ready, company['bin'],
+                        dict(bin=company['bin'], fingerprint=fingerprint, reason=reason, employee_count=count)))
+    pending.sort(key=lambda p: p[:5])
     return dict(day=state.get('day'), pending=len(pending), total=len(state.get('companies', [])),
-                items=[p[3] for p in pending[:limit]])
+                items=[p[5] for p in (pending if limit is None else pending[:limit])])
 
 
 def reviewed_analysis(state, document):
@@ -325,6 +348,18 @@ def reviewed_analysis(state, document):
             for v in objections
         ):
             result[item['bin']]['objections'] = [{k: v[k] for k in ('objection', 'response')} for v in objections]
+        sources = item.get('research_sources', [])
+        if isinstance(sources, list):
+            result[item['bin']]['research_sources'] = [
+                {k: v[k] for k in ('url', 'title', 'checked', 'claim')}
+                for v in sources[:10] if isinstance(v, dict) and public_research_url(v.get('url'))
+                and all(isinstance(v.get(k), str) and 0 < len(v[k]) <= 500 for k in ('title', 'checked', 'claim'))
+            ]
+        count = item.get('employee_count')
+        size_url = item.get('size_source_url')
+        refs = urls | {v['url'] for v in result[item['bin']].get('research_sources', [])}
+        if type(count) is int and count > 0 and public_research_url(size_url) and size_url in refs:
+            result[item['bin']].update(employee_count=count, size_source_url=size_url)
         if item.get('fingerprint'):
             result[item['bin']]['fingerprint'] = item['fingerprint']
     return result
