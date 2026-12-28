@@ -147,7 +147,7 @@ section{margin-top:16px}
 .metric strong{font-size:24px;line-height:1.2}
 .metric small{font-size:13px;color:var(--muted)}
 .metric .src{margin-top:auto}
-.morning ol{padding-left:20px}.morning li::marker{color:var(--acc);font-weight:700}
+.morning .lead{align-self:start}.lead-brief{display:grid;gap:12px;margin:16px 0}.lead-brief div{line-height:1.5;overflow-wrap:anywhere}.lead-brief b{display:block;color:#adf4e1;font-size:13px;margin-bottom:2px}.lead-brief span{font-size:16px}.lead-brief a{font-size:inherit}.morning ol{padding-left:20px}.morning li::marker{color:var(--acc);font-weight:700}
 @media(max-width:1250px){.featured{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}}
 @media(max-width:980px){.morning{grid-template-columns:1fr}}
 @media(max-width:520px){.featured{grid-template-columns:repeat(2,minmax(0,1fr))}.featured .metric{padding:12px}.metric:last-child:nth-child(odd){grid-column:1/-1}.metric strong{font-size:20px}}
@@ -414,8 +414,18 @@ function render(){
       link(e.url,e.field+' · '+e.kind),e.after?esc(e.before.join(', ')+' → '+e.after.join(', ')):'')).join('');
     const bankCount=(market.banks||[]).filter(b=>b.status==='Каталог найден').length;
     const report=reports[0], body=report?.body||'';
-    const mainPoint=body.match(/^(?:- )?\[РЕКОМЕНДАЦИЯ\]\s*(?:Главное:\s*)?(.+)$/mi)?.[1]||
-      body.match(/^(?:- )?\[ВЫВОД\]\s*(.+)$/mi)?.[1];
+    const summarySection=body.split(/^##\s+2[.\s]/m)[0];
+    const cleanLine=t=>String(t||'').replace(/^\s*[-*]\s*/,'').replace(/\[(?:ФАКТ|ВЫВОД|РЕКОМЕНДАЦИЯ|ГИПОТЕЗА)\]\s*/g,'').replaceAll('**','').trim();
+    const conclusion=cleanLine(summarySection.match(/^\s*[-*]?\s*\[ВЫВОД\]\s*(.+)$/mi)?.[1]);
+    const bestOpportunity=[...D.opportunities].sort((a,b)=>(b.a+b.b+b.c)-(a.a+a.b+a.c))[0];
+    const topRisk=[...D.warnings].filter(w=>['red','yellow'].includes(w.level)).sort((a,b)=>Number(b.level==='red')-Number(a.level==='red'))[0];
+    const nextAction=actions.find(a=>!/внутренн|своего филиала|клиентской баз/i.test(a.action+' '+a.kpi));
+    const briefRows=[
+      ['Вывод',conclusion||'В кратком резюме отдельный вывод не указан.'],
+      ['Возможность',bestOpportunity?bestOpportunity.title:'Недостаточно данных для оценки.'],
+      ['Риск',topRisk?topRisk.indicator+' · '+topRisk.value+' ('+topRisk.period+')':'Повышенные риски в текущих данных не отмечены.'],
+      ['Первый шаг',nextAction?nextAction.action:'Действие на 30 дней не определено.']
+    ].map(([label,value])=>`<div><b>${esc(label)}</b><span>${inline(cleanLine(value),true)}</span></div>`.join('');
     const selected=[/базовая ставка/i,/годовая инфляция/i,/кредиты банковского сектора/i,/кредиты малому/i,/депозиты резидентов/i]
       .map(rx=>D.indicators.find(i=>rx.test(i.name))).filter(Boolean);
     const metrics=selected.map(i=>{
@@ -427,7 +437,7 @@ function render(){
     const tasks=steps.map(a=>`<li><b>${esc(a.segment)}</b> · ${esc(a.action)}</li>`).join('');
     return `<div class="morning">
       <section class="card lead"><div class="brief-label">Главный вывод Claude · ${report?esc(reportDate(report)):'нет отчёта'}</div>
-        <p>${mainPoint?inline(mainPoint.replaceAll('**','').replace(/^./,letter=>letter.toUpperCase()),true):'В последнем исследовании нет отдельного заключения.'}</p>
+        <div class="lead-brief">${briefRows}</div>
         <a class="jump" href="#reports">Открыть исследование →</a></section>
       <section class="card"><h2>Что изменилось сегодня</h2><div class="muted">${date(today)} · предварительные данные</div>
         ${changesToday}<a class="jump" href="#daily">Ежедневный обзор →</a></section></div>
