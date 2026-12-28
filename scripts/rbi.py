@@ -588,6 +588,10 @@ def build_dashboard():
             offer["segment"] = "Розница" if "розничн" in offer["category"].lower() else "Бизнес" if any(
                 word in offer["category"].lower() for word in ("бизнес", "для ип", "мсб", "овердрафт малому")) else "Не указан"
     data["market"] = rjson(P("data", "daily", "market.json"), {})
+    data["employers"] = rjson(P("data", "employers", "latest.json"), {}) or {}
+    from collectors.employers import reviewed_analysis
+    data["employers"]["analysis"] = reviewed_analysis(
+        data["employers"], rjson(P("data", "employers", "analysis.json"), {}) or {})
     data["reports"] = []
     for report in sorted(Path(P("data", "runs")).glob("*-weekly/report.md"), reverse=True):
         snapshot = report.with_name("snapshot.json")
@@ -669,6 +673,7 @@ def main():
     sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("daily", help="Собрать предварительные открытые данные без Claude и Git")
     sp.add_parser("market", help="Сверить реестр и публичные страницы банков")
+    sp.add_parser("employers", help="Собрать открытые сведения о работодателях")
     s = sp.add_parser("start"); s.add_argument("--task", required=True, choices=["weekly", "monitoring", "manual"])
     s = sp.add_parser("commit"); s.add_argument("--run", required=True)
     s = sp.add_parser("fail"); s.add_argument("--run", required=True); s.add_argument("--reason", required=True)
@@ -681,6 +686,9 @@ def main():
         from collectors.market import run
         run(ROOT, now().date().isoformat())
         return
+    if a.cmd == "employers":
+        from collectors.employers import run
+        sys.exit(run(ROOT, now().date().isoformat()))
     if a.cmd == "daily":
         from collectors.daily import run
         sys.exit(run(ROOT, region(), now().date().isoformat()))
