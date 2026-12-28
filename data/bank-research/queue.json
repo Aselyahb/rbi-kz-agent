@@ -18,30 +18,15 @@
    "last_verified": null
   },
   {
-   "bank": "Altyn Bank",
-   "legal": "АО \"Altyn Bank\" (ДБ China Citic Bank Corporation Limited)",
+   "bank": "Bank RBK",
+   "legal": "АО \"Банк \"Bank RBK\"",
    "domains": [
-    "altynbank.kz"
+    "bankrbk.kz"
    ],
    "observations": [
     {
-     "url": "https://altynbank.kz/ru/business/kredity",
-     "reason": "Не удалось проверить сертификат TLS",
-     "day": "2026-12-29"
-    }
-   ],
-   "last_verified": null
-  },
-  {
-   "bank": "Bereke Bank",
-   "legal": "АО \"Bereke Bank\" (ДБ Lesha Bank LLC (Public))",
-   "domains": [
-    "berekebank.kz"
-   ],
-   "observations": [
-    {
-     "url": "https://berekebank.kz/ru/small_business/credits/classic",
-     "reason": "ГЭСВ не найдена в тексте продукта",
+     "url": "https://bankrbk.kz/ru",
+     "reason": "Страница кредита МСБ не найдена",
      "day": "2026-12-29"
     }
    ],
@@ -123,15 +108,30 @@
    "last_verified": null
   },
   {
-   "bank": "Bank RBK",
-   "legal": "АО \"Банк \"Bank RBK\"",
+   "bank": "Altyn Bank",
+   "legal": "АО \"Altyn Bank\" (ДБ China Citic Bank Corporation Limited)",
    "domains": [
-    "bankrbk.kz"
+    "altynbank.kz"
    ],
    "observations": [
     {
-     "url": "https://bankrbk.kz/ru",
-     "reason": "Страница кредита МСБ не найдена",
+     "url": "https://altynbank.kz/ru/business/kredity",
+     "reason": "Не удалось проверить сертификат TLS",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": "2026-12-29"
+  },
+  {
+   "bank": "Bereke Bank",
+   "legal": "АО \"Bereke Bank\" (ДБ Lesha Bank LLC (Public))",
+   "domains": [
+    "berekebank.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://berekebank.kz/ru/small_business/credits/classic",
+     "reason": "ГЭСВ не найдена в тексте продукта",
      "day": "2026-12-29"
     }
    ],
