@@ -6,7 +6,6 @@
 <title>RBI KZ · Региональный обзор</title>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1b2230;--muted:#5d6676;--line:#e2e5ea;--acc:#0b6e6e;--up:#1e7b34;--down:#b3261e;--warn:#a86400;--na:#8a919c}
-@media (prefers-color-scheme:dark){:root{--bg:#13161b;--card:#1b1f26;--ink:#e7e9ec;--muted:#9aa2ae;--line:#2b313a;--acc:#4fc3c3;--up:#7bd88f;--down:#ff8a80;--warn:#f2b84b;--na:#6b7280}}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 .wrap{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}
 nav{position:sticky;top:0;height:100dvh;overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:20px 12px}
@@ -151,18 +150,18 @@ section{margin-top:16px}
 @media(max-width:1250px){.featured{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}}
 @media(max-width:980px){.morning{grid-template-columns:1fr}}
 @media(max-width:520px){.featured{grid-template-columns:repeat(2,minmax(0,1fr))}.featured .metric{padding:12px}.metric:last-child:nth-child(odd){grid-column:1/-1}.metric strong{font-size:20px}}
-/* Halyk-inspired palette, with readable light and dark surfaces. */
-:root{color-scheme:light;--bg:#f1f3f2;--card:#fff;--ink:#142820;--muted:#52645d;--line:#dce5df;--acc:#006b50;--up:#18783b;--down:#b32632;--warn:#865900;--na:#82948a;--deep:#00563f;--lime:#f8ec26;--soft:#e5f3eb}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10221c;--card:#183028;--ink:#edf6ef;--muted:#afc5b8;--line:#315044;--acc:#78dca3;--up:#80dfa1;--down:#ff999e;--warn:#f7ce73;--na:#749384;--deep:#00563f;--lime:#f8ec26;--soft:#214737}}
-.brand span{background:var(--deep);color:var(--lime);border-radius:9px}
+/* Бело-зелёное оформление портала. */
+:root{color-scheme:light;--bg:#f5f8f6;--card:#fff;--ink:#18332a;--muted:#52685d;--line:#dce8e0;--acc:#00784f;--up:#18783b;--down:#b32632;--warn:#865900;--na:#82948a;--deep:#006443;--lime:#00784f;--soft:#e8f5ed}
+.brand span{background:var(--deep);color:#fff;border-radius:9px}
 nav a[aria-current]{background:var(--soft);color:var(--acc);box-shadow:inset 3px 0 var(--acc)}
 .tabs button.on,.market-tabs button.on{background:var(--deep);border-color:var(--deep);color:white}
-.report .cover,.morning .lead{background:linear-gradient(115deg,#004d38,#007759)}
-.cover>div,.brief-label,.lead a,.lead-brief b{color:#e4f3a1}
+.report .cover,.morning .lead{background:#fff;color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--acc)}
+.cover>div,.brief-label,.lead a,.lead-brief b,.cover small{color:var(--acc)}
+.report{color-scheme:light}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.employer-hero{background:linear-gradient(115deg,#004d38,#007759);color:#fff;border:0;padding:clamp(20px,3vw,36px);margin-top:12px}
+.employer-hero{background:#fff;color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--acc);padding:clamp(20px,3vw,36px);margin-top:12px}
 .employer-hero h2{font-size:clamp(23px,2.4vw,34px);line-height:1.2;margin:4px 0 8px}
-.employer-hero p{max-width:75ch;margin:0;color:#e1f4e8}
+.employer-hero p{max-width:75ch;margin:0;color:var(--muted)}
 .employer-kicker{font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--lime)}
 .employer-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:14px 0}
 .employer-stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--muted);font-size:13px}
