@@ -1,0 +1,31 @@
+name: RBI project snapshot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/daily_update.yml']
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Import verified project files without commit history
+        run: |
+          set -eu
+          test ! -e analytics/evidence.py
+          src=$(mktemp -d)
+          curl -fsSL --retry 3 https://api.github.com/repositories/1507550399/tarball/172120e6d598adeca75fd5abb1f3a8c06d4a5f97 | tar -xz -C "$src" --strip-components=1
+          git -C "$src" init -q
+          git -C "$src" add -f .
+          test "$(git -C "$src" write-tree)" = ff944d12a0d267422e0fefd397ff5d90b464f2fb
+          rsync -a --exclude='/.git/' --exclude='/.github/' "$src/" ./
+          sed -i -E 's|https://[a-zA-Z0-9-]+[.]github[.]io/test_proj/|https://aselyahb.github.io/rbi-kz-agent/|g; s|[a-zA-Z0-9-]+/test_proj|Aselyahb/rbi-kz-agent|g' ARCHITECTURE.md CLAUDE.md DAILY.md TECH_SPEC.md config/weekly-prompt.md skills/executive-dashboard/SKILL.md
+          python3 -B -m unittest discover -s tests
+          python3 -B scripts/rbi.py --no-git build-dashboard --sync-counts
+          node tests/check_portal.js
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Обновить RBI KZ, включить отчёты и данные на 28 декабря'
+          git push origin HEAD:main
