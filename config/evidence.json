@@ -1,0 +1,583 @@
+{
+  "20cfaabc74876b99de51b5328826c07fe2abe68accc260b934090333c715d6b6": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "ВВП, таблица по видам деятельности, ИФО 104,2",
+    "label": "ВВП, индекс физического объёма",
+    "url": "https://stat.gov.kz/ru/industries/economy/national-accounts/publications/354900/"
+  },
+  "b4368582973f0556487f611cb72ff7396b02c2865aa4882879caf1b258e08f55": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "КЭИ за 11 месяцев 105,3",
+    "label": "Краткосрочный экономический индикатор (КЭИ)",
+    "url": "https://stat.gov.kz/ru/industries/economy/national-accounts/publications/358465/"
+  },
+  "fd6ae496aa0fb7c9fc1023829415b1fd93e091327e4d928fec680a4009c62639": {
+    "date": "2026-12-27",
+    "state": "mismatch",
+    "note": "БНС: 104,0 в отраслевой таблице и 104,1 в новости. Не использовать без оговорки.",
+    "label": "Индекс промышленного производства",
+    "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-industrial-production/publications/358517/"
+  },
+  "8a09a63da50e955c0244e0d3563bea4b25456f78b21039202ee5ed62609abde5": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Обработка, ИПП 109,9",
+    "label": "Индекс обрабатывающей промышленности",
+    "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-industrial-production/publications/358517/"
+  },
+  "e8a9fd89bb54bf7583cffe37bdd0caa021d76d8200f7cf03086f3a2e7cd0e7c5": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Строительство 114% к предыдущему году, рост 14%",
+    "label": "Рост объёма строительных работ",
+    "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-inno-build/publications/358522/"
+  },
+  "91ec140093b2c3fa96e3273d4971c2a8a0f5d88b339607a60d90e250233b5244": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Объём 21 142,2 млрд",
+    "label": "Инвестиции в основной капитал",
+    "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-invest/publications/358519/"
+  },
+  "2416a2f4a8331633f86376d931883d724475a5e922b622ada93e803a58b99a93": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Торговля 106,3",
+    "label": "Индекс физического объёма торговли",
+    "url": "https://stat.gov.kz/ru/industries/economy/local-market/publications/358534/"
+  },
+  "36a6497e278f4c521eeb8ce68e8729cd919740e4e8c884b451851b0f3cbdad80": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Реальная зарплата 98,4",
+    "label": "Индекс реальной заработной платы",
+    "url": "https://stat.gov.kz/ru/news/zarabotnaya-plata-za-iii-kvartal-2026-goda/"
+  },
+  "d799bb235afc67bbd33f5bac3a00a3e8cb8bb65c9cf872b19c1b688e09ff0daa": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Безработица 4,5",
+    "label": "Уровень безработицы",
+    "url": "https://stat.gov.kz/ru/news/na-rynke-truda-kazakhstana-otmechen-rost-zanyatosti/"
+  },
+  "541ad3dba3118727848bd6791eb73b44e1f1c955345eff0449208a642fc98dfc": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Годовая инфляция 9,2",
+    "label": "Годовая инфляция (ИПЦ)",
+    "url": "https://stat.gov.kz/ru/news/inflyatsiya-v-respublike-kazakhstan-v-noyabre-2026-goda/"
+  },
+  "a1fa9186facd03ccf089cffe69808fd782dffd9f9edb8af712a70c4fb225686e": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Решение НБРК 15,75",
+    "label": "Базовая ставка НБРК",
+    "url": "https://nationalbank.kz/ru/news/press-relizy/20925"
+  },
+  "cdfb5ce1bdc8d02ba98189e0e34906de9b7b8e4c45650a2d7bbdaf15ce5815ed": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "МСП, строка РК, действующие 1 977 390",
+    "label": "Действующие субъекты МСП",
+    "url": "https://stat.gov.kz/ru/industries/business-statistics/stat-org/publications/358482/"
+  },
+  "7ebab946cb816bbba78946d2c57256e48da0f4445430accdd777f772413e3533": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "2026!BJ6 ÷ 10⁶",
+    "label": "Кредиты банковского сектора экономике",
+    "url": "https://nationalbank.kz/file/download/143041"
+  },
+  "a0a44d6bea429f9e3906137c5e2caac39a5094576ab5fbc2c93b25281f70d53b": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "2026!BJ13 ÷ 10⁶",
+    "label": "Кредиты малому предпринимательству",
+    "url": "https://nationalbank.kz/file/download/143041"
+  },
+  "9d75c2f46f33da6df17994379528fdd5b6e6b66826daeedb74a6a15b02509f3b": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "с 01.08.2026!G34 ÷ 10⁹",
+    "label": "Активы банковского сектора",
+    "url": "https://nationalbank.kz/file/download/142441"
+  },
+  "5630cfb8ffc43a31f50d280d47188781172692760791aad36dc116c77cb6b7f6": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "с 01.08.2026!G17 ÷ 10⁹",
+    "label": "Требования БВУ к клиентам",
+    "url": "https://nationalbank.kz/file/download/142441"
+  },
+  "e1062fcf926e32b43ace3bacf788c2996b7fb9e74d27fee1861f14d7b35c275c": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "с 01.08.2026!H84 ÷ 10⁶",
+    "label": "Чистая прибыль БВУ",
+    "url": "https://nationalbank.kz/file/download/142450"
+  },
+  "31aafdb49cb4d32afadec96f8bb80bc1a83e0b8f136510eeeaaeded3f53ac243": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "АРРФР: NPL90+ 3,9% на 01.11",
+    "label": "Займы с просрочкой > 90 дней (NPL90+)",
+    "url": "https://www.gov.kz/memleket/entities/ardfm/press/news/details/1341721?lang=ru"
+  },
+  "ba8d88825d5755de4c2b999ec5abb848ef34172b41fbd3ec40065cfdf8b0aed4": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "АРРФР: 52,9 трлн на конец октября",
+    "label": "Депозиты резидентов",
+    "url": "https://www.gov.kz/memleket/entities/ardfm/press/news/details/1341721?lang=ru"
+  },
+  "194ae81769881d2ebc52d8ca8571e0f0c0c6b8cfa481a483a32038f417fbc19d": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "АРРФР: к1 19,5% на 01.11",
+    "label": "Достаточность основного капитала k1",
+    "url": "https://www.gov.kz/memleket/entities/ardfm/press/news/details/1341721?lang=ru"
+  },
+  "17875d7622457bc9c441293ded00b16a58f4558bdd7ab6a3dce7106cb01d9b10": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "2026!BJ8 ÷ 10⁶",
+    "label": "Кредиты бизнесу",
+    "url": "https://nationalbank.kz/file/download/143041"
+  },
+  "0a232a544e74b3dd1f04fc1bb4d65480101650a80f18cf19dd2704ccf57ea749": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "2026!BJ16 ÷ 10⁶",
+    "label": "Кредиты населению",
+    "url": "https://nationalbank.kz/file/download/143041"
+  },
+  "a66d7b718aaf7153892f8501acd72cd545370a6bb64a904ac34c64b6f48648bb": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Лист 1!AAP9, KZT, ноябрь",
+    "label": "Ставка по кредитам юрлицам в тенге",
+    "url": "https://nationalbank.kz/file/download/143059"
+  },
+  "164c8928836f15f8535da96c2d9451d9919c783b0f7d82e7f0e035fc117bef18": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Лист 1!AAP19, KZT, ноябрь",
+    "label": "Ставка по кредитам физлицам (вкл. ИП) в тенге",
+    "url": "https://nationalbank.kz/file/download/143059"
+  },
+  "7de6c89f2c271319224ac5d57592dac150d1a051bdcf61a0a0e2890941d50a0d": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Годовой рост 6,9%",
+    "label": "Продовольственная инфляция, годовая",
+    "url": "https://primeminister.kz/ru/news/prodovolstvennaya-inflyaciya-v-kazahstane-zamedlilas-do-69-32239"
+  },
+  "f7bdd988c600ab99fb2c22ad0982257e8661c16c34bf2bb506c960d756b150fa": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "2,1 млн транспортных средств",
+    "label": "Транзит через Казахстан (транспортные средства)",
+    "url": "https://primeminister.kz/ru/news/na-32-vyros-tranzit-vsemi-vidami-transporta-cherez-kazahstan-32246"
+  },
+  "78d4f15d64dc475ef545d50ce7bc61fd9d538c24a083b75e62cfaddbe7aac278": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "567 поездов, +74,5%",
+    "label": "Казахстан и Китай подписали соглашение о развитии международных автоперевозок; по Транскаспийскому маршруту за 11 месяцев 567 контейнерных поездов (+74,5%)",
+    "url": "https://primeminister.kz/ru/news/ministry-transporta-kazahstana-i-kitaya-podpisali-soglashenie-o-razvitii-avtoperevozok-32262"
+  },
+  "94a276470e384e94aa5f35da05958d809f2a5e4485ff908677e28ac261712e7e": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "7 млрд, сентябрь 2028",
+    "label": "Правительство выделило из резерва 7 млрд тенге на реконструкцию котельной №2 в Усть-Каменогорске (ввод — сентябрь 2028)",
+    "url": "https://primeminister.kz/ru/news/pravitelstvo-vydelilo-7-mlrd-tenge-na-rekonstrukciyu-kotelnoy-v-gorode-ust-kamenogorsk-32263"
+  },
+  "a2c32551056cd07c837a33191fbf11caeda6ffe2a93b691e78f3896a85e10fc3": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "2026!BJ6 и BJ13 против BI6 и BI13",
+    "label": "НБРК: кредиты банковского сектора экономике на 01.12 — 48,54 трлн тенге (+3,2% за месяц), малому бизнесу — 10,46 трлн (+9,5%)",
+    "url": "https://nationalbank.kz/file/download/143041"
+  },
+  "6ccc7d39dacb7f99e022e2ff5290e3cfcc1fd8be54161d6faa5d3b53ab333330": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "3 лицензии МФО",
+    "label": "АРРФР лишил лицензий 3 МФО, не работавших 6 месяцев подряд (BASTAU Leasing, АгроПром лизинг, Alliance Finance)",
+    "url": "https://www.gov.kz/memleket/entities/ardfm/press/news/details/1356379?lang=ru"
+  },
+  "37841ef257122ecaf2879a0495e806c591cbd567320a06fcbb6016f60ff869cd": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "18 агентств",
+    "label": "АРРФР: с октября 2026 года из реестра исключены 18 коллекторских агентств",
+    "url": "https://www.gov.kz/memleket/entities/ardfm/press/news/details/1356139?lang=ru"
+  },
+  "dfe07b7e23f40e1a26cff0cec56991ae6315feaebfc15504f1a066e85a1f089b": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "5 из 52, более 40 млрд",
+    "label": "Комиссия по демонополизации: реализовано 5 из 52 объектов на сумму более 40 млрд тенге; поручено расширить участие частных компаний в закупках «Самрук-Қазына»",
+    "url": "https://primeminister.kz/ru/news/premer-ministr-olzhas-bektenov-provel-zasedanie-komissii-po-demonopolizacii-ekonomiki-32260"
+  },
+  "51d909021362caf3ef05001e2576bc73520330bc961d9e039b44a76d467350ee": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Загрузка 48%",
+    "label": "Вице-премьер обсудил с кондитерами загрузку мощностей (48% по данным отраслевой ассоциации) и проект реконструкции Актюбинской фабрики; поручено изучить поддержку через «Өрлеу»",
+    "url": "https://primeminister.kz/ru/news/serik-zhumangarin-obsudil-s-proizvoditelyami-razvitie-konditerskoy-otrasli-32261"
+  },
+  "3a2f1c0e69425f3b9c63423a63ea6bdc56fc9184e4e2f8f7df06e4945c216c6d": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Предупреждение о подделках",
+    "label": "НБРК и МВД предупредили об участившемся мошенничестве с поддельными документами от имени Нацбанка",
+    "url": "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/21049"
+  },
+  "f9dedea1499416c2c476aa09a552dda0ac0bae355fffbfe64cdb18f9c077aceb": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "17 429,5 тыс. м², +2,8%",
+    "label": "БНС: в январе–ноябре 2026 года введено 17 429,5 тыс. кв. м жилья (+2,8% г/г)",
+    "url": "https://stat.gov.kz/ru/news/v-kazakhstane-vvedeno-17-4-mln-kvadratnykh-metrov-zhilya-/"
+  },
+  "7a85c0edab91073ee3b1d30de303b64a2fc329828d0da6049c85b18e742c9c48": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "35,2 млн тонн, +8%",
+    "label": "Казахстан и Китай обсудили таможенные процедуры: ж/д перевозки между странами за 11 месяцев 35,2 млн т (+8%)",
+    "url": "https://primeminister.kz/ru/news/kazahstan-i-kitay-obsudili-uproshchenie-tamozhennyh-procedur-i-uvelichenie-propusknoy-sposobnosti-granicy-32255"
+  },
+  "81f65e183b218934c93a193beac211c7825af921a5db0f7a1c8350785fb86726": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "План 1 100 тонн в сутки",
+    "label": "XIYU Agricultural обсудила с Правительством расширение переработки масличных до 1 100 т в сутки (планы инвестора)",
+    "url": "https://primeminister.kz/ru/news/serik-zhumangarin-obsudil-s-rukovodstvom-xiyu-agricultural-perspektivy-razvitiya-proektov-v-kazahstane-32258"
+  },
+  "f91f660ebeba7a297763e9d64c165ce586075150ceb747919e77ffa8f0e95919": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Более 77 тыс. работников",
+    "label": "С 01.01.2027 растут доплаты за стаж более 77 тыс. работников первичного звена здравоохранения (20–50% оклада)",
+    "url": "https://primeminister.kz/ru/news/s-1-yanvarya-2027-goda-povyshaetsya-zarabotnaya-plata-bolee-77-tysyach-rabotnikov-pervichnogo-zvena-zdravoohraneniya-32253"
+  },
+  "7133a8a3f7eaaa0e55aba5383cd0362c6d25e0e3c5033c1390842362532fb3ce": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Четыре рабочие группы",
+    "label": "НБРК и Народный банк Китая: создаются четыре рабочие группы; обсуждены расчёты в нацвалютах, своп и кредитование экономики китайскими банками в РК",
+    "url": "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/21046"
+  },
+  "1f440501fa6e863b0d5e332a3e00a16fb9afbc78c477896dfb1919cc75bb502a": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Перинатальный центр, 200 коек",
+    "label": "«Халықтық құрылыс»: 53 млрд тенге на перинатальный центр на 200 коек в Карасайском районе Алматинской области",
+    "url": "https://primeminister.kz/ru/news/halyktyk-kurylys-53-mlrd-tenge-vydeleno-na-stroitelstvo-perinatalnogo-centra-v-almatinskoy-oblasti-32250"
+  },
+  "966199feff1b87384d374c2b7d9e81d1b753a5642aa38bc3b560cc0f6085fcb0": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Связь ВРП с доходами",
+    "label": "НБРК выпустил «Экономическое обозрение»: связь роста ВРП с доходами населения",
+    "url": "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/21043"
+  },
+  "8126d19a50ba0d3a943d6172cc5954d4507f9ba6411088c65c5df71ad1115f88": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Приказы от 22 декабря, 7 МФО",
+    "label": "АРРФР: лишены лицензий 7 МФО (приказы от 22.12) за систематические нарушения прав потребителей",
+    "url": "https://www.gov.kz/memleket/entities/ardfm/press/news/details/1354112?lang=ru"
+  },
+  "c5fb912eeaff34c823b54930b46c9a1e69f8e764b67b63eb227844848d83a08d": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Прогноз 48 млн тонн",
+    "label": "Правительство: транзит за 2026 г. ожидается 48 млн т (+23%), в 2027 г. 54 млн т; за два месяца разработают план приграничной инфраструктуры",
+    "url": "https://primeminister.kz/ru/news/kazahstan-uvelichit-obem-tranzitnyh-perevozok-do-54-mln-tonn-v-2027-godu-32249"
+  },
+  "40b059358ca8b7b5e2e4bb6c36515ecc60d6adf9d63c0c9f86655eb594ea7e2e": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "IDFRb6, 42 млрд, 15,85%",
+    "label": "АО «Фонд развития промышленности» разместило на KASE облигации на 42 млрд тенге под 15,85% на 5 лет (спрос 84% предложения)",
+    "url": "https://kase.kz/ru/information/news/show/1583214"
+  },
+  "a691579c8d833d5110b2ee3192a653981ef1965ac10598d435b99ed40602bace": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Законопроект о страховании",
+    "label": "АРРФР представил в Курултае проект нового закона «О рынке страхования», включая обязательное страхование жилья в зонах риска",
+    "url": "https://www.gov.kz/memleket/entities/ardfm/press/news/details/1354242?lang=ru"
+  },
+  "7074d62370a009f44d5ad96899201ce0a8d61fc4e2272b6919c2c0738bb10a3b": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "6,9% против 7,6%",
+    "label": "Правительство: продовольственная инфляция в ноябре замедлилась до 6,9% (в октябре 7,6%)",
+    "url": "https://primeminister.kz/ru/news/prodovolstvennaya-inflyaciya-v-kazahstane-zamedlilas-do-69-32239"
+  },
+  "3df9b0a032e43cc366a7e51143d1563561c24ea65b38b865137a3fafb81632ce": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "ГЭСВ 27,50–46%",
+    "label": "Halyk Bank Беззалоговый онлайн-кредит для ИП",
+    "url": "https://halykbank.kz/business/credit/onlainkredit-ip"
+  },
+  "929de676841827da046741b9ea0aeb4629ef18d49c585d52bcb69270c983d25f": {
+    "date": "2026-12-27",
+    "state": "mismatch",
+    "note": "Расхождение BCC: блок условий — 25–32,5% (ГЭСВ 29,91–38,01%), описание — 25–35,5% (ГЭСВ 28,07–42,08%). Не сравнивать до уточнения.",
+    "label": "Банк ЦентрКредит Беззалоговый онлайн-кредит для ИП",
+    "url": "https://www.bcc.kz/business/loans/ip-online-credit/"
+  },
+  "8b58f72b281afba408039c3aba2d64fc4fc9850d7c6f3661a729f683e0e12807": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "ГЭСВ 23,66–35%",
+    "label": "Банк ЦентрКредит Инвестиционный бизнес-кредит",
+    "url": "https://www.bcc.kz/business/loans/business-credit/"
+  },
+  "9913bd7b59d9db8010ad453379179f35156d24dd1f87bfd6c443b8634dd67464": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "ГЭСВ 28,40–42,60%",
+    "label": "ВТБ Казахстан Экспресс-кредит для ИП",
+    "url": "https://www.vtb-bank.kz/smallbusiness/kredity/kreditovanie-malogo-biznesa/"
+  },
+  "73b48ada3e2d4cab1685dd57e2490122a08ae60f2f4c0a5f11f311c4cc6032f6": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "ГЭСВ 25,28–35,48%",
+    "label": "ВТБ Казахстан Овердрафт малому бизнесу (KZT)",
+    "url": "https://www.vtb-bank.kz/smallbusiness/kredity/kreditovanie-malogo-biznesa/"
+  },
+  "ff1a8c7ffcdb795b66bbf6fd6f77b7d1620c75cd6ac0eb24d4f40fc1d963fbc4": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "ГЭСВ от 22,5%",
+    "label": "Halyk Bank Кредитование корпоративного бизнеса",
+    "url": "https://halykbank.kz/business/credits"
+  },
+  "b61e4bd3bbaa1486b996db1efbec8e6c0ef474b6820eb91e715c08aa0d708039": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "ГЭСВ 28,70–45,89%",
+    "label": "Halyk Bank Розничный кредит без залога (вкл. рефинансирование)",
+    "url": "https://halykbank.kz/credit/bez-zaloga"
+  },
+  "0c5b17278e9eeae50118140e6912b6c5a4ad96ab89b8a7998e5d4b322a917a3b": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "ГЭСВ 33,80–45,80%",
+    "label": "Bereke Bank Розничный кредит без залога",
+    "url": "https://berekebank.kz/ru/personal/credits/onlinecredit"
+  },
+  "17673ad79f8ec549e324113fe7b7ef24b11df79653640a4eb6ede8ccafdc038b": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "От 19,25%, ГЭСВ 22,81–35%, до 1,5 млрд ₸, до 84 месяцев.",
+    "label": "ForteBank Залоговый кредит под декларации",
+    "url": "https://business.forte.kz/ru/declaration"
+  },
+  "a26042b62bd3cdb3c9ff8191bea9e6207386094d8dd23b2d6498a660152ddee6": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "22,50–23,50%, ГЭСВ 25,6–34,0%.",
+    "label": "Нурбанк Кредитование МСБ",
+    "url": "https://nurbank.kz/ru/legal/credits/smb-business/"
+  },
+  "2afa572340cc482e9c61e2961c079f1fd61bebc91a313bd16f437bae22592114": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "19,5–25%, ГЭСВ 19,9–35%.",
+    "label": "Шинхан Банк Казахстан Пополнение оборотных средств в тенге",
+    "url": "https://www.shinhan.kz/ru/yuridicheskim-litsam/kreditovanie/"
+  },
+  "4abea3f1e21820efe7de84e8e102c7408353fc2ce29bd350973f25f6371fbe08": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "30%, ГЭСВ от 36,06%.",
+    "label": "Евразийский банк Бизнес-Light",
+    "url": "https://eubank.kz/ru/business-light"
+  },
+  "988f118f503224360efd5b979cb92f41459c1f683447284fd4cf39074b68d783": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "ГЭСВ 46%.",
+    "label": "Kaspi Bank Бизнес Кредит Kaspi Pay",
+    "url": "https://guide.kaspi.kz/partner/ru/business_kredit/conditions/q4140"
+  },
+  "36dd134e2aaab2d12626cdb3e216c88ddb96bd9d21c064b490783a440b0953cb": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Базовая ставка НБРК + 4 п.п., до 200 млн ₸, субсидирование до 36 месяцев.",
+    "label": "Alatau City Bank Іскер аймақ",
+    "url": "https://alataucitybank.kz/business/ru/credits"
+  },
+  "e2c8e7f775335b5d609d1ce100d0fa52425b193affd6d7427232a9047efa98f0": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Ставка определяется индивидуально по проекту. Публичного диапазона нет.",
+    "label": "Банк Китая в Казахстане Корпоративное финансирование",
+    "url": "https://www.bankofchina.com/kz/ru/cbservice/cb2/202608/t20260818_25686100.html"
+  },
+  "2e67f606ee4844d28c5f7ade7900fbb9c5efc38981d1cb79d9e21c29fb6a6ea3": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "24,99–38,25%, максимальная ГЭСВ 46%, срок 3–84 месяца.",
+    "label": "KMF Банк Кредит «Бизнес»",
+    "url": "https://kmf.kz/business/kmf-biznes/"
+  },
+  "60a4643ae582692c9a79ff6ce1bcc39248f9edfb315474e2a0cc416d2b3ed2d5": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "До 10 млн ₸, до 5 лет. Не сопоставлять с номинальной процентной ставкой.",
+    "label": "Заман-Банк Исламское онлайн-финансирование для ИП",
+    "url": "https://zamanbank.kz/business/business"
+  },
+  "c5a795acd9fc7e1f456650388c90af44e692c23bded8c8efed698aca2b4bec9d": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Среди критериев — выручка от 2 млрд ₸ в год и доля собственного капитала от 20%.",
+    "label": "Altyn Bank Кредитование юридических лиц",
+    "url": "https://altynbank.kz/ru/business/kredity"
+  },
+  "cbb977fc89a72bab4ef2715522304c69806fc6f7efb85ef04eded5ed34b793d8": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Предварительный рост ВВП 4,7% за 11 месяцев, индекс 104,7%.",
+    "label": "ВВП, индекс физического объёма",
+    "url": "https://primeminister.kz/ru/news/rost-obrabatyvayushchey-promyshlennosti-kazahstana-uskorilsya-do-99-32211"
+  },
+  "24b1a719731e6af7ef71690fdc01df0d46e74f62822b0f4b85e40698a2cb8397": {
+    "date": "2026-12-27",
+    "state": "mismatch",
+    "note": "Правительство указывает рост 4,1%, БНС в таблице — 4,0%. Оба значения за январь–ноябрь.",
+    "label": "Индекс промышленного производства",
+    "url": "https://primeminister.kz/ru/news/rost-obrabatyvayushchey-promyshlennosti-kazahstana-uskorilsya-do-99-32211"
+  },
+  "127534e09f9c15f4e785b97a0c8d1d8dbe2ec4a1c0e240fecde25a63ea893613": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Обработка: рост 9,9%.",
+    "label": "Индекс обрабатывающей промышленности",
+    "url": "https://primeminister.kz/ru/news/rost-obrabatyvayushchey-promyshlennosti-kazahstana-uskorilsya-do-99-32211"
+  },
+  "617cd1dfdc5b79a7bc28784a6e85fd70d1526d422041be5eaf772173c52d768a": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Рост объёма строительства 14%.",
+    "label": "Рост объёма строительных работ",
+    "url": "https://primeminister.kz/ru/news/rost-obrabatyvayushchey-promyshlennosti-kazahstana-uskorilsya-do-99-32211"
+  },
+  "708ae6ebbd4b095cddd022bb87256cc80048bd903dcc606d2986ec6a02ed76e0": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Торговля: рост 6,3%.",
+    "label": "Индекс физического объёма торговли",
+    "url": "https://primeminister.kz/ru/news/rost-obrabatyvayushchey-promyshlennosti-kazahstana-uskorilsya-do-99-32211"
+  },
+  "39c35347068221d7a0560637c6d8a32fbf372fdb586433e30ef9ea41a288677c": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Транспорт и складирование: рост 7,1%.",
+    "label": "Услуги транспорта и складирования, индекс физического объёма",
+    "url": "https://primeminister.kz/ru/news/rost-obrabatyvayushchey-promyshlennosti-kazahstana-uskorilsya-do-99-32211"
+  },
+  "8346e621feb138ea6083571aa8d7bab6f3d206f4a3081b65e8503322686d9b00": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "НБРК: годовая инфляция в ноябре 9,2%.",
+    "label": "Годовая инфляция (ИПЦ)",
+    "url": "https://nationalbank.kz/ru/news/press-relizy/20925"
+  },
+  "f16699b011cc5b4e09b3054382bfbb938a7f4d51e7155e5b773149eae02dce1a": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "НБРК, XLSX, ноябрь 2026, строка 5. Всего 53 200 360 млн ₸.",
+    "label": "Депозиты резидентов",
+    "url": "https://nationalbank.kz/ru/depositoryorganizationsdeposits/depozity-v-depozitnyh-organizaciyah-"
+  },
+  "d9ee760b525d56cdfe298724c5bdfec6724983c62d4725dcc6073da7320a83fb": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "НБРК, XLSX, ноябрь 2026, строка 12. Валютные вклады физлиц 4 928 649 млн ₸.",
+    "label": "Депозиты физлиц в иностранной валюте",
+    "url": "https://nationalbank.kz/ru/depositoryorganizationsdeposits/depozity-v-depozitnyh-organizaciyah-"
+  },
+  "7a6408541eea3806de0001fd738ea5735fb4ad218a2ed34ded5675aa788e95d4": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Аэропорт Зайсана. Полоса 2,2 км, терминал 5,5 тыс. м². Рейсы в Астану и Алматы запланированы.",
+    "label": "В Зайсанском районе ВКО открыт новый аэропорт: ВПП 2,2 тыс. м, терминал 5,5 тыс. м²; планируются субсидируемые рейсы в Астану и Алматы",
+    "url": "https://primeminister.kz/ru/news/po-porucheniyu-prezidenta-v-zaysane-otkryt-novyy-aeroport-32264"
+  },
+  "46703402832133c1e34154aaec01538758a8b0e35f7ef3a6be0a49924fc0bcaa": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "11–37% годовых, ГЭСВ 25,77–46%.",
+    "label": "Bank RBK Розничный кредит наличными",
+    "url": "https://bankrbk.kz/ru/individuals/loans/nuzhnyy-kredit-nalichnymi"
+  },
+  "445e0a24c6ef521a9850a5831d6e27aaa564b6c033aace2b546c221d730c3b12": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "При 3,5% годовых ГЭСВ 3,54–4,45%, при 5% годовых ГЭСВ 5,11–6,95%.",
+    "label": "Отбасы банк Жилищный заём",
+    "url": "https://hcsbk.kz/ru/most-important/zhilzaim/"
+  },
+  "f5c04b1f093ba5700e9ce037c8b929eb78eb4ab671e98b3be7a91cecac1cfd22": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "От 20% годовых, ГЭСВ не более 46%. От 20 тыс. до 9,5 млн ₸, 3–60 месяцев.",
+    "label": "Freedom Bank Потребительский кредит",
+    "url": "https://support.bankffin.kz/ru/fiz-litsam/kredity"
+  },
+  "c925958045322a3c4a2ba8f38c99d4cc3a3c23528d239cb0906e1ab9b9fcfc6b": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Потребительский заём 0,5–100 млн ₸ на 3–120 месяцев. Ставка 29,5%, ГЭСВ 32,66–35%.",
+    "label": "BNK Commercial Bank Под залог движимого имущества",
+    "url": "https://bnkcommercialbank.kz/product-details/securedMovableConsumerLoan"
+  },
+  "f3fb12dcc3583a3f4d13ef73fc108691c8898c26a53ef0b55600ce46864eafa5": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Параметры программы «Даму»: до 12,6% годовых, до 7 млрд ₸ на инвестиции и 3,5 млрд ₸ на оборотные средства. Доступность выдачи требует уточнения.",
+    "label": "KZI Bank Программа «Өрлеу»",
+    "url": "https://www.kzibank.kz/ru/orleu---business-support-programs-in-kazakhstan"
+  },
+  "2d043b761e29177713d246fd45157538249ee921a4c6f4ea6ea506cec45415c2": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "10 тыс. – 9,5 млн ₸ на 6–60 месяцев. Ставка не подтверждена.",
+    "label": "Home Credit Bank Онлайн-кредит наличными",
+    "url": "https://home.kz/faq/credits/cash?questionId=1029"
+  },
+  "01ee637c91f7d41f1358d31b708f99971e90de82117030d1a7e46e3856b72965": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "До 7 лет в зависимости от проекта. Требуется прибыль за последние три года. Наценка согласуется заранее.",
+    "label": "Исламский банк ADCB Корпоративная мурабаха",
+    "url": "https://www.adcb.com/ru/kazakhstan/business/financing/goods-murabaha"
+  },
+  "764c31ccbcaa556d7ac4a23938cf37b7101c2d5417663befbfb2eb0678191eb8": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Пункт 3.11. Номинальную ставку и ГЭСВ согласуют в договоре с учётом срока, суммы, валюты и обеспечения. Действующий тариф не подтверждён.",
+    "label": "Ситибанк Казахстан Общие правила выдачи займов",
+    "url": "https://www.citibank.com/icg/sa/emea/kazakhstan/english/assets/docs/Rules_Terms_Operations.pdf#page=25"
+  },
+  "57cfa83389cfaf773cf9b0e46ace7810d56e7b8e43e5ccfd162bccaa64c21997": {
+    "date": "2026-12-27",
+    "state": "verified",
+    "note": "Ставки указываются в документах по конкретной сделке. На условия влияют валюта, срок, сумма и обеспечение. Действующий тариф не подтверждён.",
+    "label": "ICBC Алматы Общие правила финансирования",
+    "url": "https://v.icbc.com.cn/userfiles/resources/icbc/haiwai/almaty/download/2023/rupravilaobobshihprovedeniyahoperacii.pdf#page=13"
+  }
+}

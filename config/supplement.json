@@ -1,0 +1,176 @@
+{
+  "region": "Республика Казахстан",
+  "offers": [
+    {
+      "bank": "ForteBank",
+      "category": "Залоговый кредит под декларации",
+      "condition": "От 19,25%, ГЭСВ 22,81–35%, до 1,5 млрд ₸, до 84 месяцев.",
+      "url": "https://business.forte.kz/ru/declaration",
+      "checked": "2026-12-27",
+      "segment": "Бизнес",
+      "business_rate": true
+    },
+    {
+      "bank": "Нурбанк",
+      "category": "Кредитование МСБ",
+      "condition": "22,50–23,50%, ГЭСВ 25,6–34,0%.",
+      "url": "https://nurbank.kz/ru/legal/credits/smb-business/",
+      "checked": "2026-12-27",
+      "segment": "Бизнес",
+      "business_rate": true
+    },
+    {
+      "bank": "Шинхан Банк Казахстан",
+      "category": "Пополнение оборотных средств в тенге",
+      "condition": "19,5–25%, ГЭСВ 19,9–35%.",
+      "url": "https://www.shinhan.kz/ru/yuridicheskim-litsam/kreditovanie/",
+      "checked": "2026-12-27",
+      "segment": "Бизнес",
+      "business_rate": true
+    },
+    {
+      "bank": "Евразийский банк",
+      "category": "Бизнес-Light",
+      "condition": "30%, ГЭСВ от 36,06%.",
+      "url": "https://eubank.kz/ru/business-light",
+      "checked": "2026-12-27",
+      "segment": "Бизнес",
+      "business_rate": true
+    },
+    {
+      "bank": "Kaspi Bank",
+      "category": "Бизнес Кредит Kaspi Pay",
+      "condition": "ГЭСВ 46%.",
+      "url": "https://guide.kaspi.kz/partner/ru/business_kredit/conditions/q4140",
+      "checked": "2026-12-27",
+      "segment": "Бизнес",
+      "business_rate": true
+    },
+    {
+      "bank": "Alatau City Bank",
+      "category": "Іскер аймақ",
+      "condition": "Базовая ставка НБРК + 4 п.п., до 200 млн ₸, субсидирование до 36 месяцев.",
+      "url": "https://alataucitybank.kz/business/ru/credits",
+      "checked": "2026-12-27",
+      "segment": "Бизнес",
+      "business_rate": true
+    },
+    {
+      "bank": "Банк Китая в Казахстане",
+      "category": "Корпоративное финансирование",
+      "condition": "Ставка определяется индивидуально по проекту. Публичного диапазона нет.",
+      "url": "https://www.bankofchina.com/kz/ru/cbservice/cb2/202608/t20260818_25686100.html",
+      "checked": "2026-12-27",
+      "segment": "Бизнес",
+      "business_rate": false
+    },
+    {
+      "bank": "KMF Банк",
+      "category": "Кредит «Бизнес»",
+      "condition": "24,99–38,25%, максимальная ГЭСВ 46%, срок 3–84 месяца.",
+      "url": "https://kmf.kz/business/kmf-biznes/",
+      "checked": "2026-12-27",
+      "segment": "Бизнес",
+      "business_rate": true
+    },
+    {
+      "bank": "Заман-Банк",
+      "category": "Исламское онлайн-финансирование для ИП",
+      "condition": "До 10 млн ₸, до 5 лет. Не сопоставлять с номинальной процентной ставкой.",
+      "url": "https://zamanbank.kz/business/business",
+      "checked": "2026-12-27",
+      "segment": "Бизнес",
+      "business_rate": false
+    },
+    {
+      "bank": "Altyn Bank",
+      "category": "Кредитование юридических лиц",
+      "condition": "Среди критериев — выручка от 2 млрд ₸ в год и доля собственного капитала от 20%.",
+      "url": "https://altynbank.kz/ru/business/kredity",
+      "checked": "2026-12-27",
+      "segment": "Бизнес",
+      "business_rate": false
+    },
+    {
+      "bank": "Bank RBK",
+      "category": "Розничный кредит наличными",
+      "condition": "11–37% годовых, ГЭСВ 25,77–46%.",
+      "url": "https://bankrbk.kz/ru/individuals/loans/nuzhnyy-kredit-nalichnymi",
+      "checked": "2026-12-27",
+      "segment": "Розница",
+      "business_rate": false
+    },
+    {
+      "bank": "Отбасы банк",
+      "category": "Жилищный заём",
+      "condition": "При 3,5% годовых ГЭСВ 3,54–4,45%, при 5% годовых ГЭСВ 5,11–6,95%.",
+      "url": "https://hcsbk.kz/ru/most-important/zhilzaim/",
+      "checked": "2026-12-27",
+      "segment": "Розница",
+      "business_rate": false
+    },
+    {
+      "bank": "Freedom Bank",
+      "category": "Потребительский кредит",
+      "condition": "От 20% годовых, ГЭСВ не более 46%. От 20 тыс. до 9,5 млн ₸, 3–60 месяцев.",
+      "url": "https://support.bankffin.kz/ru/fiz-litsam/kredity",
+      "checked": "2026-12-27",
+      "segment": "Розница",
+      "business_rate": false
+    },
+    {
+      "bank": "BNK Commercial Bank",
+      "category": "Под залог движимого имущества",
+      "condition": "Потребительский заём 0,5–100 млн ₸ на 3–120 месяцев. Ставка 29,5%, ГЭСВ 32,66–35%.",
+      "url": "https://bnkcommercialbank.kz/product-details/securedMovableConsumerLoan",
+      "checked": "2026-12-27",
+      "segment": "Розница",
+      "business_rate": false
+    },
+    {
+      "bank": "KZI Bank",
+      "category": "Программа «Өрлеу»",
+      "condition": "Параметры программы «Даму»: до 12,6% годовых, до 7 млрд ₸ на инвестиции и 3,5 млрд ₸ на оборотные средства. Доступность выдачи требует уточнения.",
+      "url": "https://www.kzibank.kz/ru/orleu---business-support-programs-in-kazakhstan",
+      "checked": "2026-12-27",
+      "segment": "Программа",
+      "business_rate": false
+    },
+    {
+      "bank": "Home Credit Bank",
+      "category": "Онлайн-кредит наличными",
+      "condition": "10 тыс. – 9,5 млн ₸ на 6–60 месяцев. Ставка не подтверждена.",
+      "url": "https://home.kz/faq/credits/cash?questionId=1029",
+      "checked": "2026-12-27",
+      "segment": "Розница",
+      "business_rate": false
+    },
+    {
+      "bank": "Исламский банк ADCB",
+      "category": "Корпоративная мурабаха",
+      "condition": "До 7 лет в зависимости от проекта. Требуется прибыль за последние три года. Наценка согласуется заранее.",
+      "url": "https://www.adcb.com/ru/kazakhstan/business/financing/goods-murabaha",
+      "checked": "2026-12-27",
+      "segment": "Бизнес",
+      "business_rate": false
+    },
+    {
+      "bank": "Ситибанк Казахстан",
+      "category": "Общие правила выдачи займов",
+      "condition": "Пункт 3.11. Номинальную ставку и ГЭСВ согласуют в договоре с учётом срока, суммы, валюты и обеспечения. Действующий тариф не подтверждён.",
+      "url": "https://www.citibank.com/icg/sa/emea/kazakhstan/english/assets/docs/Rules_Terms_Operations.pdf#page=25",
+      "checked": "2026-12-27",
+      "segment": "Общие правила",
+      "business_rate": false
+    },
+    {
+      "bank": "ICBC Алматы",
+      "category": "Общие правила финансирования",
+      "condition": "Ставки указываются в документах по конкретной сделке. На условия влияют валюта, срок, сумма и обеспечение. Действующий тариф не подтверждён.",
+      "url": "https://v.icbc.com.cn/userfiles/resources/icbc/haiwai/almaty/download/2023/rupravilaobobshihprovedeniyahoperacii.pdf#page=13",
+      "checked": "2026-12-27",
+      "segment": "Общие правила",
+      "business_rate": false
+    }
+  ]
+}

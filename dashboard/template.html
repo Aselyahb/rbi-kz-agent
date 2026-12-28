@@ -3,16 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Executive Dashboard</title>
+<title>RBI KZ · Региональный обзор</title>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1b2230;--muted:#5d6676;--line:#e2e5ea;--acc:#0b6e6e;--up:#1e7b34;--down:#b3261e;--warn:#a86400;--na:#8a919c}
 @media (prefers-color-scheme:dark){:root{--bg:#13161b;--card:#1b1f26;--ink:#e7e9ec;--muted:#9aa2ae;--line:#2b313a;--acc:#4fc3c3;--up:#7bd88f;--down:#ff8a80;--warn:#f2b84b;--na:#6b7280}}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:1180px;margin:auto;padding:20px}
+.wrap{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}
+nav{position:sticky;top:0;height:100dvh;overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:20px 12px}
+.brand{display:flex;gap:10px;align-items:center;font-size:20px;font-weight:750;padding:0 10px 24px}
+.brand span{background:#126964;color:white;border-radius:9px;padding:4px 9px;font-size:17px}
+nav a{display:flex;gap:12px;align-items:center;padding:11px 12px;margin:2px 0;color:var(--muted);text-decoration:none;border-radius:8px;font-weight:550}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a[aria-current]{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+nav svg{width:19px;height:19px;flex:none}
+main{min-width:0;padding:20px clamp(14px,1.6vw,30px);overflow-wrap:anywhere}
+main section.card{overflow-x:auto}
+main table{min-width:720px;overflow-wrap:normal}
+main .kpis{grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr))}
+main .kpi{display:flex;flex-direction:column;gap:5px}
+.kpi .src{margin-top:auto}
+main .card{padding:18px}
+main li{margin-bottom:8px}
+main summary{cursor:pointer}
+.summary{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));margin-bottom:16px}
+.summary a{text-decoration:none;color:var(--muted)}
+.summary a:hover{border-color:var(--acc)}
+.summary b{display:block;font-size:26px;color:var(--ink)}
+.trend-row{display:grid;grid-template-columns:minmax(210px,34%) 1fr 105px;gap:16px;align-items:center;min-height:42px;padding:6px 0;font-size:14px;line-height:1.35}
+.trend-row+.trend-row{border-top:1px solid var(--line)}
+.trend-track{position:relative;height:14px;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--na) 0 calc(50% + .5px),transparent 0)}
+.trend-track i{position:absolute;top:1px;height:12px;background:currentColor;border-radius:3px;opacity:.85}
+.trend-row b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:1050px){
+.trend-row{grid-template-columns:1fr 96px;gap:5px 10px;padding:9px 0}
+.trend-track{grid-row:2;grid-column:1/-1}
+}
+#menu{display:none}
+@media(max-width:800px){
+.wrap{display:block}
+#menu{display:block;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:9px 14px;border-radius:8px;font:inherit;margin-bottom:12px}
+nav{display:none;position:fixed;inset:0 auto 0 0;width:min(275px,85vw);z-index:5}
+nav.open{display:block}
+.wrap:has(nav.open)::before{content:'';position:fixed;inset:0;background:#0008;z-index:4}
+main{padding:12px}main h1{font-size:21px}
+}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:16px}
 h1{margin:0;font-size:24px}h2{font-size:17px;margin:0 0 10px}.muted{color:var(--muted)}
 .badges{display:flex;gap:8px;flex-wrap:wrap}.b{padding:3px 10px;border-radius:999px;font-size:13px;background:var(--card);border:1px solid var(--line)}
-.grid{display:grid;gap:12px}.kpis{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.grid{display:grid;gap:12px}.kpis{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 .two{grid-template-columns:1fr 1fr}@media(max-width:820px){.two{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
 .kpi .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}.kpi .n{font-size:13px;color:var(--muted)}
@@ -29,6 +67,90 @@ td.r{text-align:right;font-variant-numeric:tabular-nums}
 .banner.err{border-color:var(--down);color:var(--down)}.banner.ok{border-color:var(--up)}
 .lbl{font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--line);color:var(--muted)}
 section{margin-top:16px}
+.rates{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;font-size:14px;font-variant-numeric:tabular-nums}
+.rates a{text-decoration:none;font-weight:650}
+.rates .muted{font-size:13px}
+.desk{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+.desk>*{min-width:0}
+.entry{padding:13px 0;border-top:1px solid var(--line)}
+.entry p{margin:5px 0}
+.entry .muted,.stamp{font-size:13px}
+.entry a, .jump{text-decoration:none;font-weight:600}
+.entry a:hover,.jump:hover{text-decoration:underline}
+.stamp{display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--muted);margin-top:8px}
+.stamp strong{color:var(--warn)}
+.focus{border-left:4px solid var(--acc)}
+.report{font-size:16px;line-height:1.62;overflow-wrap:anywhere;min-width:0}
+.report .cover{padding:clamp(18px,3vw,42px);background:linear-gradient(112deg,#093b40,#12685f);color:white;border-radius:14px}
+.cover>div{letter-spacing:.12em;font-size:13px;font-weight:600;color:#acf2de}
+.report .cover h2{font-size:clamp(24px,2.2vw,36px);line-height:1.2;margin:14px 0 6px}
+.cover strong{font-size:19px}.cover p{max-width:90ch}.cover small{color:#c6e6e2}
+.report section{background:var(--card);padding:clamp(14px,2vw,30px);border:1px solid var(--line);border-radius:12px;scroll-margin-top:74px}
+.report section h2{display:flex;align-items:center;gap:12px;font-size:20px;line-height:1.3}
+.report h2 span{color:var(--acc);font-size:15px;font-variant-numeric:tabular-nums}
+.report p,.report li{max-width:105ch}
+.report ul,.report ol{padding-left:22px}
+.report a{text-underline-offset:3px}
+.report .sheet{overflow:auto;margin:14px 0}
+.report table{min-width:800px;line-height:1.45}
+.report th,.report td{padding:11px;overflow-wrap:anywhere}
+.report th{background:var(--bg);color:var(--ink)}
+.report tr:nth-child(even){background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.report .mark{display:inline-block;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:700;letter-spacing:.035em;background:color-mix(in srgb,currentColor 12%,transparent)}
+.fact{color:var(--acc)}.insight{color:light-dark(#2457ad,#93beff)}.hypothesis{color:var(--warn)}.advice{color:var(--up)}
+.report{color-scheme:light dark}
+.report .takeaway{padding:12px 15px;border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.product{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;background:var(--bg);border-radius:10px;padding:16px}
+.product dt{font-size:13px;color:var(--muted)}.product dd{margin:0;font-weight:550}
+.contents{position:sticky;top:0;z-index:2;display:flex;gap:8px;padding:10px 0;background:var(--bg)}
+.contents select,.contents button{font:inherit;font-size:14px;padding:9px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.contents select{min-width:0;flex:1}.contents button{white-space:nowrap}
+#print{background:#10695e;color:white}
+@page{size:A4 portrait;margin:14mm 12mm 15mm}
+@media print{
+  :root{--bg:#f3f6f7;--ink:#18252f;--card:white;--muted:#475866;--line:#cfdadb;--acc:#075e58;--up:#176632;--warn:#885000}
+  .contents,#menu,nav,header,.reportTools{display:none!important}
+  .wrap,main,main section.card{display:block;padding:0!important;overflow:visible!important}
+  .report{color-scheme:light;font-size:10pt;line-height:1.42;print-color-adjust:exact}
+  .report .cover{background:#104d48;padding:6mm;break-inside:avoid}
+  .report section{margin:5mm 0 0;padding:0;border:none}
+  .report h2{break-after:avoid;font-size:14pt!important}
+  .report .sheet{overflow:visible;margin:2mm 0}
+  .report table{min-width:0;width:100%;table-layout:fixed;font-size:8pt;line-height:1.28}
+  .report th,.report td{padding:1.2mm;hyphens:auto;overflow-wrap:anywhere}
+  .report tr,.report li,.takeaway,.product{break-inside:avoid}
+  .report section:last-child li{font-size:8pt;margin:0 0 2mm}
+  .report section:last-child a::after{content:"  " attr(href);color:#445568;font-size:7.5pt;overflow-wrap:anywhere}
+  .report thead{display:table-header-group}
+  .product{grid-template-columns:repeat(3,1fr);gap:2mm;font-size:9pt}
+  .product dt,.report .mark{font-size:8pt}
+}
+.reportTools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.reportTools input,.reportTools button,.reportTools select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;max-width:100%;cursor:pointer}
+@media(max-width:1100px){.desk{grid-template-columns:1fr}}
+@media print{nav,#menu,header,.reportTools,.banner{display:none!important}.wrap{display:block}main section.card{overflow:visible;padding:0;border:none}body{background:white;color:black}}
+#marketResults table td{padding:12px;vertical-align:middle}
+#marketResults tr:hover td{background:var(--bg)}
+.market-tabs{margin-top:20px}
+.market-tabs button.on{background:#0b7069}
+#findBank{width:min(100%,340px)}
+.morning{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}
+.morning section,.desk section{margin:0;min-width:0}
+.morning .lead{background:linear-gradient(110deg,#093d43,#10675e);color:white;border:0;padding:22px}
+.brief-label,.lead a{color:#adf4e1;font-size:14px;font-weight:600}
+.lead p a{font-size:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
+.lead p{font-size:clamp(16px,1.15vw,20px);line-height:1.5;margin:12px 0}
+.brief-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 0 10px}
+.brief-heading h2{margin:0}
+.featured{grid-template-columns:repeat(5,minmax(0,1fr))}
+.metric{display:flex;flex-direction:column;gap:6px;font-size:14px;font-variant-numeric:tabular-nums}
+.metric strong{font-size:24px;line-height:1.2}
+.metric small{font-size:13px;color:var(--muted)}
+.metric .src{margin-top:auto}
+.morning ol{padding-left:20px}.morning li::marker{color:var(--acc);font-weight:700}
+@media(max-width:1250px){.featured{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}}
+@media(max-width:980px){.morning{grid-template-columns:1fr}}
+@media(max-width:520px){.featured{grid-template-columns:repeat(2,minmax(0,1fr))}.featured .metric{padding:12px}.metric:last-child:nth-child(odd){grid-column:1/-1}.metric strong{font-size:20px}}
 </style>
 </head>
 <body><div class="wrap" id="app"></div>
@@ -50,46 +172,359 @@ const DATA = {"region":"[РЕГИОН]","period":"","updated":"","verification":
  status: {last_success, last_attempt, last_result, last_error, consecutive_failures} — из журнала запусков
 */
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ST={verified:'✅ подтверждено',mismatch:'⚠️ расхождение',not_found:'❌ не найдено',outdated:'🕓 устарело'};
+const ST={archived:'Архив · обновление не получено',pending:'Ожидает независимой сверки',verified:'✅ подтверждено',mismatch:'⚠️ расхождение',not_found:'❌ не найдено',outdated:'🕓 устарело'};
 const dtf=v=>{if(!v)return '—';const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'});};
 const fmt=v=>typeof v==='number'?v.toLocaleString('ru-RU'):esc(v);
-const link=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t||'источник')}</a>`:'<span class="nosrc">нет ссылки — не использовать</span>';
+const link=(u,t)=>/^https:\/\/[^\s]+$/i.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t||'источник')}</a>`:'<span class="nosrc">нет ссылки — не использовать</span>';
+const pages = [
+  ['overview','Сводка','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
+  ['daily','Ежедневный обзор','M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9M12 7v5l4 2'],
+  ['sector','Банковский рынок','M3 21V8l9-5 9 5v13H3zm5-10v6m8-6v6'],
+  ['metrics','Показатели','M4 20V10m8 10V4m8 16V7'],
+  ['trend','Динамика','M3 18l6-7 4 4 8-10m-7 0h7v7'],
+  ['risks','Риски','M12 3L2 21h20L12 3z M12 10v4m0 3v.3'],
+  ['radar','Возможности','M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 9-9'],
+  ['banks','Конкуренты','M2 9l10-6 10 6H2zm4 3v6m6-6v6m6-6v6M3 21h18'],
+  ['events','События','M3 5h18v16H3zM7 3v5m10-5v5M3 11h18'],
+  ['plan','План действий','M3 6l2 2 4-5m3 3h9M3 15l2 2 4-5m3 3h9'],
+  ['reports','Отчёты','M5 3h10l4 4v14H5zM9 11h6m-6 5h6'],
+  ['gaps','Ограничения','M12 3l8 3v6q0 6-8 10-8-4-8-10V6zM12 8v5m0 3v.2']
+];
 let group='Все';
+const tags={'ФАКТ':'fact','ВЫВОД':'insight','РЕКОМЕНДАЦИЯ':'advice','ГИПОТЕЗА':'hypothesis'};
+function inline(text,brief=false){
+  const token=/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|https:\/\/[^\s<>\])]+|\*\*(.+?)\*\*|\[(ФАКТ|ВЫВОД|РЕКОМЕНДАЦИЯ|ГИПОТЕЗА)\]/g;
+  let pos=0,out='';
+  for(const m of text.matchAll(token)){
+    out+=esc(text.slice(pos,m.index));
+    if(m[4])out+='<span class="mark '+tags[m[4]]+'">'+m[4]+'</span>';
+    else if(m[3])out+='<b>'+esc(m[3])+'</b>';
+    else{
+      const url=m[2]||m[0].replace(/[.,;]+$/,'');
+      const label=brief && /^(ссылка|источник)$/i.test(m[1]||'') ? null : m[1];
+      out+=link(url,label||url.split('/')[2]+' ↗');
+      if(!m[2])out+=esc(m[0].slice(url.length));
+    }
+    pos=m.index+m[0].length;
+  }
+  return out+esc(text.slice(pos));
+}
+function reportHTML(report,region,date){
+  const titles=['Краткое резюме','Макроэкономика','Банковский сектор','Конкуренты','Экономические новости','Возможности роста','Риски','План на 30, 60 и 90 дней','Изменения за период','Ограничения данных','Источники'];
+  const lines=report.body.replace(/\r/g,'').split('\n').map(x=>x.trim());
+  const period=lines.find(x=>x.startsWith('Период анализа:'))||'';
+  const context=lines.find(x=>x.startsWith('Прошлое исследование'))?.replace(/\s*\((?:weekly|\d{8}-\d{6}-weekly|`collect_since`)\)/g,'')||'';
+  const toc=[],body=[];
+  let section=0,list='';
+  function closeList(){if(list)body.push('</'+list+'>');list=''}
+  const cells=line=>line.slice(1).replace(/\|$/,'').split('|').map(x=>x.trim());
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i].replace(/\s*\(прошлый запуск \d{8}-\d{6}-weekly[^)]*\)/g,'');
+    const heading=line.match(/^##\s+(?:(\d+)\.\s*)?(.+)/);
+    if(heading){
+      closeList();
+      if(section)body.push('</section>');
+      section++;
+      const title=esc((heading[1] && titles[Number(heading[1])-1])||heading[2]);
+      const num=String(section).padStart(2,'0');
+      toc.push('<option value="part-'+section+'">'+num+' · '+title+'</option>');
+      const note=heading[2].match(/\(([^()]*?(?:\d{4}|эвристики)[^()]*)\)$/);
+      body.push('<section id="part-'+section+'" tabindex="-1"><h2><span>'+num+'</span>'+title+'</h2>'+(note?'<p class="muted">'+esc(note[1])+'</p>':''));
+      continue;
+    }
+    if(!section || !line || /^---+$/.test(line)){closeList();continue}
+    if(line.startsWith('|') && /^\|\s*:?-{2}/.test(lines[i+1]||'')){
+      closeList();
+      const heads=cells(line), rows=[];
+      i++;
+      while(lines[i+1]?.startsWith('|'))rows.push(cells(lines[++i]));
+      if(heads.length>8){
+        for(const row of rows)body.push('<dl class="product">'+heads.map((h,j)=>'<div><dt>'+esc(h)+'</dt><dd>'+inline(row[j]||'—')+'</dd></div>').join('')+'</dl>');
+      }else{
+        body.push('<div class="sheet" tabindex="0"><table><thead><tr>'+heads.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
+          rows.map(row=>'<tr>'+row.map(v=>'<td>'+inline(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');
+      }
+      continue;
+    }
+    const kind=/^[-*] /.test(line)?'ul':/^\d+\. /.test(line)?'ol':'';
+    if(kind!==list){closeList();list=kind;if(kind)body.push('<'+kind+'>')}
+    const text=line.replace(/^(?:[-*]|\d+\.)\s+/,'');
+    const highlight=/^\[(ВЫВОД|РЕКОМЕНДАЦИЯ)\]/.test(text)?' class="takeaway"':'';
+    const el=kind?'li':'p';
+    body.push('<'+el+highlight+'>'+inline(text)+'</'+el+'>');
+  }
+  closeList();
+  if(section)body.push('</section>');
+  else body.push('<p>'+esc(report.body)+'</p>');
+  return '<div class="cover" id="report-top"><div>RBI KZ &nbsp; / &nbsp; '+esc(date)+'</div><h2>Банковский рынок и экономика</h2><strong>'+esc(region)+'</strong><p>'+esc(period)+'</p><small>Подготовлено с помощью Claude по открытым источникам</small></div>'+
+    '<div class="contents"><select aria-label="Оглавление" id="contents"><option value="report-top">Оглавление · к началу</option>'+toc.join('')+'</select><button id="topReport">↑ К началу</button></div>'+(context?'<p class="muted">'+esc(context)+'</p>':'')+body.join('');
+}
+
+const marketTabs=['Обзор рынка','Продукты','Halyk и конкуренты','Изменения','Отделения','Новости','Анализ Claude'];
+let bankTab=0,bankQuery='',category='',days=7;
+function marketHTML(D,comp){
+  const m=D.market||{},banks=m.banks||[],cats=m.categories||[];
+  const site=b=>b.url?link(b.url,b.name):esc(b.name);
+  const relevant=b=>!bankQuery||[b.name,b.legal,b.url].join(' ').toLowerCase().includes(bankQuery.trim().toLowerCase());
+  const items=b=>Object.entries(b.links).filter(([k])=>cats.includes(k)&&(!category||category===k));
+  const checked=b=>b.status==='Каталог найден';
+  const counts=[['Записей в реестре',banks.length],['Бизнес · ставка или формула',new Set(D.competitors.filter(c=>c.segment==='Бизнес'&&c.review==='verified'&&!c.conflict&&(c.business_rate??/%/.test(c.condition))).map(c=>c.bank)).size],
+    ['Розничные предложения · банки',new Set(D.competitors.filter(c=>c.segment==='Розница'&&c.review==='verified').map(c=>c.bank)).size],
+    ['Банков с продуктами',new Set(D.competitors.filter(c=>['Бизнес','Розница'].includes(c.segment)&&c.review==='verified').map(c=>c.bank)).size]];
+  const top=`<div class="grid summary">${counts.map(([s,n])=>`<div class="card">${s}<b>${n}</b></div>`).join('')}</div>
+    <div class="muted">${link(m.registry,'Реестр АРРФР')} · сверка ${esc(m.registry_checked||'не выполнена')} · обход сайтов ${esc(m.day||'нет данных')}. Банк может предлагать продукты обоих сегментов. Общие правила и описания госпрограмм не считаются предложениями банка. Условия исламского ADCB не переносятся на ADCB Kazakhstan.</div>
+    <div class="tabs market-tabs">${marketTabs.map((t,i)=>`<button data-market="${i}" aria-pressed="${i===bankTab}" class="${i===bankTab?'on':''}">${t}</button>`).join('')}</div>`;
+  const options=(values,current)=>values.map(v=>`<option ${v===current?'selected':''}>${esc(v)}</option>`).join('');
+  const tools=`<div class="reportTools">${[0,1,4,5].includes(bankTab)?`<input type="search" aria-label="Найти банк" placeholder="Найти банк" id="findBank" value="${esc(bankQuery)}">`:''}
+    ${bankTab===1?`<select id="product" aria-label="Категория"><option value="">Все категории</option>${options(cats,category)}</select>`:''}
+    ${bankTab===3?`<select id="lookback" aria-label="Период">${[1,7,30].map(n=>`<option value="${n}" ${days===n?'selected':''}>${n===1?'Сегодня':'За '+n+' дней'}</option>`).join('')}</select>`:''}</div>`;
+  function table(heads,rows,message='Нет совпадений.'){
+    return rows.length?`<table><thead><tr>${heads.map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table>`:`<p class="muted">${message}</p>`;
+  }
+  const filtered=banks.filter(relevant);
+  const ref=v=>link(v.url,v.title);
+  const terms=c=>`<table><tr><th>Продукт</th><th>Банк</th><th>Условия</th><th>Источник</th><th>Проверено</th></tr>${c}</table>`;
+  let content='';
+  if(bankTab===0){
+    content='<details><summary>Условия и статус сверки ('+D.competitors.length+')</summary>'+terms(comp)+'</details><p>Ссылки найдены автоматически. Отсутствие ссылки не означает отсутствие продукта.</p>'+table(['Банк','Результат обхода','Кредиты бизнесу','Категорий из '+cats.length,'Последний доступ','Материалы'],filtered.map(b=>[
+      site(b)+(b.name==='Halyk Bank'?' · база':''),esc(b.status)+(D.competitors.some(c=>c.bank===b.name)?'<br>'+esc([...new Set(D.competitors.filter(c=>c.bank===b.name).map(c=>c.segment))].join(' · ')):'<br>Нет подтверждённых условий'),b.credit?link(b.credit.url,b.credit.status)+'<br>'+esc(b.credit.day)+'<br>'+esc((b.credit.rates||[]).join(' · ')):'—',Object.keys(b.links).filter(k=>cats.includes(k)).length,esc(b.checked||'—'),
+      ['Тарифы','Новости','Отделения'].filter(k=>b.links[k]).map(k=>link(b.links[k].url,k)).join(' · ')||'—']));
+  }else if(bankTab===1){
+    content='<p>Предварительные фрагменты страниц. У одного банка могут быть разные сроки, суммы и программы. Проверьте условия по ссылке.</p>'+table(['Категория','Банк','Страница','Текст о ставке','Дата наблюдения'],filtered.flatMap(b=>items(b).map(([k,v])=>[
+      esc(k),esc(b.name),ref(v),esc(v.rates?.join(' · ')||'Требуется проверка')+(v.stale||!checked(b)?' · архив':''),esc(v.checked||b.checked||'—')])).sort((a,b)=>a[0].localeCompare(b[0],'ru')),'Для такой выборки нет распознанных страниц.');
+  }else if(bankTab===2){
+    const comparable=D.competitors.filter(c=>!c.conflict && c.review==='verified' && ['Бизнес','Розница'].includes(c.segment));
+    const shared=comparable.filter(c=>comparable.some(x=>x.category===c.category&&x.segment===c.segment&&x.bank==='Halyk Bank')&&comparable.some(x=>x.category===c.category&&x.segment===c.segment&&x.bank!=='Halyk Bank'));
+    content=D.competitors.filter(c=>c.conflict).map(c=>'<p class="nosrc">'+link(c.url,c.bank)+' · '+esc(c.condition)+'</p>').join('')+'<p>Продукты одной категории из обзора. Суммы и сроки могут различаться. Рейтинг не рассчитывается.</p>'+table(['Продукт','Банк','Опубликованные условия','Дата'],shared.map(c=>[esc(c.category),link(c.url,c.bank),esc(c.condition),esc(c.checked)]),'Нет пар для сравнения.');
+  }else if(bankTab===3){
+    const events=[...(m.changes||[])];
+    for(const e of D.daily?.changes||[])if(['Halyk','BCC'].includes(e.source)&&e.previous&&e.previous.value!==e.row.value)
+      events.push({day:e.day,bank:e.source,field:e.row.name,url:e.row.url,kind:'ГЭСВ',before:[e.previous.value+'%'],after:[e.row.value+'%']});
+    const cutoff=Date.parse(m.day)-(days-1)*86400000;
+    content='<p>Первое наблюдение служит базой. Смена ссылки или текста требует проверки и сама по себе не подтверждает изменение тарифа.</p>'+table(['Дата','Банк','Событие','Было','Стало'],events.filter(e=>Date.parse(e.day)>=cutoff).sort((a,b)=>b.day.localeCompare(a.day)).map(e=>[esc(e.day),esc(e.bank),link(e.url,e.field+' · '+e.kind),esc(e.before?.join(', ')||'—'),esc(e.after?.join(', ')||'—')]),'За выбранный период изменений не зафиксировано.');
+  }else if(bankTab===4||bankTab===5){
+    const field=bankTab===4?'Отделения':'Новости';
+    content='<p>'+(bankTab===4?'Проверьте доступность в нужном городе на карте банка. Банкомат не подтверждает наличие филиала.':'Официальные разделы новостей и пресс-центры банков.')+'</p>'+table(['Банк','Раздел на сайте','Последний доступ'],filtered.filter(b=>b.links[field]).map(b=>[esc(b.name),ref(b.links[field])+(b.links[field].articles||[]).map(a=>'<p>'+link(a.url,a.name)+'</p>').join(''),esc(b.checked)+(checked(b)?'':' · архив')]),'Ссылки не найдены.');
+  }else{
+    const advice=D.actions.filter(x=>/конкурент|сравнить публичные|гэсв|тариф/i.test(x.action));
+    content='<h2>Рекомендации последнего исследования</h2>'+ (advice.map(x=>'<p>'+esc(x.action)+' · '+esc(x.horizon)+' дней</p>').join('')||'<p>Для банков нет отдельных рекомендаций.</p>')+'<h2>Условия и статус сверки</h2>'+(comp?terms(comp):'Нет данных');
+  }
+  return top+tools+'<section id="marketResults" class="card">'+content+'</section>';
+}
+
 function render(){
   const D=DATA, app=$('#app');
+  const [page,title]=pages.find(([id])=>location.hash==='#'+id)||pages[0];
   const S=D.status||{};
   const banner=(S.last_result==='ошибка'||S.last_result==='успех с предупреждением')
-    ? `<div class="banner err"><b>${S.last_result==='ошибка'?'Последнее обновление не удалось':'Обновление прошло с предупреждением'}</b> (${dtf(S.last_attempt)}): ${esc(S.last_error)}. Показана последняя корректная версия данных. Следующий плановый запуск повторит попытку.</div>`
+    ? `<details class="banner err"><summary><b>${S.last_result==='ошибка'?'Последнее обновление не удалось':'Обновление прошло с предупреждением'}</b> (${dtf(S.last_attempt)})</summary>${esc(S.last_error)}. Показана последняя корректная версия данных. Следующий плановый запуск повторит попытку.</details>`
     : (S.last_success?`<div class="banner ok">Последнее успешное обновление: <b>${dtf(S.last_success)}</b>${S.last_result&&S.last_result!=='успех'?' · '+esc(S.last_result):''}${D.checked?' · последняя проверка источников: '+dtf(D.checked):''}</div>`:'');
-  const head=`<header><div><h1>Executive Dashboard · ${esc(D.region)}</h1><div class="muted">Период: ${esc(D.period||'—')} · Данные обновлены: ${dtf(D.updated)} · Только открытые источники · в панели только подтверждённые данные</div></div>
-  <div class="badges"><span class="b">✅ ${D.verification.verified}</span><span class="b">⚠️ ${D.verification.mismatch}</span><span class="b">❌ ${D.verification.not_found}</span><span class="b">🕓 ${D.verification.outdated}</span></div></header>`+banner;
-  if(!D.indicators.length){app.innerHTML=head+`<div class="empty"><b>Данных пока нет.</b><br>Панель заполнится сама после первого успешного планового исследования. Ничего нажимать не нужно.</div>`;return;}
+  const daily=D.daily||{}, sources=daily.sources||{}, errors=daily.errors||{}, reports=D.reports||[];
+  const weekly=D.weekly_updated||D.updated;
+  const checked=daily.checked_at?new Date(daily.checked_at).toLocaleString('ru-RU',{timeZone:'Asia/Almaty',dateStyle:'short',timeStyle:'short'})+' (КЗ)':esc(daily.day||'нет данных');
+  const stamp=(v,days)=>!v?'нет данных':Date.now()-Date.parse(v)>days*86400000?`<strong>${dtf(v)} · требуется обновление</strong>`:dtf(v);
+  const head=`<header><div><h1>${title} · ${esc(D.region)}</h1>
+    <div class="stamp"><span>Анализ Claude · ${stamp(weekly,8)}</span>
+    <a href="#daily">Сбор данных · ${checked}</a>
+    ${Object.keys(errors).length?'<a href="#daily">Без обновления: '+Object.keys(errors).length+'</a>':''}
+    ${daily.day && Date.now()-Date.parse(daily.checked_at||daily.day+'T07:00:00+05:00')>36*3600000?'<strong>Сбор задерживается</strong>':''}
+    ${location.search.includes('offline=1')?'<strong>Открыта сохранённая копия</strong>':''}</div></div></header>`;
   const groups=['Все',...new Set(D.indicators.map(i=>i.group))];
   const list=D.indicators.filter(i=>group==='Все'||i.group===group);
-  const tiles=list.map(i=>{const c=i.change_pct; const good=c==null?null:(i.direction_good==='down'?c<0:c>0); const cls=c==null||Math.abs(c)<0.05?'flat':good?'up':'down';
+  const isPoints=i=>i.unit.startsWith('%');
+  const change=i=>i.archived_since||!i.prev_period?null:isPoints(i)?
+    (Number.isFinite(i.prev_value)?Number((i.value-i.prev_value).toFixed(4)):null):i.change_pct;
+  const displayChange=i=>{
+    const n=change(i);
+    if(i.archived_since)return 'Последняя сверка '+esc(i.archived_since.slice(0,10));
+    if(!Number.isFinite(n))return 'Нет базы сравнения';
+    const prefix=i.name.startsWith('ВВП, индекс')?
+      'Рост '+fmt(+(i.prev_value-100).toFixed(2))+'% → '+fmt(+(i.value-100).toFixed(2))+'% · ':'';
+    return prefix+(n===0?'Без изменений':(n>0?'+':'')+fmt(n)+(isPoints(i)?' п.п.':'%'))+' к '+esc(i.prev_period);
+  };
+  const cards=items=>items.map(i=>{const c=change(i); const good=c==null?null:(i.direction_good==='down'?c<0:c>0); const cls=c==null||Math.abs(c)<0.05?'flat':good?'up':'down';
     return `<div class="card kpi"><div class="n">${esc(i.name)}</div><div class="v">${fmt(i.value)} <span class="n">${esc(i.unit)}</span></div>
-    <div class="ch ${cls}">${c==null?'сравнение недоступно':(c>0?'+':'')+c.toFixed(1)+'% к '+esc(i.prev_period)}</div>
+    <div class="ch ${cls}">${displayChange(i)}</div>
     <div class="src">${esc(i.period)} · ${link(i.url,i.source)}${i.status&&i.status!=='verified'?' · <span class="nosrc">'+esc(ST[i.status]||i.status)+'</span>':''}</div></div>`}).join('');
   const lv={green:'g',yellow:'y',red:'rd',na:'na'}, lt={green:'норма',yellow:'внимание',red:'тревога',na:'нет данных'};
   const warn=D.warnings.map(w=>`<tr><td><span class="dot ${lv[w.level]||'na'}"></span>${lt[w.level]||'нет данных'}</td><td>${esc(w.indicator)}</td><td>${fmt(w.value)} <span class="muted">${esc(w.period)}</span></td><td>${esc(w.mechanism)} <span class="lbl">ВЫВОД</span></td><td>${link(w.url)}</td></tr>`).join('');
   const opp=[...D.opportunities].sort((x,y)=>(y.a+y.b+y.c)-(x.a+x.b+x.c)).map((o,k)=>`<tr><td>${k+1}</td><td><b>${esc(o.title)}</b><div class="src">${esc(o.signal)} <span class="lbl">ФАКТ</span> · ${link(o.url)} · ${esc(o.status)}</div></td><td>${esc(o.segment)}<div class="src">${esc(o.products)} <span class="lbl">ГИПОТЕЗА</span></div></td><td class="r">${o.a}/${o.b}/${o.c}</td><td class="r"><b>${o.a+o.b+o.c}</b></td><td>${esc(o.confidence)}</td></tr>`).join('');
-  const comp=D.competitors.map(c=>`<tr><td>${esc(c.category)}</td><td>${esc(c.bank)}</td><td>${esc(c.condition)}</td><td>${link(c.url)}</td><td>${esc(c.checked)}</td></tr>`).join('');
+  const comp=D.competitors.map(c=>`<tr><td>${esc(c.category)}<br><small class="muted">${esc(c.segment)}</small></td><td>${esc(c.bank)}</td><td>${esc(c.condition)}</td><td>${link(c.url)}</td><td>${esc(c.checked)}<br>${esc(ST[c.review])}</td></tr>`).join('');
   const act=[30,60,90].map(h=>{const r=D.actions.filter(a=>+a.horizon===h);return r.length?`<tr><th colspan="5">${h} дней</th></tr>`+r.map(a=>`<tr><td>${esc(a.action)} <span class="lbl">РЕКОМЕНДАЦИЯ</span></td><td>${esc(a.signal_id)}</td><td>${esc(a.segment)}</td><td>${esc(a.kpi)}</td><td>${esc(a.priority)}</td></tr>`).join(''):''}).join('');
   const chg=(D.changes||[]).map(c=>'<li>'+esc(c)+'</li>').join('');
   const evs=(D.events||[]).map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.title)} <span class="lbl">ФАКТ</span></td><td>${esc(e.type)}</td><td>${esc(e.significance)}</td><td>${link(e.url)}</td></tr>`).join('');
-  const bars=list.filter(i=>i.change_pct!=null), mx=Math.max(5,...bars.map(i=>Math.abs(i.change_pct)));
-  const chart=bars.length?`<svg viewBox="0 0 640 ${bars.length*30+20}" width="100%" role="img" aria-label="Изменение показателей">${bars.map((i,k)=>{const y=10+k*30,w=Math.abs(i.change_pct)/mx*180,x=i.change_pct>=0?400:400-w,good=i.direction_good==='down'?i.change_pct<0:i.change_pct>0;return `<text x="0" y="${y+15}" font-size="12" fill="currentColor">${esc(i.name).slice(0,42)}</text><rect x="${x}" y="${y+3}" width="${w}" height="16" rx="3" fill="${good?'var(--up)':'var(--down)'}" opacity=".8"/><text x="${i.change_pct>=0?x+w+6:x-6}" y="${y+15}" font-size="12" text-anchor="${i.change_pct>=0?'start':'end'}" fill="currentColor">${(i.change_pct>0?'+':'')+i.change_pct.toFixed(1)}%</text>`}).join('')}<line x1="400" x2="400" y1="0" y2="${bars.length*30+20}" stroke="var(--line)"/></svg>`:'<div class="muted">Нет сопоставимых периодов для сравнения.</div>';
-  app.innerHTML=head+`<div class="tabs">${groups.map(g=>`<button class="${g===group?'on':''}" data-g="${esc(g)}">${esc(g)}</button>`).join('')}</div>
-  <section class="card"><h2>Что изменилось с прошлого периода</h2>${chg?'<ul>'+chg+'</ul>':'<div class="muted">—</div>'}</section>
-  <div class="grid kpis" style="margin-top:12px">${tiles}</div>
-  <section class="grid two"><div class="card"><h2>Regional Pulse: изменение к прошлому периоду</h2>${chart}</div>
-  <div class="card"><h2>Early Warning</h2>${warn?`<table><tr><th>Статус</th><th>Индикатор</th><th>Значение</th><th>Механизм</th><th></th></tr>${warn}</table>`:'<div class="muted">Нет данных.</div>'}</div></section>
-  <section class="card"><h2>Business Opportunity Radar</h2>${opp?`<table><tr><th>#</th><th>Возможность и сигнал</th><th>Сегмент и продукты</th><th class="r">A/B/C</th><th class="r">Итог</th><th>Уверенность</th></tr>${opp}</table><div class="src">A — привлекательность, B — подтверждённость, C — применимость продуктов; шкала 1–5, экспертная эвристика.</div>`:'<div class="muted">Нет данных.</div>'}</section>
-  <section class="card"><h2>Competitor Intelligence</h2>${comp?`<table><tr><th>Категория</th><th>Банк</th><th>Публичное условие</th><th></th><th>Проверено</th></tr>${comp}</table>`:'<div class="muted">Нет данных.</div>'}</section>
-  <section class="card"><h2>События мониторинга</h2>${evs?`<table><tr><th>Дата</th><th>Событие</th><th>Тип</th><th>Значимость</th><th></th></tr>${evs}</table>`:'<div class="muted">Новых событий нет.</div>'}</section>
-  <section class="card"><h2>Management Action Plan</h2>${act?`<table><tr><th>Действие</th><th>Основание</th><th>Сегмент</th><th>KPI</th><th>Приоритет</th></tr>${act}</table>`:'<div class="muted">Нет данных.</div>'}</section>
-  <section class="card"><h2>Неподтверждённые данные и ограничения</h2>${D.gaps.length?'<ul>'+D.gaps.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>':'<div class="muted">—</div>'}</section>`;
-  app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{group=b.dataset.g;render();});
+  const chart=[true,false].map(points=>{
+    const bars=list.filter(i=>isPoints(i)===points&&Number.isFinite(change(i)));
+    if(!bars.length)return '';
+    const mx=Math.max(0.01,...bars.map(i=>Math.abs(change(i))));
+    return '<h3>'+(points?'Изменение в процентных пунктах':'Относительное изменение, %')+'</h3>'+bars.map(i=>{
+      const value=change(i),good=i.direction_good==='down'?value<0:value>0;
+      const tone=value===0?'flat':good?'up':'down';
+      return `<div class="trend-row"><span>${esc(i.name)}<br><small class="muted">${esc(i.prev_period)} → ${esc(i.period)}</small></span>
+        <div class="trend-track ${tone}" aria-hidden="true"><i style="${value<0?'right':'left'}:50%;width:${Math.abs(value)/mx*50}%"></i></div>
+        <b class="${tone}">${value>0?'+':''}${fmt(value)}${points?' п.п.':'%'}</b></div>`;
+    }).join('');
+  }).join('')||'<div class="muted">Нет сопоставимых периодов для сравнения.</div>';
+  const filters=`<div class="tabs">${groups.map(g=>`<button class="${g===group?'on':''}" data-g="${esc(g)}">${esc(g)}</button>`).join('')}</div>`;
+  const summary=[['metrics','Показатели',D.indicators],['risks','Индикаторы риска',D.warnings],
+    ['radar','Возможности',D.opportunities],['events','События',D.events||[]],['plan','Действия',D.actions]]
+    .map(([id,label,items])=>`<a class="card" href="#${id}">${label} ↗<b>${items.length}</b></a>`).join('');
+  const entry=(label,text,extra='')=>`<div class="entry"><div class="muted">${label}</div><p>${text}</p>${extra}</div>`;
+  const actions=D.actions.filter(x=>Number(x.horizon)===30).sort((a,b)=>Number(b.priority==='высокий')-Number(a.priority==='высокий'));
+  const priorities=actions.slice(0,3).map(x=>entry(esc(x.segment)+' · '+esc(x.priority)+' приоритет',esc(x.action),`<div class="muted">Результат · ${esc(x.kpi)}</div>`)).join('');
+  const signals=D.warnings.filter(x=>['red','yellow'].includes(x.level)).sort((a,b)=>Number(b.level==='red')-Number(a.level==='red')).slice(0,3)
+    .map(x=>entry(lt[x.level]+' · '+esc(x.period),link(x.url,x.indicator)+' · '+fmt(x.value),esc(x.mechanism))).join('');
+  const unavailable=Object.keys(errors).map(name=>{
+    const archived=daily.archive?.[name];
+    const prior=sources[name];
+    const note=prior?'Последние данные ниже за '+esc(prior.checked)+'.':
+      archived?`В отчёте от ${esc(archived.checked)} указано: ${esc(archived.condition)} · ${link(archived.url,'Условия банка')}`:
+      'Подтверждённых данных для показа пока нет.';
+    return `<div class="entry"><b>${esc(archived?.bank||name)}</b> · Обновление не подтверждено. <p>${note}</p></div>`;
+  }).join('');
+  const feed=Object.entries(sources).map(([name,src])=>`<section class="card"><h2>${esc(name)}</h2>
+    <div class="muted">Последний успешный сбор · ${esc(src.checked)}${daily.fallbacks?.[name]?' · резервный источник':''}</div>
+    ${src.rows.map(r=>entry(esc(r.period||'Дата публикации не указана'),link(r.url,r.name)+(r.value!=null?' · <b>'+fmt(r.value)+' '+esc(r.unit)+'</b>':''))).join('')}</section>`).join('');
+  const headlines=Object.entries(sources).filter(([n])=>['Акимат','Новости БНС'].includes(n)).reverse()
+    .flatMap(([name,src])=>src.rows.map(r=>entry(esc(name)+(r.period?' · '+esc(r.period):' · собрано '+esc(src.checked)),link(r.url,r.name)))).slice(0,3).join('');
+  const reportDate=r=>r.id.slice(6,8)+'.'+r.id.slice(4,6)+'.'+r.id.slice(0,4);
+  const changes=`<section class="card"><h2>Что изменилось с прошлого периода</h2>${chg?'<ul>'+chg+'</ul>':'Нет изменений'}</section>`;
+  const currency=(sources['НБРК']?.rows||[]).map(r=>`<span><b>${esc(r.name)}</b> ${fmt(r.value)} ₸</span>`).join('');
+  const fx=currency?`<div class="rates"><a href="#daily">Курсы НБРК</a>${currency}<span class="muted">на ${esc(sources['НБРК'].rows[0].period)} · предварительно</span></div>`:'';
+  function briefing(){
+    const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Almaty'}).format(new Date());
+    const date=v=>esc((v||'').split('-').reverse().join('.'));
+    const market=D.market||{};
+    const current=(daily.changes||[]).filter(e=>e.day===today);
+    const updates=current.filter(e=>e.previous && e.previous.value!==e.row.value && e.row.value!=null);
+    const stories=current.filter(e=>!e.previous && e.row.value==null && e.row.period===today);
+    const dailyLines=updates.map(e=>entry(esc(e.source)+' · '+esc(e.row.period||e.day),
+      link(e.row.url,e.row.name)+' · '+fmt(e.previous.value)+' → <b>'+fmt(e.row.value)+' '+esc(e.row.unit)+'</b>'));
+    dailyLines.push(...stories.map(e=>entry(esc(e.source),link(e.row.url,e.row.name))));
+    const empty=daily.day!==today?'Сегодняшний сбор ещё не поступил.':Object.keys(errors).length?
+      'В доступных источниках изменений не найдено. Часть источников не обновилась.':'Новых значений и публикаций за сегодня не найдено.';
+    const changesToday=dailyLines.length?dailyLines.slice(0,3).join(''):'<p>'+empty+'</p>';
+    const since=Date.parse(today)-6*86400000;
+    const activity=(market.changes||[]).filter(e=>Date.parse(e.day)>=since);
+    for(const e of daily.changes||[]){
+      if(['Halyk','BCC'].includes(e.source)&&e.previous&&e.previous.value!==e.row.value&&Date.parse(e.day)>=since)
+        activity.push({day:e.day,bank:e.source,field:e.row.name,kind:'ГЭСВ',before:[e.previous.value+'%'],after:[e.row.value+'%'],url:e.row.url});
+    }
+    const moves=activity.sort((a,b)=>b.day.localeCompare(a.day)).slice(0,3).map(e=>entry(date(e.day)+' · '+esc(e.bank),
+      link(e.url,e.field+' · '+e.kind),e.after?esc(e.before.join(', ')+' → '+e.after.join(', ')):'')).join('');
+    const bankCount=(market.banks||[]).filter(b=>b.status==='Каталог найден').length;
+    const report=reports[0], body=report?.body||'';
+    const mainPoint=body.match(/^(?:- )?\[РЕКОМЕНДАЦИЯ\]\s*(?:Главное:\s*)?(.+)$/mi)?.[1]||
+      body.match(/^(?:- )?\[ВЫВОД\]\s*(.+)$/mi)?.[1];
+    const selected=[/базовая ставка/i,/годовая инфляция/i,/кредиты банковского сектора/i,/кредиты малому/i,/депозиты резидентов/i]
+      .map(rx=>D.indicators.find(i=>rx.test(i.name))).filter(Boolean);
+    const metrics=selected.map(i=>{
+      const delta=displayChange(i)+(i.status!=='verified'?' · '+esc(ST[i.status]):'');
+      return `<div class="card metric"><div class="muted">${esc(i.name)}</div><strong>${fmt(i.value)} <small>${esc(i.unit)}</small></strong>
+        <div>${delta}</div><div class="src">${link(i.url,i.period)}</div></div>`;
+    }).join('');
+    const steps=actions.filter(a=>!/внутренн|своего филиала|клиентской баз/i.test(a.action+' '+a.kpi)).slice(0,3);
+    const tasks=steps.map(a=>`<li><b>${esc(a.segment)}</b> · ${esc(a.action)}</li>`).join('');
+    return `<div class="morning">
+      <section class="card lead"><div class="brief-label">Главный вывод Claude · ${report?esc(reportDate(report)):'нет отчёта'}</div>
+        <p>${mainPoint?inline(mainPoint.replaceAll('**','').replace(/^./,letter=>letter.toUpperCase()),true):'В последнем исследовании нет отдельного заключения.'}</p>
+        <a class="jump" href="#reports">Открыть исследование →</a></section>
+      <section class="card"><h2>Что изменилось сегодня</h2><div class="muted">${date(today)} · предварительные данные</div>
+        ${changesToday}<a class="jump" href="#daily">Ежедневный обзор →</a></section></div>
+      <div class="brief-heading"><h2>Ключевые показатели</h2><a class="jump" href="#trend">Динамика →</a></div>
+      <div class="grid featured">${metrics||'Нет подтверждённых показателей.'}</div>
+      <div class="morning"><section class="card"><h2>Задачи на неделю</h2><div class="muted">Предлагаемые первые шаги из плана на 30 дней</div>
+      ${tasks?'<ol>'+tasks+'</ol>':'<p>Нет подходящих действий.</p>'}<a class="jump" href="#plan">Открыть план →</a></section>
+      <section class="card"><h2>Активность конкурентов</h2><div class="muted">За 7 дней · ${market.day?'проверка '+date(market.day):'нет данных'}</div>
+      ${moves||'<p>'+(bankCount?'В отслеживаемых данных изменений не зафиксировано.':'Нет доступных наблюдений.')+'</p>'}
+      <p class="src">Найдены разделы у ${bankCount} из ${(market.banks||[]).length} записей. Изменения требуют проверки.</p>
+      <a class="jump" href="#banks" id="recentBanks">Изменения за неделю →</a></section></div>`;
+  }
+  const panels={
+    overview: `${fx}${page==="overview"?briefing():""}<div class="brief-heading"><h2>Обзор исследования</h2></div><div class="grid summary">${summary}</div><div class="desk"><div class="grid">
+      <section class="card focus"><h2>Приоритеты на 30 дней</h2>${priorities||'Нет рекомендаций на этот период.'}<a class="jump" href="#plan">Весь план действий →</a></section>
+      <section class="card"><h2>Возможности роста</h2>${[...D.opportunities].sort((a,b)=>b.a+b.b+b.c-a.a-a.b-a.c).slice(0,3).map(x=>entry(esc(x.segment),link(x.url,x.title),esc(x.products))).join('')||'Нет данных'}<a class="jump" href="#radar">Все возможности →</a></section></div>
+      <div class="grid"><section class="card"><h2>Риски для проверки</h2>${signals||'<p>Нет отмеченных сигналов.</p>'}<a class="jump" href="#risks">Все индикаторы →</a></section>
+      <section class="card"><h2>Новые публикации</h2><div class="muted">До проверки аналитиком</div>${headlines||'<p>Нет публикаций.</p>'}<a class="jump" href="#daily">Ежедневный обзор →</a></section></div></div>`,
+    daily: `<section class="card"><h2>Предварительные данные · ${esc(daily.day||'сбор ещё не выполнен')}</h2>
+      Показатели по РК. Для валют указана дата действия курса. Эти наблюдения ещё не прошли проверку Claude.
+      ${unavailable}</section>
+      <div class="grid two">${feed}</div>`,
+    sector: `<div class="grid kpis">${cards(D.indicators.filter(i=>i.group==='Банки'))||'Нет банковских показателей'}</div>`,
+    reports: reports.length?`<div class="reportTools"><select aria-label="Исследование" id="archive">${reports.map((r,i)=>`<option value="${i}">Исследование · ${esc(reportDate(r))}</option>`).join('')}</select><button id="print">Печать / PDF</button></div><article class="report"></article>`:'Пока нет исследований',
+    metrics: filters+`<div class="grid kpis" style="margin-top:12px">${cards(list)||'<div class="empty">Показателей пока нет.</div>'}</div>`,
+    trend: filters+`<section class="card chart"><h2>Изменение к прошлому периоду</h2>${chart}</section>`+changes,
+    risks: `<section class="card"><h2>Риски и ранние сигналы</h2>${warn?`<table><tr><th>Статус</th><th>Индикатор</th><th>Значение</th><th>Механизм</th><th></th></tr>${warn}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
+    radar: `<section class="card"><h2>Возможности роста</h2>${opp?`<table><tr><th>#</th><th>Возможность и сигнал</th><th>Сегмент и продукты</th><th class="r">A/B/C</th><th class="r">Итог</th><th>Уверенность</th></tr>${opp}</table><div class="src">A — привлекательность, B — подтверждённость, C — применимость продуктов; шкала 1–5, экспертная эвристика.</div>`:'<div class="muted">Нет данных.</div>'}</section>`,
+    banks: page==='banks'?marketHTML(D,comp):'',
+    events: `<section class="card"><h2>События мониторинга</h2>${evs?`<table><tr><th>Дата</th><th>Событие</th><th>Тип</th><th>Значимость</th><th></th></tr>${evs}</table>`:'<div class="muted">Новых событий нет.</div>'}</section>`,
+    plan: `<section class="card"><h2>План действий на 30, 60 и 90 дней</h2>${act?`<table><tr><th>Действие</th><th>Основание</th><th>Сегмент</th><th>KPI</th><th>Приоритет</th></tr>${act}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
+    gaps: (!S.last_error?.includes('дашборд-артефакт не обновлён')?banner:'')+`<section class="card"><h2>Проверка источников</h2>${esc(D.period)}<p>Сверено: ${fmt(D.verification.verified)} · Расхождения: ${fmt(D.verification.mismatch)} · Не найдено: ${fmt(D.verification.not_found)} · Устарело: ${fmt(D.verification.outdated)} · Архив: ${fmt(D.verification.archived)} · Без сверки: ${fmt(D.verification.pending)}</p>
+    <p class="muted">Считаем основные значения показателей, сообщения о событиях и условия продуктов, включая дополнения к отчёту. Оценки, прогнозы аналитика и рекомендации не входят. Срезы на дату старше 45 дней и условия банков старше 7 дней требуют обновления. Архивные значения исключены из графика динамики.</p>
+    <details><summary>Журнал сверки (${D.reviews.length})</summary><table><thead><tr><th>Источник и факт</th><th>Результат</th><th>Сверено</th><th>Основание</th></tr></thead><tbody>${D.reviews.map(r=>'<tr><td>'+link(r.url,r.label)+'</td><td>'+esc(ST[r.state])+'</td><td>'+esc(r.date||'—')+'</td><td>'+esc(r.note||'—')+'</td></tr>').join('')}</tbody></table></details></section><section class="card"><h2>Неподтверждённые данные и ограничения</h2>${D.gaps.length?'<ul>'+D.gaps.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>':'<div class="muted">—</div>'}</section>`
+  };
+  const links=pages.map(([id,label,path])=>`<a href="#${id}" ${id===page?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>${label}</a>`).join('');
+  app.innerHTML=`<nav id="sections" aria-label="Разделы"><div class="brand"><span>RBI</span>Kazakhstan</div>${links}</nav>
+    <main><button id="menu" aria-controls="sections" aria-expanded="false">☰ Разделы</button>${head}${panels[page]}</main>`;
+  if($('#archive')){
+    const select=$('#archive');
+    select.onchange=()=>{
+      const current=reports[select.value];
+      const article=$('.report');
+      article.innerHTML=reportHTML(current,D.region,reportDate(current));
+      const contents=$('#contents');
+      contents.onchange=()=>document.getElementById(contents.value).scrollIntoView();
+      $('#topReport').onclick=()=>{contents.selectedIndex=0; window.scrollTo(0,0)};
+    };
+    select.onchange();
+    $('#print').onclick=()=>window.print();
+  }
+  if(page==='banks'){
+    app.querySelectorAll('[data-market]').forEach(btn=>btn.onclick=()=>{
+      bankTab=Number(btn.dataset.market);bankQuery='';render();
+      document.querySelector('.market-tabs .on').focus();
+    });
+    if($('#findBank'))$('#findBank').oninput=e=>{
+      bankQuery=e.target.value;
+      const fragment=document.createElement('div');
+      fragment.innerHTML=marketHTML(D,comp);
+      $('#marketResults').replaceWith(fragment.querySelector('#marketResults'));
+    };
+    if($('#product'))$('#product').onchange=e=>{category=e.target.value;render();$('#product').focus()};
+    if($('#lookback'))$('#lookback').onchange=e=>{days=Number(e.target.value);render();$('#lookback').focus()};
+  }
+  if(page==='overview' && $('#recentBanks'))$('#recentBanks').onclick=()=>{bankTab=3;days=7;bankQuery=''};
+  const menu=$('#menu'), nav=$('#sections');
+  menu.onclick=()=>{nav.classList.add('open');menu.setAttribute('aria-expanded','true');nav.querySelector('[aria-current]').focus()};
+  const close=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus()};
+  app.onclick=e=>{if(nav.classList.contains('open') && (e.target===app || e.target.closest('a')))close()};
+  document.onkeydown=e=>{if(e.key==='Escape' && nav.classList.contains('open'))close()};
+  app.querySelectorAll('.tabs button[data-g]').forEach(b=>b.onclick=()=>{group=b.dataset.g;render();Array.from(app.querySelectorAll("[data-g]")).find(el=>el.dataset.g===group).focus();});
 }
+window.onhashchange=()=>{render();window.scrollTo(0,0)};
 render();
+// Recheck the published file on return and while the portal is open.
+if(location.protocol==='https:'){
+  let lastCheck=0;
+  const localDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Almaty'}).format(new Date());
+  let shownDay=localDay();
+  async function refreshPortal(){
+    if(document.hidden)return;
+    if(shownDay!==localDay()){shownDay=localDay();if(!location.hash||location.hash==='#overview')render()}
+    if(Date.now()-lastCheck<60000)return;
+    lastCheck=Date.now();
+    try{
+      const res=await fetch('./version.txt?check='+lastCheck,{cache:'no-store'});
+      if(!res.ok)return;
+      const next=(await res.text()).trim();
+      if(/^[a-f0-9]{64}$/.test(next) && next!=='__PORTAL_VERSION__' && new URL(location.href).searchParams.get('v')!==next){
+        const url=new URL(location.href);
+        url.searchParams.set('v',next);
+        location.replace(url);
+      }
+    }catch{ /* Keep the current page available during outages. */ }
+  }
+  setInterval(refreshPortal, 600000);
+  document.addEventListener('visibilitychange',refreshPortal);
+}
 </script></body></html>

@@ -19,8 +19,32 @@
 Только стандартная библиотека Python; Excel-выгрузка создаётся, если доступен openpyxl.
 """
 import argparse, csv, datetime as dt, hashlib, io, json, os, re, shutil, subprocess, sys
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from analytics.evidence import audit, key, BCC, CONFLICT, retain_indicators, with_offers
+
+
+def portal_data(data):
+    return with_offers(data, rjson(P("config", "supplement.json"), {}))
+
+
+def refresh_snapshot(data, previous):
+    retain_indicators(data, previous, rjson(P("config", "evidence.json"), {}))
+    for item in data["indicators"]:
+        if item.get("unit", "").startswith("%"):
+            item["change_pct"] = None
+            old = item.get("prev_value")
+            item["change_pp"] = (round(item["value"] - old, 4)
+                                 if isinstance(old, (float, int)) and item.get("prev_period") else None)
+    data["verification"] = reviewed(portal_data(data))[0]
+
+
+def reviewed(data):
+    today = now().date()
+    return audit(data, rjson(P("config", "evidence.json"), {}), today)
+
 P = lambda *a: os.path.join(ROOT, *a)
 HIST = P("data", "history")
 STATE = P("data", "state")
@@ -223,7 +247,7 @@ def region():
     path = P("config", "region.md")
     if not os.path.exists(path):
         return ""
-    for line in open(path, encoding="utf-8"):
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
         m = re.match(r"\s*РЕГИОН\s*:\s*(.+)", line)
         if m:
             r = m.group(1).strip()
@@ -386,6 +410,8 @@ def cmd_commit(a, g):
     inbox = P("data", "inbox", a.run)
     rows_in = rjson(os.path.join(inbox, "rows.json"), {})
     snap = rjson(os.path.join(inbox, "snapshot.json"))
+    if snap is not None and snap.get("region") != region():
+        die("Снимок относится к другому региону")
     t = now()
     added, dups, rejected, rej_msgs = {}, 0, 0, []
     before = {n: (sha(os.path.join(HIST, n + ".csv")), len(read_table(n)[1])) for n in TABLES}
@@ -428,6 +454,8 @@ def cmd_commit(a, g):
             restore(a.run)
             die("данные для дашборда не прошли проверку: " + " | ".join(probs[:10]))
         prev = rjson(LATEST)
+        if prev and prev.get("region") != region():
+            prev = None
         if lock["task"] == "monitoring" and prev:
             # мониторинг меняет только события и конкурентов; базой сравнения остаётся прошлое исследование
             ev = [f"Событие: {e.get('date','')} · {e.get('title','')}" for e in snap.get("events", [])
@@ -438,15 +466,18 @@ def cmd_commit(a, g):
             pi = {i["name"]: i for i in (prev or {}).get("indicators", [])}
             for i in snap.get("indicators", []):
                 p = pi.get(i["name"])
-                if i.get("change_pct") is None and p and p.get("period") != i.get("period") \
+                if i.get("change_pct") is None and i.get("prev_value") is None and p and p.get("period") != i.get("period") \
                         and isinstance(p.get("value"), (int, float)) and p["value"] != 0:
                     i["prev_value"], i["prev_period"] = p["value"], p.get("period", "")
                     i["change_pct"] = round((i["value"] - p["value"]) / abs(p["value"]) * 100, 2)
             snap["changes"] = changes(prev, snap)
             if prev:
                 wjson(PREVIOUS, prev)
+        snap["weekly_updated"] = ((prev.get("weekly_updated") or prev.get("updated"))
+                                  if lock["task"] == "monitoring" and prev else iso(t))
         snap["updated"] = iso(t)
         snap["run_id"] = a.run
+        refresh_snapshot(snap, prev)
         wjson(LATEST, snap)
         if rjson(LATEST) != snap:
             restore(a.run)
@@ -454,21 +485,22 @@ def cmd_commit(a, g):
     elif rjson(LATEST):
         latest = rjson(LATEST)
         latest["checked"] = iso(t)
+        refresh_snapshot(latest, None)
         wjson(LATEST, latest)
     result = "успех" if not no_new or snap is not None else "успех: новых данных нет"
     st.update({"last_success": iso(t), "last_result": result, "last_error": "", "consecutive_failures": 0,
                "runs_total": int(st.get("runs_total", 0)) + 1, "last_rejected": rej_msgs[:20]})
     wjson(STATUS, st)
     export_xlsx()
-    build_dashboard()
-    if os.path.exists(LOCK):
-        os.remove(LOCK)
     os.makedirs(P("data", "runs"), exist_ok=True)
     if os.path.isdir(inbox):
         dst = P("data", "runs", a.run)
         if os.path.exists(dst):
             shutil.rmtree(dst)
         shutil.move(inbox, dst)
+    build_dashboard()
+    if os.path.exists(LOCK):
+        os.remove(LOCK)
     csum = ",".join(f"{n}:{sha(os.path.join(HIST, n + '.csv'))}" for n in TABLES)
     log({"run_id": a.run, "задача": lock["task"], "начало": lock["started"], "окончание": iso(now()), "результат": result,
          "добавлено строк": json.dumps(added, ensure_ascii=False), "дублей пропущено": dups, "отклонено строк": rejected,
@@ -521,11 +553,48 @@ def cmd_warn(a, g):
 
 
 def build_dashboard():
-    tpl = open(P("dashboard", "template.html"), encoding="utf-8").read()
+    tpl = Path(P("dashboard", "template.html")).read_text(encoding="utf-8")
     data = rjson(LATEST) or {"region": region() or "[РЕГИОН]", "period": "", "updated": "",
                              "verification": {"verified": 0, "mismatch": 0, "not_found": 0, "outdated": 0},
                              "indicators": [], "warnings": [], "opportunities": [], "competitors": [], "actions": [],
                              "gaps": [], "changes": [], "events": []}
+    if data["region"] != region() or validate_snapshot(data):
+        die("Нужен корректный снимок для выбранного региона")
+    daily = rjson(P("data", "daily", "observations.json")) or {}
+    data = portal_data(data)
+    data["verification"], data["reviews"] = reviewed(data)
+    by_key = {r["token"]:r["state"] for r in data["reviews"]}
+    for offer in data["competitors"]:
+        offer["review"] = by_key.get(key(data["region"], "competitors", offer), "pending")
+    for c in data["competitors"]:
+        if c.get("url", "").rstrip("/") == BCC.rstrip("/"):
+            c.update(condition=CONFLICT, conflict=True)
+    for item in data["indicators"]:
+        item["status"] = by_key[key(data["region"], "indicators", item)]
+    data["daily"] = daily if daily.get("region") == data["region"] else {}
+    if data["daily"]:
+        from collectors.banks import PRODUCTS
+        archived = {}
+        for bank in daily.get("errors", {}):
+            if bank not in PRODUCTS or bank in daily.get("sources", {}):
+                continue
+            matches = [c for c in data["competitors"] if c.get("url") == PRODUCTS[bank]
+                       and c.get("checked") and c.get("condition")]
+            if matches:
+                archived[bank] = max(matches, key=lambda c: c["checked"])
+        data["daily"]["archive"] = archived
+    for offer in data["competitors"]:
+        if offer.get("segment") is None:
+            offer["segment"] = "Розница" if "розничн" in offer["category"].lower() else "Бизнес" if any(
+                word in offer["category"].lower() for word in ("бизнес", "для ип", "мсб", "овердрафт малому")) else "Не указан"
+    data["market"] = rjson(P("data", "daily", "market.json"), {})
+    data["reports"] = []
+    for report in sorted(Path(P("data", "runs")).glob("*-weekly/report.md"), reverse=True):
+        snapshot = report.with_name("snapshot.json")
+        if snapshot.exists() and rjson(str(snapshot)).get("region") == data["region"]:
+            data["reports"].append({"id": report.parent.name, "body": report.read_text(encoding="utf-8")})
+        if len(data["reports"]) >= 12:
+            break
     st = status()
     data["status"] = {k: st.get(k, "") for k in ("last_success", "last_attempt", "last_result", "last_error",
                                                   "consecutive_failures")}
@@ -534,8 +603,10 @@ def build_dashboard():
     i, j = tpl.index(start), tpl.index(end)
     html = tpl[:i + len(start)] + "\nconst DATA = " + blob + ";\n" + tpl[j:]
     os.makedirs(P("dashboard", "build"), exist_ok=True)
-    with open(P("dashboard", "build", "index.html"), "w", encoding="utf-8") as f:
-        f.write(html)
+    target = Path(P("dashboard", "build", "index.html"))
+    tmp = target.with_suffix(".tmp")
+    tmp.write_text(html, encoding="utf-8")
+    tmp.replace(target)
 
 
 def export_xlsx():
@@ -563,6 +634,12 @@ def export_xlsx():
 
 def cmd_build(a, g):
     build_dashboard()
+    if a.sync_counts and os.path.exists(LATEST):
+        data = rjson(LATEST)
+        totals = reviewed(portal_data(data))[0]
+        if data.get("verification") != totals:
+            data["verification"] = totals
+            wjson(LATEST, data)
     print("dashboard/build/index.html собран")
 
 
@@ -590,14 +667,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-git", action="store_true")
     sp = ap.add_subparsers(dest="cmd", required=True)
+    sp.add_parser("daily", help="Собрать предварительные открытые данные без Claude и Git")
+    sp.add_parser("market", help="Сверить реестр и публичные страницы банков")
     s = sp.add_parser("start"); s.add_argument("--task", required=True, choices=["weekly", "monitoring", "manual"])
     s = sp.add_parser("commit"); s.add_argument("--run", required=True)
     s = sp.add_parser("fail"); s.add_argument("--run", required=True); s.add_argument("--reason", required=True)
     s = sp.add_parser("warn"); s.add_argument("--run", required=True); s.add_argument("--message", required=True)
-    sp.add_parser("build-dashboard")
+    sp.add_parser("build-dashboard").add_argument("--sync-counts", action="store_true")
     s = sp.add_parser("set-url"); s.add_argument("url")
     sp.add_parser("status")
     a = ap.parse_args()
+    if a.cmd == "market":
+        from collectors.market import run
+        run(ROOT, now().date().isoformat())
+        return
+    if a.cmd == "daily":
+        from collectors.daily import run
+        sys.exit(run(ROOT, region(), now().date().isoformat()))
     g = Git(not a.no_git)
     {"start": cmd_start, "commit": cmd_commit, "fail": cmd_fail, "warn": cmd_warn, "build-dashboard": cmd_build,
      "set-url": cmd_set_url, "status": cmd_status}[a.cmd](a, g)
