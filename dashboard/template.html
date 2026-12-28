@@ -184,13 +184,14 @@ const pages = [
   ['trend','Динамика','M3 18l6-7 4 4 8-10m-7 0h7v7'],
   ['risks','Риски','M12 3L2 21h20L12 3z M12 10v4m0 3v.3'],
   ['radar','Возможности','M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 9-9'],
+  ['employers','Работодатели','M3 21V8l9-5 9 5v13H3zm5-10v6m8-6v6'],
   ['banks','Конкуренты','M2 9l10-6 10 6H2zm4 3v6m6-6v6m6-6v6M3 21h18'],
   ['events','События','M3 5h18v16H3zM7 3v5m10-5v5M3 11h18'],
   ['plan','План действий','M3 6l2 2 4-5m3 3h9M3 15l2 2 4-5m3 3h9'],
   ['reports','Отчёты','M5 3h10l4 4v14H5zM9 11h6m-6 5h6'],
   ['gaps','Ограничения','M12 3l8 3v6q0 6-8 10-8-4-8-10V6zM12 8v5m0 3v.2']
 ];
-let group='Все';
+let group='Все', employerQuery='', employerMode='all';
 const tags={'ФАКТ':'fact','ВЫВОД':'insight','РЕКОМЕНДАЦИЯ':'advice','ГИПОТЕЗА':'hypothesis'};
 function inline(text,brief=false){
   const token=/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|https:\/\/[^\s<>\])]+|\*\*(.+?)\*\*|\[(ФАКТ|ВЫВОД|РЕКОМЕНДАЦИЯ|ГИПОТЕЗА)\]/g;
@@ -310,6 +311,57 @@ function marketHTML(D,comp){
     content='<h2>Рекомендации последнего исследования</h2>'+ (advice.map(x=>'<p>'+esc(x.action)+' · '+esc(x.horizon)+' дней</p>').join('')||'<p>Для банков нет отдельных рекомендаций.</p>')+'<h2>Условия и статус сверки</h2>'+(comp?terms(comp):'Нет данных');
   }
   return top+tools+'<section id="marketResults" class="card">'+content+'</section>';
+}
+
+function employerHTML(D){
+  const data=D.employers||{}, all=data.companies||[], ai=data.analysis||{};
+  const ranked=[...all].sort((a,b)=>Number(!!b.assessment?.ready)-Number(!!a.assessment?.ready)||
+    (b.assessment?.total||0)-(a.assessment?.total||0)||a.name.localeCompare(b.name,'ru'));
+  const q=employerQuery.trim().toLowerCase();
+  const list=ranked.filter(c=>(!q||[c.name,c.bin,c.territory].join(' ').toLowerCase().includes(q))&&
+    (employerMode!=='ready'||c.assessment?.ready));
+  const ready=ranked.filter(c=>c.assessment?.ready);
+  const candidate=c=>{
+    const a=c.assessment||{}, review=ai[c.bin];
+    const refs=(c.evidence||[]).map(e=>link(e.url,e.source)+' · '+esc(e.checked)).join('<br>');
+    const signals=(c.signals||[]).map(s=>'<p>'+link(s.url,s.text)+' · проверено '+esc(s.checked)+'</p>').join('');
+    return `<section class="card employer-card"><h2>${esc(c.name)}</h2>
+      <div class="muted">БИН ${esc(c.bin)} · ${esc(c.territory||'территория не подтверждена')} · ${esc(a.total||0)} баллов</div>
+      <p><b>${a.ready?'Есть сигнал и корпоративный контакт':'Нужна дополнительная проверка'}</b></p>
+      <p>Контакт · ${c.phone?esc(c.phone):''} ${c.email?esc(c.email):''}
+      ${c.contact_url?link(c.contact_url,'Страница контактов'):'не подтверждён'}</p>
+      ${signals||'<p class="muted">Свежие сигналы не найдены.</p>'}
+      <p><b>Предварительный выбор · по правилам</b><br>${esc(a.recommendation||'')} · ${esc(a.reason||'')}</p>
+      ${a.opening?'<details><summary>Подготовка разговора · шаблон</summary><p>'+esc(a.opening)+'</p><ul>'+
+        (a.questions||[]).map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul></details>':''}
+      ${review?`<div class="entry"><b>Анализ Claude · ${esc(review.analyzed_at)}</b>
+        <p>Гипотеза · ${esc(review.hypothesis)}</p><p>Предложение · ${esc(review.proposal)}</p>
+        <p>Почему · ${esc(review.reason)}</p><p>Начало разговора · ${esc(review.opening)}</p>
+        <ul>${review.questions.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>
+        <p>Следующий шаг · ${esc(review.next_step)}</p></div>`:
+        '<p class="muted">Анализ Claude ещё не получен. Интерес компании не подтверждён.</p>'}
+      <details><summary>Источники и оценка</summary><p>${refs}</p>
+        ${c.identity_source?'<p>'+link(c.identity_source,'Источник реквизитов')+'</p>':''}
+        <p>${Object.entries(a.points||{}).map(([k,v])=>esc(({signal:'Сигнал',freshness:'Свежесть',contact:'Контакт',territory:'Территория',evidence:'Источники'})[k]||k)+' '+fmt(v)).join(' · ')}</p>
+      </details></section>`;
+  };
+  const sources=(data.sources||[]).map(s=>`<tr><td>${link(s.url,s.name)}</td><td>${esc(s.status)}</td><td>${fmt(s.count)}</td><td>${esc(s.error||s.checked)}</td></tr>`).join('');
+  const unmatched=(data.unmatched||[]).slice(0,50).map(r=>`<p>${esc(r.name)} · ${esc(r.territory||'')} · ${link(r.url,r.source)} · БИН не подтверждён</p>`).join('');
+  return `<section class="card"><h2>Поиск работодателей</h2>
+    <p>Открытые данные · сбор ${esc(data.day||'ещё не выполнен')}. Найдено ${all.length} организаций, с сигналом и контактом ${ready.length}.
+    Покрытие частичное. Интерес к зарплатному проекту требует уточнения.</p>
+    <div class="reportTools"><input id="employerSearch" type="search" placeholder="Название, БИН или регион" value="${esc(employerQuery)}">
+    <select id="employerMode"><option value="all" ${employerMode==='all'?'selected':''}>Все найденные</option>
+    <option value="ready" ${employerMode==='ready'?'selected':''}>С сигналом и контактом</option></select></div></section>
+    <section class="card"><h2>Приоритеты</h2><p>Показано ${Math.min(list.length,50)} из ${list.length}. Баллы отражают основания для проверки.</p>
+      ${ready.length?'<p>Первый кандидат для проверки · <b>'+esc(ready[0].name)+'</b></p>':
+        '<p class="muted">Пока нет кандидатов одновременно со свежим сигналом и подтверждённым корпоративным каналом.</p>'}</section>
+    ${list.slice(0,50).map(candidate).join('')||'<section class="card">Подходящих записей нет.</section>'}
+    <section class="card"><details><summary>Находки без подтверждённого БИН</summary>${unmatched||'Нет находок.'}</details></section>
+    <section class="card"><details><summary>Состояние источников</summary>
+      <p>Справочные страницы eGov и БНС не подтверждают отдельную компанию автоматически.</p>
+      <table><tr><th>Источник</th><th>Статус</th><th>Записей</th><th>Дата или ошибка</th></tr>${sources}</table>
+    </details></section>`;
 }
 
 function render(){
@@ -451,6 +503,7 @@ function render(){
       <a class="jump" href="#banks" id="recentBanks">Изменения за неделю →</a></section></div>`;
   }
   const panels={
+    employers: page==='employers'?employerHTML(D):'',
     overview: `${fx}${page==="overview"?briefing():""}<div class="brief-heading"><h2>Обзор исследования</h2></div><div class="grid summary">${summary}</div><div class="desk"><div class="grid">
       <section class="card focus"><h2>Приоритеты на 30 дней</h2>${priorities||'Нет рекомендаций на этот период.'}<a class="jump" href="#plan">Весь план действий →</a></section>
       <section class="card"><h2>Возможности роста</h2>${[...D.opportunities].sort((a,b)=>b.a+b.b+b.c-a.a-a.b-a.c).slice(0,3).map(x=>entry(esc(x.segment),link(x.url,x.title),esc(x.products))).join('')||'Нет данных'}<a class="jump" href="#radar">Все возможности →</a></section></div>
@@ -502,6 +555,12 @@ function render(){
     };
     if($('#product'))$('#product').onchange=e=>{category=e.target.value;render();$('#product').focus()};
     if($('#lookback'))$('#lookback').onchange=e=>{days=Number(e.target.value);render();$('#lookback').focus()};
+  }
+  if(page==='employers'){
+    const input=$('#employerSearch');
+    input.oninput=e=>{employerQuery=e.target.value; const pos=e.target.selectionStart; render();
+      const next=$('#employerSearch'); next.focus(); if(pos!=null)next.setSelectionRange(pos,pos);};
+    $('#employerMode').onchange=e=>{employerMode=e.target.value;render();$('#employerMode').focus()};
   }
   if(page==='overview' && $('#recentBanks'))$('#recentBanks').onclick=()=>{bankTab=3;days=7;bankQuery=''};
   const menu=$('#menu'), nav=$('#sections');
