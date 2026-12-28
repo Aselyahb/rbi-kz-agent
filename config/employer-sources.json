@@ -1,0 +1,45 @@
+{
+  "regions": {
+    "Астана": "astana", "Алматы": "almaty", "Шымкент": "shymkent",
+    "Алматинская область": "almobl", "Акмолинская область": "aqmola",
+    "Актюбинская область": "aktobe", "Атырауская область": "atyrau",
+    "Восточно-Казахстанская область": "akimvko", "Западно-Казахстанская область": "bko",
+    "Жамбылская область": "zhambyl", "Карагандинская область": "karaganda",
+    "Костанайская область": "kostanay", "Кызылординская область": "kyzylorda",
+    "Мангистауская область": "mangystau", "Павлодарская область": "pavlodar",
+    "Северо-Казахстанская область": "sko", "Область Абай": "abay",
+    "Область Жетісу": "zhetysu-oblysy", "Область Ұлытау": "ulytau"
+  },
+  "procurement_pages_per_run": 2,
+  "procurement_page_limit": 200,
+  "company_sites": [
+    {
+      "name": "ТОО Carlsberg Kazakhstan",
+      "aliases": ["Carlsberg Kazakhstan", "ТОО \"CARLSBERG KAZAKHSTAN (КАРЛСБЕРГ КАЗАХСТАН)\""],
+      "bin": "981040000728",
+      "territory": "Алматы",
+      "url": "https://carlsbergkazakhstan.kz/ru/o-kompanii/kontakty/",
+      "corporate_phone": "+7 (727) 321 01 00",
+      "corporate_email": "carlsberg@carlsberg.kz",
+      "identity_source": "https://ecoportal.kz/Rubric/RubService/LoadFile/38604"
+    },
+    {
+      "name": "АО Казахтелеком",
+      "aliases": ["АО \"Казахтелеком\"", "Казахтелеком"],
+      "bin": "941240000193",
+      "territory": "Казахстан",
+      "url": "https://kase.kz/ru/listing/issuers/KZTK",
+      "corporate_email": "telecom@telecom.kz",
+      "identity_source": "https://kase.kz/ru/listing/issuers/KZTK"
+    },
+    {
+      "name": "АО Транстелеком",
+      "aliases": ["АО \"Транстелеком\"", "Транстелеком"],
+      "bin": "991140001226",
+      "territory": "Казахстан",
+      "url": "https://kase.kz/ru/listing/issuers/TCOM/",
+      "corporate_email": "org@ttc.kz",
+      "identity_source": "https://kase.kz/ru/listing/issuers/TCOM/"
+    }
+  ]
+}
