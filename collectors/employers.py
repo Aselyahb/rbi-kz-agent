@@ -291,7 +291,7 @@ def analysis_queue(state, document, limit=None):
             age = (date.fromisoformat(state['day']) - date.fromisoformat(item['analyzed_at'])).days
         except (KeyError, ValueError, TypeError):
             age = 999
-        if item.get('fingerprint') == fingerprint and 0 <= age <= 30 and company['bin'] in valid:
+        if item.get('fingerprint') == fingerprint and 0 <= age <= 30 and valid.get(company['bin'], {}).get('complete'):
             continue
         count = item.get('employee_count')
         size_url = item.get('size_source_url')
@@ -332,19 +332,19 @@ def reviewed_analysis(state, document):
         except (ValueError, TypeError, KeyError):
             continue
         fields = ('hypothesis', 'proposal', 'reason', 'opening', 'next_step')
-        if not all(isinstance(item.get(k), str) and 0 < len(item[k]) <= 1200 for k in fields):
+        if not all(isinstance(item.get(k), str) and 0 < len(item[k].strip()) <= 1200 for k in fields):
             continue
         questions = item.get('questions', [])
-        if not isinstance(questions, list) or len(questions) > 5 or not all(isinstance(q, str) and len(q) <= 300 for q in questions):
+        if not isinstance(questions, list) or len(questions) > 5 or not all(isinstance(q, str) and 0 < len(q.strip()) <= 300 for q in questions):
             continue
         result[item['bin']] = {k: item[k] for k in (*fields, 'analyzed_at', 'evidence_urls')}
         result[item['bin']]['questions'] = questions
         points = item.get('talking_points', [])
-        if isinstance(points, list) and len(points) <= 5 and all(isinstance(v, str) and 0 < len(v) <= 500 for v in points):
+        if isinstance(points, list) and len(points) <= 5 and all(isinstance(v, str) and 0 < len(v.strip()) <= 500 for v in points):
             result[item['bin']]['talking_points'] = points
         objections = item.get('objections', [])
         if isinstance(objections, list) and len(objections) <= 5 and all(
-            isinstance(v, dict) and all(isinstance(v.get(k), str) and 0 < len(v[k]) <= 500 for k in ('objection', 'response'))
+            isinstance(v, dict) and all(isinstance(v.get(k), str) and 0 < len(v[k].strip()) <= 500 for k in ('objection', 'response'))
             for v in objections
         ):
             result[item['bin']]['objections'] = [{k: v[k] for k in ('objection', 'response')} for v in objections]
@@ -353,13 +353,28 @@ def reviewed_analysis(state, document):
             result[item['bin']]['research_sources'] = [
                 {k: v[k] for k in ('url', 'title', 'checked', 'claim')}
                 for v in sources[:10] if isinstance(v, dict) and public_research_url(v.get('url'))
-                and all(isinstance(v.get(k), str) and 0 < len(v[k]) <= 500 for k in ('title', 'checked', 'claim'))
+                and all(isinstance(v.get(k), str) and 0 < len(v[k].strip()) <= 500 for k in ('title', 'checked', 'claim'))
             ]
         count = item.get('employee_count')
         size_url = item.get('size_source_url')
         refs = urls | {v['url'] for v in result[item['bin']].get('research_sources', [])}
         if type(count) is int and count > 0 and public_research_url(size_url) and size_url in refs:
             result[item['bin']].update(employee_count=count, size_source_url=size_url)
+        plan = result[item['bin']]
+        for key in ('focus', 'director_script', 'accountant_script', 'benefit', 'closing'):
+            value = item.get(key)
+            if isinstance(value, str) and 0 < len(value.strip()) <= 1200:
+                plan[key] = value.strip()
+        facts = item.get('facts')
+        allowed = set(item['evidence_urls']) | {v['url'] for v in plan.get('research_sources', [])}
+        if isinstance(facts, list) and 1 <= len(facts) <= 6 and all(
+                isinstance(f, dict) and public_research_url(f.get('url')) and f['url'] in allowed
+                and all(isinstance(f.get(k), str) and 0 < len(f[k].strip()) <= 600 for k in ('fact', 'use'))
+                for f in facts):
+            plan['facts'] = [{k: f[k] for k in ('fact', 'use', 'url')} for f in facts]
+        plan['complete'] = bool(item.get('fingerprint') and all(plan.get(k) for k in (
+            'focus', 'director_script', 'accountant_script', 'benefit', 'closing', 'questions',
+            'talking_points', 'objections', 'facts')))
         if item.get('fingerprint'):
             result[item['bin']]['fingerprint'] = item['fingerprint']
     return result

@@ -75,3 +75,12 @@ const sample=vm.runInContext("inline('Условия ([ссылка](https://hal
 assert.match(sample, /href="https:\/\/halykbank.kz\/credit\/bez-zaloga"[^>]*>halykbank.kz ↗<\/a>/);
 assert.doesNotMatch(sample,/<script>/);
 assert.ok(lead.includes('Главные выводы'));
+const renderPlan=vm.runInContext('companyDialogContent',env);
+const company={name:'Test',bin:'123'};
+assert.match(renderPlan(company,'advice'),/Шаблон/);
+const partial=renderPlan(company,'advice',{opening:'Тест'});
+assert.match(partial,/Частичный анализ/);
+assert.doesNotMatch(partial,/У нас уже есть банк/);
+const personalized=renderPlan(company,'advice',{complete:true,focus:'Акцент',director_script:'Директор',accountant_script:'Бухгалтер',benefit:'Эффект',closing:'Завершение',objections:[{objection:'Цена',response:'Ответ'}],facts:[{fact:'Событие',use:'Повод',url:'https://example.org/'}]});
+for(const key of ['Акцент','Директор','Бухгалтер','Эффект','Завершение','Цена','Ответ','Событие','Повод'])assert.ok(personalized.includes(key));
+assert.doesNotMatch(personalized,/Шаблон|У нас уже есть банк/);

@@ -1,8 +1,20 @@
 {
  "day": "2026-12-29",
- "pending": 379,
+ "pending": 423,
  "total": 423,
  "items": [
+  {
+   "bin": "120240020997",
+   "fingerprint": "1e87d9d74e0944af280380a7b125b12e3dc16f5dc3b6d3f1ad5dc0e2412214d8",
+   "reason": "обновить анализ",
+   "employee_count": 12500
+  },
+  {
+   "bin": "940140000325",
+   "fingerprint": "90b187c4d0635434d7456b89bcf5f317edbde4b9e912cdb6bb53b72f176dc909",
+   "reason": "обновить анализ",
+   "employee_count": 8000
+  },
   {
    "bin": "021140005901",
    "fingerprint": "66304a79d11077c51c9f9a17f05d015ea8a9dd776b40687d7b8205d80ceb617d",
@@ -2275,6 +2287,258 @@
    "bin": "991141005373",
    "fingerprint": "fc5e16a6222a15e83e7474baf76efd17eb46091a88d63c23d986ec6c19037122",
    "reason": "нет анализа",
+   "employee_count": null
+  },
+  {
+   "bin": "020540003431",
+   "fingerprint": "5e849e93aa73667000ae5a27c486c86d38ffc28fa86d44cfd936509a2dc713c0",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "070140001211",
+   "fingerprint": "d016d85a4cdf379fc443ce7155402329a4fc9dfbbbdabd96f1d6289a9a067733",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "090540019024",
+   "fingerprint": "6ed9e0eac819f64f74d67c29437ecee8ff6033fdbdefe952ebc079125ba15045",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "111240016692",
+   "fingerprint": "c5524dabd5eab946dadcc287617c79489a1b0f59173bb01a00eae5cc70d1afe1",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "200340022944",
+   "fingerprint": "322c015989c40159bfa1d224506cc7e48c56135b92ae32aeae941c4e512d290d",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "941240000193",
+   "fingerprint": "c0d32fc3af9527b14868e761bb64d0db486fbfb59936a8b3608ff2b23b078234",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "991140001226",
+   "fingerprint": "613868a8f1631b80c8251cb490f1455f3e1f62049be78fb4943ec9152af12c0d",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "000140006636",
+   "fingerprint": "c61aee96bb5804c49105c99df97cd28ed96fc046e1ef3f9e7e70a7939184d834",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "000340000595",
+   "fingerprint": "d9b30988fddd9d4be7cb450bb7eb47656a6bfd3b92659abff323fea69c6ddbad",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "000940004074",
+   "fingerprint": "4321b403dc68ceebb15a919002a28fd6f3a59e6e5e6bb570b2fd0f750dc7b841",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "001040000389",
+   "fingerprint": "ace1fe9d118cc02443c83e25ed6c9536871c5af5b0b0a3d0d9263dd33658bfaa",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "010140003386",
+   "fingerprint": "984ea77d2604a6966b46eb261cfb39f59e0ad52298116ebf5e2969e230f938b8",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "010340001208",
+   "fingerprint": "9f5552a922bdf38128fc146f7eb36aea3cbf3cd4d38b873e915675e7e784a824",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "010340013717",
+   "fingerprint": "79a1ce35fa6bff5298eaf9098bb2d71aa4e4f057d75e2514e7f64751f8ab6c32",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "010640000429",
+   "fingerprint": "d2ab0af596b11fb0a173a2e043cc2f0dd34ae94f11deaef7ae1e56ea7c96781c",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "010640003909",
+   "fingerprint": "a2f513e3b0391e8d726d8ef413e2ae800b89fd9c3b92ba7857adc5431074b963",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "011040005639",
+   "fingerprint": "69d9b4fcef3fc70a6ab7229c18e5dc0dd127cd101349ebb476ec93a0060c7694",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "020240007493",
+   "fingerprint": "7bb40612ca69140685fe7a6c6ac060a108092c6bfa4f3d7ca2719d8a4a890bf6",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "020240011104",
+   "fingerprint": "d6313ead345bfe8574210398ee7dd0e62573636b1f7aefbb95164549f16d60da",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "020940009554",
+   "fingerprint": "f4bbfea76c2e7aace4983ed92204dd7eab015204173bd77cb94e801cbd03ad2a",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "031140003134",
+   "fingerprint": "312b2a7d72b1d2b0a70629517dc913887df83ba03d61b672d1cab792fa12da32",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "040240006304",
+   "fingerprint": "1c604a70ba2f1e2d2e6cb8eb400495cd85944a0fccbb2c7c5f64c3b5a40835b3",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "040240010070",
+   "fingerprint": "e2c0fa6580eb9fa77ca99803a059103b70dfee30b70a3c638fccbd224786398f",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "040340017626",
+   "fingerprint": "1609001e26213a2a30d66dcf984eebe79674386d36bf49da194683ce4c50131f",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "040440025115",
+   "fingerprint": "9fe6c2907504c6483a07cd6d56fd3644125e2eca94f7c527eafbd2cd090ae064",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "040940008331",
+   "fingerprint": "63140158cb176cae853a7299137deeabc62fbe1bc80b385afbd31ba18a3e9ad8",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "041240003942",
+   "fingerprint": "62d719a442a3e393f7b3dfbf0aa7eb48d14aa24d0775667b6637d7d86a08ec84",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "061040003532",
+   "fingerprint": "d3ecdf60ec5b04116d67f01eba4442f4ae72dccbb1643bd740ac09a0ab1f1650",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "080640010409",
+   "fingerprint": "09b6e4aea934579b189cbef1bb0d5f8127feafa87a6b1db7fdb48aed631bbe4d",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "080740011094",
+   "fingerprint": "3fec7e3e645a26804284eeaa4633eaffa79581286dcf7c67a458e508a605da8e",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "090840015994",
+   "fingerprint": "80b3a333663df348046cc5d27a5196f2b30e5d2f294c90062c27010a22fdeedc",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "100640016731",
+   "fingerprint": "e32d3e85e55515246a67a39591d3284f7a1b82adba1b3815e53ea5052ec3f88d",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "130140022307",
+   "fingerprint": "1911160486b7da089d26776a3e1c2b57dc021d4aab260b1c2872839e6cef47aa",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "130840017495",
+   "fingerprint": "d7880f68d5c252b8e256d72980e2a714c7a4ef6030cf8f63e7e3ceacae94e6b9",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "150940008939",
+   "fingerprint": "66fadf11964aaf17eab05105e24437368be9e11376981ef58cd2a5bbaf55d65e",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "170640021483",
+   "fingerprint": "ea77efc665a15cecb8f97c76b1584bdc0855cd3b87defe895769a661a7719dce",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "170740030684",
+   "fingerprint": "8f7a3dca8306a753f508c906bd737ceeadeb17cde0ae4687fbb332dcaeb930ac",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "221040046759",
+   "fingerprint": "64180cec66a02847d9e305f3420f15be41aded2aedbbe47e9f5238da9705be63",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "250440017782",
+   "fingerprint": "9dd783bd2e8b3585c4709568cf010a4cdb7671273977e97854703b7d01a67915",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "401140000019",
+   "fingerprint": "c409adb6b40f6a7f97ace37b2d242f2d28e8978f392a292ae876077d68c4849a",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "981240000745",
+   "fingerprint": "3b4f595c904f68a2bb56af6274c0da6d9a62b01452ad655de9dff087cba7cc5a",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "990240006832",
+   "fingerprint": "35586dfa6dafe35dd70578a026398f24521a2d8be3ad623c5699267eff1efbac",
+   "reason": "обновить анализ",
    "employee_count": null
   }
  ]

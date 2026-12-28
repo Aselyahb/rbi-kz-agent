@@ -471,42 +471,34 @@ function companyDialogContent(c,kind,review){
       '<h3>Контакты реестра</h3><p>'+esc(c.registry_head||'Руководитель не указан')+' · '+esc(c.registry_phone||'')+' · '+esc(c.registry_email||'')+'</p>'+
       (c.registry_url?link(c.registry_url,'Открыть карточку реестра'):'');
   }
-  const name=c.name, region=c.territory||'';
-  const hiring=signals.some(s=>/ваканси|набор|рабочих мест/i.test(s.text||''));
-  const growth=signals.some(s=>/откры|запуск|расшир|создан|наладить|производств|мощност/i.test(s.text||''));
-  const focus=hiring?'Подключение новых сотрудников':growth?'Выплаты при развитии компании':'Удобство зарплатного процесса';
-  const context=hiring?'В открытых источниках есть вакансия. Масштаб найма нужно уточнить.':growth?'Есть сообщение о развитии компании. Уточните, влияет ли это на штат и выплаты.':'Уточните численность и действующий порядок выплат.';
-  const proposal=review?.proposal||'Предложите сравнить действующий порядок выплат с возможностями зарплатного проекта после уточнения требований.';
-  const parts=proposal.split(/\s+Возражения[. —:]+/i);
-  const questions=[...new Set([...(review?.questions||[]),'Сколько сотрудников получают зарплату и как часто проходят выплаты?','Как готовится реестр и какая бухгалтерская система используется?','Кто принимает решение о выборе банка?'])];
-  const opening=review?.opening||('Здравствуйте. Представляю Halyk Bank. Кто в '+name+' отвечает за зарплатные выплаты? Можем обсудить ваши задачи и подходящий порядок подключения?');
+  const plan=review||{
+    focus:'Уточнить порядок выплат', hypothesis:'Потребность компании пока неизвестна.',
+    proposal:'Предложите сравнить процесс выплат с доступными вариантами после уточнения задач.',
+    opening:'Здравствуйте. Представляю Halyk Bank. Подскажите, кто в вашей организации отвечает за зарплатные выплаты?',
+    questions:['Как сейчас организованы выплаты?', 'Что важно при выборе банка?'],
+    objections:[{objection:'У нас уже есть банк',response:'Понимаю. Есть ли задачи, которые вам хотелось бы решать проще?'}],
+    next_step:'Уточните, удобно ли обсудить условия с ответственным за выплаты.'
+  };
+  const box=(title,value,quote=false)=>value?'<div class="plan-box"><h3>'+title+'</h3><p class="'+(quote?'plan-quote':'')+'">'+esc(value)+'</p></div>':'';
+  const status=review?.complete?'Персональный план Claude':review?'Частичный анализ Claude · ожидается дополнение':'Шаблон · ожидается анализ Claude';
+  const sections=[
+    (plan.focus?'<div class="plan-hero"><span class="plan-kicker">На чём сделать упор</span><h3>'+esc(plan.focus)+'</h3></div>':'')+
+    box('Что предложить',plan.proposal)+box('Гипотеза потребности',plan.hypothesis)+
+    (plan.talking_points?.length?'<h3>Ключевые аргументы</h3><ul>'+plan.talking_points.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+
+    box('Следующий шаг',plan.next_step),
+    box('Начало разговора',plan.opening,true)+box('Что сказать директору',plan.director_script,true)+
+    box('Что сказать бухгалтеру',plan.accountant_script,true)+box('Польза для компании',plan.benefit)+
+    (plan.questions?.length?'<h3>Что уточнить</h3><ol>'+plan.questions.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol>':'')+
+    box('Как договориться о следующем шаге',plan.closing,true),
+    plan.objections?.length?plan.objections.map(o=>box(esc(o.objection),o.response,true)).join(''):'<p>Индивидуальные ответы ожидаются от Claude.</p>',
+    box('Почему сейчас',plan.reason)+(plan.facts||[]).map(f=>'<div class="plan-box"><b>'+esc(f.fact)+'</b><p>'+esc(f.use)+'</p>'+link(f.url,'Открыть источник')+'</div>').join('')+
+    '<h3>Источники компании</h3>'+[...evidence,...(plan.research_sources||[])].map(e=>'<p>'+link(e.url,e.title||e.source)+' · '+esc(e.checked||'Дата неизвестна')+'</p>').join('')+
+    signals.map(v=>'<p>'+link(v.url,v.text)+' · '+esc(v.published||v.checked||'')+'</p>').join('')
+  ];
   const tabs=[['focus','Главное'],['talk','Разговор'],['objections','Возражения'],['sources','Основания']];
   return `<div class="plan-tabs" role="tablist" aria-label="Разделы плана">${tabs.map(([id,label],i)=>`<button type="button" class="plan-tab" role="tab" id="plan-tab-${id}" aria-controls="plan-panel-${id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-plan-tab="${id}">${label}</button>`).join('')}</div>
-    <section class="plan-panel" role="tabpanel" id="plan-panel-focus" aria-labelledby="plan-tab-focus">
-      <div class="plan-hero"><span class="plan-kicker">Фокус предложения</span><h3>${esc(focus)}</h3><p>${esc(review?.hypothesis||context)}</p></div>
-      <div class="plan-box"><span class="plan-badge">${review?'План Claude':'План по правилам'}</span><h3>Что предложить компании</h3><p>${esc(parts[0])}</p></div>
-      <div class="plan-box"><h3>На что опереться</h3><p>${esc(review?.reason||context)}</p>${region?'<p class="muted">Территория · '+esc(region)+'</p>':''}</div>
-      ${review?.talking_points?.length?'<div class="plan-box"><h3>Аргументы для разговора</h3><ul>'+review.talking_points.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></div>':''}
-      <div class="plan-box"><h3>Следующий шаг</h3><p>${esc(review?.next_step||'Уточните ответственного за выплаты и согласуйте встречу для обсуждения условий.')}</p></div>
-    </section>
-    <section class="plan-panel" role="tabpanel" id="plan-panel-talk" aria-labelledby="plan-tab-talk" hidden>
-      <h3>Начало разговора</h3><p class="plan-quote">${esc(opening)}</p>
-      <h3>Вопросы руководителю и бухгалтерии</h3><ol>${questions.map(q=>'<li>'+esc(q)+'</li>').join('')}</ol>
-      <div class="plan-box"><h3>Как показать пользу</h3><p>Разберите с бухгалтерией один цикл выплат. Уточните время подготовки реестра, исправления ошибок и вопросы сотрудников. Обсудите проверку реестра с банковским специалистом.</p><p>Для сотрудников уточните порядок получения карт и поддержки. Подтвердите условия и сроки перед обсуждением с компанией.</p></div>
-      <h3>Сервисы для обсуждения</h3><p><a href="https://halykbank.kz/business/card/onlajn-zarplatnyj-proekt" target="_blank" rel="noopener">Зарплатный проект ↗</a> · <a href="https://halykbank.kz/business/other/cifrovoj-zarplatnyj-proekt" target="_blank" rel="noopener">Цифровое подключение ↗</a> · <a href="https://halykbank.kz/cards/zarplatnyj-proekt" target="_blank" rel="noopener">Аванс онлайн ↗</a></p><p class="muted">Проверьте применимость и действующие тарифы перед предложением.</p>
-    </section>
-    <section class="plan-panel" role="tabpanel" id="plan-panel-objections" aria-labelledby="plan-tab-objections" hidden>
-      ${review?.objections?.length?review.objections.map(v=>'<div class="plan-box"><h3>'+esc(v.objection)+'</h3><p>'+esc(v.response)+'</p></div>').join(''):''}
-      ${parts[1]?'<div class="plan-box"><h3>Ответы из плана</h3><p>'+esc(parts[1])+'</p></div>':''}
-      <div class="plan-box"><h3>У нас уже есть банк</h3><p>Уточните, что устраивает компанию и что хотелось бы улучшить. Предложите сравнение по согласованным критериям.</p></div>
-      <div class="plan-box"><h3>Переход сложный</h3><p>Обсудите этапы подключения, проверку реестра и поддержку сотрудников со специалистом.</p></div>
-      <div class="plan-box"><h3>Не видим выгоды</h3><p>Уточните расходы и время на текущий процесс. Оцените возможный эффект после получения данных.</p></div>
-    </section>
-    <section class="plan-panel" role="tabpanel" id="plan-panel-sources" aria-labelledby="plan-tab-sources" hidden>
-      <h3>Сигналы компании</h3>${signals.length?'<ul>'+signals.map(v=>'<li>'+link(v.url,v.text)+' · '+esc(v.published||v.checked||'дата неизвестна')+'</li>').join('')+'</ul>':'<p>Свежих сигналов нет.</p>'}
-      <h3>Найдено при исследовании Claude</h3>${review?.research_sources?.length?'<ul>'+review.research_sources.map(v=>'<li>'+link(v.url,v.title)+' · '+esc(v.checked)+'<br>'+esc(v.claim)+'</li>').join('')+'</ul>':'<p>Дополнительные источники пока не указаны.</p>'}
-      <h3>Источники</h3>${evidence.length?'<ul>'+evidence.map(e=>'<li>'+link(e.url,e.source)+' · проверено '+esc(e.checked)+'</li>').join('')+'</ul>':'<p>Источники не указаны.</p>'}
-    </section>
+    <span class="plan-badge">${esc(status)}${review?' · '+esc(review.analyzed_at):''}</span>
+    ${tabs.map(([id],i)=>'<section class="plan-panel" role="tabpanel" id="plan-panel-'+id+'" aria-labelledby="plan-tab-'+id+'" '+(i?'hidden':'')+'>'+sections[i]+'</section>').join('')}
     <p class="plan-foot">Интерес компании, численность и условия подключения требуют подтверждения.</p>`;
 
 }
@@ -550,12 +542,12 @@ function employerBrief(D){
     (c.assessment?.ready?'Сигнал и контакт':'Проверить потребность')+'</span><h3>'+esc(c.name)+'</h3>'+
     '<p class="muted">БИН '+esc(c.bin)+' · '+esc(c.territory||'регион не указан')+'</p>'+
     '<p>'+esc(c.signals?.[0]?.text||'Свежий сигнал не найден')+'</p>'+
-    '<p class="muted">'+(ai[c.bin]?'План Claude':'План по правилам')+'</p>'+
+    '<p class="muted">'+(ai[c.bin]?.complete?'План Claude':ai[c.bin]?'Частичный анализ Claude':'Шаблон · ожидается Claude')+'</p>'+
     '<button type="button" data-overview-company="'+esc(c.bin)+'">План предложения</button></div>').join('');
   return `<section class="card employer-brief"><div class="executive-heading"><h2>Работодатели · приоритеты</h2><a class="jump" href="#employers">Все работодатели →</a></div>
     <p class="muted">До 4 организаций для проверки. Баллы показывают основания для контакта, интерес компании требует уточнения.</p>
     <div class="reportTools"><label>Территория <select id="overviewEmployerRegion">${options}</select></label>
-    <span class="muted">Планов Claude · ${fmt(Object.keys(ai).length)} из ${fmt(all.length)} · в очереди ${fmt(progress.pending??'—')}</span></div>
+    <span class="muted">Полных планов Claude · ${fmt(Object.values(ai).filter(v=>v.complete).length)} из ${fmt(all.length)} · в очереди ${fmt(progress.pending??'—')}</span></div>
     <div class="employer-brief-grid">${cards||'<p class="muted">Для территории данных нет.</p>'}</div></section>`;
 }
 function executiveOverview(D){

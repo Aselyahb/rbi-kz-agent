@@ -8,6 +8,12 @@ class EmployerTests(unittest.TestCase):
         state = dict(day='2026-12-29', companies=[company])
         item = dict(bin=company['bin'], fingerprint=employer_fingerprint(company), analyzed_at=state['day'],
                     evidence_urls=['https://example.kz/'], hypothesis='h', proposal='p', reason='r', opening='o', next_step='n')
+        self.assertEqual(analysis_queue(state, dict(items=[item]))['pending'], 1)
+        item.update(focus='f', director_script='d', accountant_script='a', benefit='b', closing='c',
+                    questions=['q'], talking_points=['t'], objections=[dict(objection='o', response='r')],
+                    facts=[dict(fact='x', use='u', url='https://other.kz/')])
+        self.assertEqual(analysis_queue(state, dict(items=[item]))['pending'], 1)
+        item['facts'][0]['url'] = item['evidence_urls'][0]
         self.assertEqual(analysis_queue(state, dict(items=[item]))['pending'], 0)
         company['territory'] = 'Алматы'
         self.assertEqual(analysis_queue(state, dict(items=[item]))['pending'], 1)
