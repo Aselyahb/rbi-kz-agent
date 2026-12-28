@@ -194,6 +194,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .dialog-body p{margin:6px 0 12px}.dialog-body li{margin-bottom:7px}.dialog-body ul,.dialog-body ol{padding-left:22px}
 .dialog-note{padding:12px 15px;border-left:3px solid var(--acc);background:var(--soft);border-radius:6px}
 @media(max-width:520px){.dialog-header,.dialog-body{padding:14px}}
+.executive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.executive-grid>.card{margin:0;min-width:0}
+.executive-lead{border-left:4px solid var(--acc);padding:20px;margin:12px 0 14px}
+.executive-lead h2{font-size:21px}.executive-lead p{margin:6px 0 10px}
+.executive-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.executive-heading h2{margin:0}.executive-grid .entry:first-of-type{border-top:0}
+.executive-grid .entry p,.executive-opportunity p{margin:5px 0}
+.executive-opportunities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.executive-opportunity{margin:0;min-width:0;border-top:3px solid var(--acc)}
+.executive-opportunity h3{font-size:17px;margin:4px 0 8px}
+.executive-score{font-size:12px;font-weight:700;color:var(--acc);background:var(--soft);border-radius:16px;padding:3px 9px}
+@media(max-width:1100px){.executive-opportunities{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.executive-grid,.executive-opportunities{grid-template-columns:1fr}}
 :root{--bg:#edf3ef;--line:#b9cfc1;--muted:#405b4d;--soft:#dceee3}
 .card,.employer-stat{border-color:var(--line);box-shadow:0 2px 5px #17472a12}
 .employer-card{border-top-color:var(--acc)}
@@ -228,13 +241,13 @@ const fmt=v=>typeof v==='number'?v.toLocaleString('ru-RU'):esc(v);
 const link=(u,t)=>/^https:\/\/[^\s]+$/i.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t||'источник')}</a>`:'<span class="nosrc">нет ссылки — не использовать</span>';
 const pages = [
   ['overview','Сводка','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
+  ['employers','Работодатели','M3 21V8l9-5 9 5v13H3zm5-10v6m8-6v6'],
   ['daily','Ежедневный обзор','M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9M12 7v5l4 2'],
   ['sector','Банковский рынок','M3 21V8l9-5 9 5v13H3zm5-10v6m8-6v6'],
   ['metrics','Показатели','M4 20V10m8 10V4m8 16V7'],
   ['trend','Динамика','M3 18l6-7 4 4 8-10m-7 0h7v7'],
   ['risks','Риски','M12 3L2 21h20L12 3z M12 10v4m0 3v.3'],
   ['radar','Возможности','M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 9-9'],
-  ['employers','Работодатели','M3 21V8l9-5 9 5v13H3zm5-10v6m8-6v6'],
   ['banks','Конкуренты','M2 9l10-6 10 6H2zm4 3v6m6-6v6m6-6v6M3 21h18'],
   ['events','События','M3 5h18v16H3zM7 3v5m10-5v5M3 11h18'],
   ['plan','План действий','M3 6l2 2 4-5m3 3h9M3 15l2 2 4-5m3 3h9'],
@@ -466,6 +479,58 @@ function openCompanyDialog(bin,kind){
   dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
   dialog.showModal();
 }
+function executiveOverview(D){
+  const market=D.market||{}, daily=D.daily||{}, report=(D.reports||[])[0];
+  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Almaty'}).format(new Date());
+  const since=Date.parse(today)-6*86400000;
+  const recent=d=>Number.isFinite(Date.parse(d))&&Date.parse(d)>=since&&Date.parse(d)<=Date.parse(today);
+  const clean=s=>String(s||'').replace(/^\s*[-*]\s*/,'').replace(/\[(?:ФАКТ|ВЫВОД|РЕКОМЕНДАЦИЯ|ГИПОТЕЗА)\]\s*/g,'').replaceAll('**','').trim();
+  const summary=(report?.body||'').split(/^##\s+2[.\s]/m)[0];
+  const conclusions=[...summary.matchAll(/^\s*(?:[-*]|\d+[.)])?\s*\[(ВЫВОД|РЕКОМЕНДАЦИЯ)\]\s*(.+)$/gm)]
+    .map(m=>({kind:m[1],text:clean(m[2])})).slice(0,4);
+  const facts=[...summary.matchAll(/^\s*(?:[-*]|\d+[.)])?\s*\[ФАКТ\]\s*(.+)$/gm)]
+    .map(m=>clean(m[1])).filter(t=>!/(не найдено|без изменений|новых публикаций)/i.test(t)).slice(0,3);
+  const changes=[...(market.changes||[])].filter(e=>recent(e.day)&&e.bank!=='Halyk Bank');
+  for(const e of daily.changes||[]){
+    if(['BCC'].includes(e.source)&&recent(e.day)&&e.previous&&e.row&&e.previous.value!==e.row.value)
+      changes.push({day:e.day,bank:e.source,field:e.row.name,kind:'Изменение ставки',before:[e.previous.value+'%'],after:[e.row.value+'%'],url:e.row.url});
+  }
+  const seen=new Set();
+  const moves=changes.sort((a,b)=>b.day.localeCompare(a.day)).filter(e=>{
+    const key=JSON.stringify([e.day,e.bank,e.field,e.kind,e.after]);if(seen.has(key))return false;seen.add(key);return true;
+  }).slice(0,4);
+  const risk=(D.warnings||[]).filter(w=>['red','yellow'].includes(w.level))
+    .sort((a,b)=>Number(b.level==='red')-Number(a.level==='red')).slice(0,2);
+  const opportunities=[...(D.opportunities||[])].sort((a,b)=>(b.a+b.b+b.c)-(a.a+a.b+a.c)).slice(0,3);
+  const item=(title,body,meta='')=>'<div class="entry"><b>'+title+'</b><p>'+body+'</p>'+(meta?'<div class="src">'+meta+'</div>':'')+'</div>';
+  const moveHTML=moves.map(e=>item(esc(e.bank)+' · '+esc(e.field),esc(e.kind)+(e.before&&e.after?'<br>'+esc(e.before.join(' · '))+' → '+esc(e.after.join(' · ')):''),esc(e.day)+' · '+link(e.url,'Источник'))).join('');
+  const riskHTML=risk.map(w=>item(esc(w.indicator)+' · '+esc(w.value),inline(clean(w.mechanism).length>170?clean(w.mechanism).slice(0,167)+'…':clean(w.mechanism),true),
+    (w.level==='red'?'Тревога':'Внимание')+' · '+esc(w.period)+' · '+link(w.url,'Источник'))).join('');
+  const conclusionHTML=conclusions.map(x=>'<p><b>'+(x.kind==='ВЫВОД'?'Вывод':'Рекомендация')+' · </b>'+inline(x.text,true)+'</p>').join('');
+  const factHTML=facts.map(t=>'<p>'+inline(t,true)+'</p>').join('');
+  const oppHTML=opportunities.map((o,i)=>'<section class="card executive-opportunity"><span class="executive-score">№ '+(i+1)+' · '+esc(o.a+o.b+o.c)+'/15</span>'+
+    '<h3>'+esc(o.title)+'</h3><p class="muted">'+esc(o.segment)+'</p><p>'+inline(clean(o.signal),true)+'</p>'+
+    '<p><b>Продукты · </b>'+esc(o.products)+'</p><div class="src">Уверенность · '+esc(o.confidence)+' · '+link(o.url,'Источник')+'</div></section>').join('');
+  const selected=(D.indicators||[]).filter(i=>i.status==='verified'&&!i.archived_since)
+    .filter(i=>/базовая ставка|годовая инфляция|кредиты банковского сектора|кредиты малому/i.test(i.name)).slice(0,4);
+  const metrics=selected.map(i=>'<div class="card metric"><div class="muted">'+esc(i.name)+'</div><strong>'+fmt(i.value)+' <small>'+esc(i.unit)+'</small></strong><div class="src">'+esc(i.period)+' · '+link(i.url,'Источник')+'</div></div>').join('');
+  return `<section class="card executive-lead"><div class="muted">Аналитика · ${report?esc(report.id.slice(6,8)+'.'+report.id.slice(4,6)+'.'+report.id.slice(0,4)):'нет исследования'}</div>
+      <h2>Главные выводы</h2>${conclusionHTML||'<p class="muted">В последнем исследовании отдельные выводы не найдены.</p>'}
+      ${factHTML?'<h3>Аналитический контекст</h3>'+factHTML:''}
+      <a class="jump" href="#reports">Полный отчёт →</a></section>
+    <div class="executive-grid">
+      <section class="card"><div class="executive-heading"><h2>Изменения конкурентов</h2><span class="muted">7 дней</span></div>
+        ${moveHTML||'<p class="muted">За 7 дней в доступных наблюдениях изменений не найдено.</p>'}
+        <a class="jump" id="recentBanks" href="#banks">Все изменения →</a></section>
+      <section class="card"><div class="executive-heading"><h2>Риски для внимания</h2></div>
+        ${riskHTML||'<p class="muted">Повышенные риски в текущем срезе не отмечены.</p>'}
+        <a class="jump" href="#risks">Все риски →</a></section>
+    </div>
+    <section><div class="executive-heading"><h2>Топ возможностей</h2><a class="jump" href="#radar">Все возможности →</a></div>
+      <div class="executive-opportunities">${oppHTML||'<p class="muted">Недостаточно данных для оценки.</p>'}</div></section>
+    <section><div class="executive-heading"><h2>Ключевые показатели</h2><a class="jump" href="#trend">Динамика →</a></div>
+      <div class="grid featured">${metrics||'<p class="muted">Нет свежих подтверждённых показателей.</p>'}</div></section>`;
+}
 function render(){
   const D=DATA, app=$('#app');
   const [page,title]=pages.find(([id])=>location.hash==='#'+id)||pages[0];
@@ -545,72 +610,9 @@ function render(){
   const changes=`<section class="card"><h2>Что изменилось с прошлого периода</h2>${chg?'<ul>'+chg+'</ul>':'Нет изменений'}</section>`;
   const currency=(sources['НБРК']?.rows||[]).map(r=>`<span><b>${esc(r.name)}</b> ${fmt(r.value)} ₸</span>`).join('');
   const fx=currency?`<div class="rates"><a href="#daily">Курсы НБРК</a>${currency}<span class="muted">на ${esc(sources['НБРК'].rows[0].period)} · предварительно</span></div>`:'';
-  function briefing(){
-    const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Almaty'}).format(new Date());
-    const date=v=>esc((v||'').split('-').reverse().join('.'));
-    const market=D.market||{};
-    const current=(daily.changes||[]).filter(e=>e.day===today);
-    const updates=current.filter(e=>e.previous && e.previous.value!==e.row.value && e.row.value!=null);
-    const stories=current.filter(e=>!e.previous && e.row.value==null && e.row.period===today);
-    const dailyLines=updates.map(e=>entry(esc(e.source)+' · '+esc(e.row.period||e.day),
-      link(e.row.url,e.row.name)+' · '+fmt(e.previous.value)+' → <b>'+fmt(e.row.value)+' '+esc(e.row.unit)+'</b>'));
-    dailyLines.push(...stories.map(e=>entry(esc(e.source),link(e.row.url,e.row.name))));
-    const empty=daily.day!==today?'Сегодняшний сбор ещё не поступил.':Object.keys(errors).length?
-      'В доступных источниках изменений не найдено. Часть источников не обновилась.':'Новых значений и публикаций за сегодня не найдено.';
-    const changesToday=dailyLines.length?dailyLines.slice(0,3).join(''):'<p>'+empty+'</p>';
-    const since=Date.parse(today)-6*86400000;
-    const activity=(market.changes||[]).filter(e=>Date.parse(e.day)>=since);
-    for(const e of daily.changes||[]){
-      if(['Halyk','BCC'].includes(e.source)&&e.previous&&e.previous.value!==e.row.value&&Date.parse(e.day)>=since)
-        activity.push({day:e.day,bank:e.source,field:e.row.name,kind:'ГЭСВ',before:[e.previous.value+'%'],after:[e.row.value+'%'],url:e.row.url});
-    }
-    const moves=activity.sort((a,b)=>b.day.localeCompare(a.day)).slice(0,3).map(e=>entry(date(e.day)+' · '+esc(e.bank),
-      link(e.url,e.field+' · '+e.kind),e.after?esc(e.before.join(', ')+' → '+e.after.join(', ')):'')).join('');
-    const bankCount=(market.banks||[]).filter(b=>b.status==='Каталог найден').length;
-    const report=reports[0], body=report?.body||'';
-    const summarySection=body.split(/^##\s+2[.\s]/m)[0];
-    const cleanLine=t=>String(t||'').replace(/^\s*[-*]\s*/,'').replace(/\[(?:ФАКТ|ВЫВОД|РЕКОМЕНДАЦИЯ|ГИПОТЕЗА)\]\s*/g,'').replaceAll('**','').trim();
-    const conclusion=cleanLine(summarySection.match(/^\s*[-*]?\s*\[ВЫВОД\]\s*(.+)$/mi)?.[1]);
-    const bestOpportunity=[...D.opportunities].sort((a,b)=>(b.a+b.b+b.c)-(a.a+a.b+a.c))[0];
-    const topRisk=[...D.warnings].filter(w=>['red','yellow'].includes(w.level)).sort((a,b)=>Number(b.level==='red')-Number(a.level==='red'))[0];
-    const nextAction=actions.find(a=>!/внутренн|своего филиала|клиентской баз/i.test(a.action+' '+a.kpi));
-    const briefRows=[
-      ['Вывод',conclusion||'В кратком резюме отдельный вывод не указан.'],
-      ['Возможность',bestOpportunity?bestOpportunity.title:'Недостаточно данных для оценки.'],
-      ['Риск',topRisk?topRisk.indicator+' · '+topRisk.value+' ('+topRisk.period+')':'Повышенные риски в текущих данных не отмечены.'],
-      ['Первый шаг',nextAction?nextAction.action:'Действие на 30 дней не определено.']
-    ].map(([label,value])=>`<div><b>${esc(label)}</b><span>${inline(cleanLine(value),true)}</span></div>`).join('');
-    const selected=[/базовая ставка/i,/годовая инфляция/i,/кредиты банковского сектора/i,/кредиты малому/i,/депозиты резидентов/i]
-      .map(rx=>D.indicators.find(i=>rx.test(i.name))).filter(Boolean);
-    const metrics=selected.map(i=>{
-      const delta=displayChange(i)+(i.status!=='verified'?' · '+esc(ST[i.status]):'');
-      return `<div class="card metric"><div class="muted">${esc(i.name)}</div><strong>${fmt(i.value)} <small>${esc(i.unit)}</small></strong>
-        <div>${delta}</div><div class="src">${link(i.url,i.period)}</div></div>`;
-    }).join('');
-    const steps=actions.filter(a=>!/внутренн|своего филиала|клиентской баз/i.test(a.action+' '+a.kpi)).slice(0,3);
-    const tasks=steps.map(a=>`<li><b>${esc(a.segment)}</b> · ${esc(a.action)}</li>`).join('');
-    return `<div class="morning">
-      <section class="card lead"><div class="brief-label">Главный вывод Claude · ${report?esc(reportDate(report)):'нет отчёта'}</div>
-        <div class="lead-brief">${briefRows}</div>
-        <a class="jump" href="#reports">Открыть исследование →</a></section>
-      <section class="card"><h2>Что изменилось сегодня</h2><div class="muted">${date(today)} · предварительные данные</div>
-        ${changesToday}<a class="jump" href="#daily">Ежедневный обзор →</a></section></div>
-      <div class="brief-heading"><h2>Ключевые показатели</h2><a class="jump" href="#trend">Динамика →</a></div>
-      <div class="grid featured">${metrics||'Нет подтверждённых показателей.'}</div>
-      <div class="morning"><section class="card"><h2>Задачи на неделю</h2><div class="muted">Предлагаемые первые шаги из плана на 30 дней</div>
-      ${tasks?'<ol>'+tasks+'</ol>':'<p>Нет подходящих действий.</p>'}<a class="jump" href="#plan">Открыть план →</a></section>
-      <section class="card"><h2>Активность конкурентов</h2><div class="muted">За 7 дней · ${market.day?'проверка '+date(market.day):'нет данных'}</div>
-      ${moves||'<p>'+(bankCount?'В отслеживаемых данных изменений не зафиксировано.':'Нет доступных наблюдений.')+'</p>'}
-      <p class="src">Найдены разделы у ${bankCount} из ${(market.banks||[]).length} записей. Изменения требуют проверки.</p>
-      <a class="jump" href="#banks" id="recentBanks">Изменения за неделю →</a></section></div>`;
-  }
   const panels={
     employers: page==='employers'?employerView(D):'',
-    overview: `${fx}${page==="overview"?briefing():""}<div class="brief-heading"><h2>Обзор исследования</h2></div><div class="grid summary">${summary}</div><div class="desk"><div class="grid">
-      <section class="card focus"><h2>Приоритеты на 30 дней</h2>${priorities||'Нет рекомендаций на этот период.'}<a class="jump" href="#plan">Весь план действий →</a></section>
-      <section class="card"><h2>Возможности роста</h2>${[...D.opportunities].sort((a,b)=>b.a+b.b+b.c-a.a-a.b-a.c).slice(0,3).map(x=>entry(esc(x.segment),link(x.url,x.title),esc(x.products))).join('')||'Нет данных'}<a class="jump" href="#radar">Все возможности →</a></section></div>
-      <div class="grid"><section class="card"><h2>Риски для проверки</h2>${signals||'<p>Нет отмеченных сигналов.</p>'}<a class="jump" href="#risks">Все индикаторы →</a></section>
-      <section class="card"><h2>Новые публикации</h2><div class="muted">До проверки аналитиком</div>${headlines||'<p>Нет публикаций.</p>'}<a class="jump" href="#daily">Ежедневный обзор →</a></section></div></div>`,
+    overview:page==='overview'?executiveOverview(D):'',
     daily: `<section class="card"><h2>Предварительные данные · ${esc(daily.day||'сбор ещё не выполнен')}</h2>
       Показатели по РК. Для валют указана дата действия курса. Эти наблюдения ещё не прошли проверку Claude.
       ${unavailable}</section>

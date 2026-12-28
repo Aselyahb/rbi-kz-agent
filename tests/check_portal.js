@@ -42,15 +42,11 @@ for(let i=0;i<7;i++){
 
 env.location.hash='#overview';
 vm.runInContext('render()',env);
-for(const title of ['Что изменилось сегодня','Главный вывод Claude','Ключевые показатели',
-    'Активность конкурентов','Задачи на неделю','Приоритеты на 30 дней','Возможности роста',
-    'Риски для проверки','Новые публикации','Обзор исследования']){
+for(const title of ['Главные выводы','Ключевые показатели','Изменения конкурентов',
+    'Риски для внимания','Топ возможностей']){
   assert.ok(app.innerHTML.includes(title),title);
 }
-assert.ok(app.innerHTML.includes('grid summary'));
-if(vm.runInContext("DATA.daily?.sources?.['НБРК']?.rows?.length",env)){
-  assert.ok(app.innerHTML.includes('Курсы НБРК'));
-}
+assert.ok(app.innerHTML.indexOf('href="#employers"')<app.innerHTML.indexOf('href="#sector"'));
 
 const dashboard=vm.runInContext('DATA', env);
 assert.equal(Object.values(dashboard.verification).reduce((sum,n)=>sum+n,0),dashboard.reviews.length);
@@ -73,9 +69,9 @@ assert.deepStrictEqual(JSON.parse(JSON.stringify(dashboard.verification)),raw.ve
 
 env.location.hash='#overview';
 vm.runInContext('render()',env);
-const lead=app.innerHTML.match(/<section class="card lead">([\s\S]*?)<\/section>/)[1];
+const lead=app.innerHTML.match(/<section class="card executive-lead">([\s\S]*?)<\/section>/)[1];
 assert.doesNotMatch(lead,/\]\(https:/);
 const sample=vm.runInContext("inline('Условия ([ссылка](https://halykbank.kz/credit/bez-zaloga)). <script>',true)",env);
 assert.match(sample, /href="https:\/\/halykbank.kz\/credit\/bez-zaloga"[^>]*>halykbank.kz ↗<\/a>/);
 assert.doesNotMatch(sample,/<script>/);
-for(const label of ['Вывод','Возможность','Риск','Первый шаг'])assert.ok(lead.includes('<b>'+label+'</b>'),label);
+assert.ok(lead.includes('Главные выводы'));
