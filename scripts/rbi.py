@@ -589,7 +589,10 @@ def build_dashboard():
                 word in offer["category"].lower() for word in ("бизнес", "для ип", "мсб", "овердрафт малому")) else "Не указан"
     data["market"] = rjson(P("data", "daily", "market.json"), {})
     data["employers"] = rjson(P("data", "employers", "latest.json"), {}) or {}
-    from collectors.employers import reviewed_analysis
+    from collectors.employers import reviewed_analysis, score
+    if data["employers"].get("day"):
+        for company in data["employers"].get("companies", []):
+            company["assessment"] = score(company, data["employers"]["day"])
     data["employers"]["analysis"] = reviewed_analysis(
         data["employers"], rjson(P("data", "employers", "analysis.json"), {}) or {})
     data["reports"] = []
