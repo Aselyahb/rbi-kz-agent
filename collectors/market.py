@@ -13,6 +13,9 @@ from collectors.news import parse as headlines
 
 REGISTER = 'https://www.gov.kz/org/ardfm/financial-organizations/24?lang=ru'
 FIELDS = {
+    'Премиальное обслуживание': r'premium|private.bank|премиальн|привилегии',
+    'Аванс до зарплаты': r'аванс онлайн|аванс до зарплат|salary.advance',
+    'Расчётный лист': r'расч[её]тн.*лист|payslip',
     'Ипотека': r'ипотек|жилищн.*за[её]м|mortgage',
     'Автокредиты': r'авто.?кредит|автонеси|car.loan|autocredit',
     'Лизинг': r'лизинг|leasing',

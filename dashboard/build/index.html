@@ -279,7 +279,7 @@ const pages = [
   ['reports','Отчёты','M5 3h10l4 4v14H5zM9 11h6m-6 5h6'],
   ['gaps','Ограничения','M12 3l8 3v6q0 6-8 10-8-4-8-10V6zM12 8v5m0 3v.2']
 ];
-let group='Все', employerQuery='', employerMode='all';
+let group='Все', employerQuery='', employerMode='priority';
 const tags={'ФАКТ':'fact','ВЫВОД':'insight','РЕКОМЕНДАЦИЯ':'advice','ГИПОТЕЗА':'hypothesis'};
 function inline(text,brief=false){
   const token=/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|https:\/\/[^\s<>\])]+|\*\*(.+?)\*\*|\[(ФАКТ|ВЫВОД|РЕКОМЕНДАЦИЯ|ГИПОТЕЗА)\]/g;
@@ -422,7 +422,7 @@ function employerView(D){
   const filtered=all.filter(c=>
     (!query||[c.name,c.bin,c.territory,c.registry_head,c.registry_address,c.registry_phone,c.registry_email,c.phone,c.email].join(' ').toLowerCase().includes(query))&&
     (!employerRegion||companyRegion(c)===employerRegion)&&
-    (employerMode==='all'||(employerMode==='ready'&&c.assessment?.ready)||(employerMode==='contact'&&hasContact(c))||(employerMode==='missing'&&!hasContact(c))));
+    (employerMode==='all'||(employerMode==='priority'&&(query||c.assessment?.ready))||(employerMode==='ready'&&c.assessment?.ready)||(employerMode==='contact'&&hasContact(c))||(employerMode==='missing'&&!hasContact(c))));
   filtered.sort((a,b)=>employerSort==='name'?a.name.localeCompare(b.name,'ru'):
     Number(!!b.assessment?.ready)-Number(!!a.assessment?.ready)||(b.assessment?.total||0)-(a.assessment?.total||0)||a.name.localeCompare(b.name,'ru'));
   const stat=(n,t)=>'<div class="employer-stat"><strong>'+fmt(n)+'</strong>'+t+'</div>';
@@ -452,11 +452,11 @@ function employerView(D){
     <section class="card"><div class="employer-filters">
       <label>Поиск<input id="employerSearch" type="search" placeholder="Название, БИН, ФИО, телефон" value="${esc(employerQuery)}"></label>
       <label>Регион<select id="employerRegion">${opt('','Все регионы',!employerRegion)}${regions.map(r=>opt(r,r,r===employerRegion)).join('')}</select></label>
-      <label>Контакты<select id="employerMode">${[['all','Все'],['ready','С сигналом и контактом'],['contact','Есть контакт'],['missing','Без контакта']].map(([v,t])=>opt(v,t,v===employerMode)).join('')}</select></label>
+      <label>Контакты<select id="employerMode">${[['priority','По приоритету'],['all','Все'],['ready','С сигналом и контактом'],['contact','Есть контакт'],['missing','Без контакта']].map(([v,t])=>opt(v,t,v===employerMode)).join('')}</select></label>
       <label>Порядок<select id="employerSort">${opt('priority','По приоритету',employerSort==='priority')}${opt('name','По названию',employerSort==='name')}</select></label>
     </div></section>
-    <div class="employer-result-heading"><h2>Организации</h2><span class="muted">Показано ${Math.min(employerLimit,filtered.length)} из ${filtered.length}</span></div>
-    <div class="employer-results">${filtered.slice(0,employerLimit).map(card).join('')||'<section class="card">По заданным фильтрам ничего не найдено.</section>'}</div>
+    <div class="reportTools"><button id="resetEmployers">Сбросить фильтры</button><a href="employers.xlsx" download>Все организации и приоритет недели · Excel</a></div><div class="employer-result-heading"><h2>Организации</h2><span class="muted">Показано ${Math.min(employerLimit,filtered.length)} из ${filtered.length}</span></div>
+    <div class="employer-results">${filtered.slice(0,employerLimit).map(card).join('')||'<section class="card">Нет подходящих организаций. Выберите «Все», чтобы проверить записи без свежего сигнала.</section>'}</div>
     ${filtered.length>employerLimit?'<button class="employer-more" id="employerMore">Показать ещё</button>':''}
     <section class="card"><details><summary>Состояние источников</summary><p>Охват частичный. Контакты из реестра требуют проверки перед обращением.</p>
     <table><tr><th>Источник</th><th>Статус</th><th>Записей</th></tr>${(data.sources||[]).map(s=>'<tr><td>'+link(s.url,s.name)+'</td><td>'+esc(s.status)+'</td><td>'+fmt(s.count)+'</td></tr>').join('')}</table></details></section>`;
@@ -698,7 +698,7 @@ function render(){
       ${unavailable}</section>
       <div class="grid two">${feed}</div>`,
     sector: `<div class="grid kpis">${cards(D.indicators.filter(i=>i.group==='Банки'))||'Нет банковских показателей'}</div>`,
-    reports: reports.length?`<div class="reportTools"><select aria-label="Исследование" id="archive">${reports.map((r,i)=>`<option value="${i}">Исследование · ${esc(reportDate(r))}</option>`).join('')}</select><button id="print">Печать / PDF</button><a class="jump" href="rbi-summary.docx" download>Отчёт Word</a><a class="jump" href="employers.xlsx" download>Работодатели Excel</a></div><article class="report"></article>`:'Пока нет исследований',
+    reports: reports.length?`<div class="reportTools"><select aria-label="Исследование" id="archive">${reports.map((r,i)=>`<option value="${i}">Исследование · ${esc(reportDate(r))} · ${esc(r.id.slice(9,11)+':'+r.id.slice(11,13))}</option>`).join('')}</select><button id="print">Печать / PDF</button><a class="jump" id="wordReport" href="rbi-summary.docx" download>Отчёт Word</a><a class="jump" href="employers.xlsx" download>Работодатели Excel</a></div><article class="report"></article>`:'Пока нет исследований',
     metrics: filters+`<div class="grid kpis" style="margin-top:12px">${cards(list)||'<div class="empty">Показателей пока нет.</div>'}</div>`,
     trend: filters+`<section class="card chart"><h2>Изменение к прошлому периоду</h2>${chart}</section>`+changes,
     risks: `<section class="card"><h2>Риски и ранние сигналы</h2>${warn?`<table><tr><th>Статус</th><th>Индикатор</th><th>Значение</th><th>Механизм</th><th></th></tr>${warn}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
@@ -718,7 +718,12 @@ function render(){
     select.onchange=()=>{
       const current=reports[select.value];
       const article=$('.report');
+      if($('#wordReport'))$('#wordReport').href=encodeURIComponent(current.id)+'.docx';
       article.innerHTML=reportHTML(current,D.region,reportDate(current));
+      if(current===reports[0]){
+        const list=(D.employers?.companies||[]).filter(c=>c.assessment?.ready).sort((a,b)=>b.assessment.total-a.assessment.total||a.name.localeCompare(b.name,'ru'));
+        article.innerHTML+='<section><h2>Работодатели на '+esc(D.employers?.day||'дату сбора')+'</h2><p>Сигнал и контакт есть у '+list.length+' организаций. Перед звонком проверьте корпоративный канал.</p>'+list.slice(0,4).map(c=>'<h3>'+esc(c.name)+'</h3><p>'+esc(D.employers.analysis?.[c.bin]?.next_step||c.assessment.next_step)+'</p>'+c.evidence.map(e=>link(e.url,e.source)).join(' · ')).join('')+'</section>';
+      }
       const contents=$('#contents');
       contents.onchange=()=>document.getElementById(contents.value).scrollIntoView();
       $('#topReport').onclick=()=>{contents.selectedIndex=0; window.scrollTo(0,0)};
@@ -745,6 +750,7 @@ function render(){
     const input=$('#employerSearch');
     input.oninput=e=>{employerQuery=e.target.value; employerLimit=24; const pos=e.target.selectionStart; render();
       const next=$('#employerSearch'); next.focus(); if(pos!=null)next.setSelectionRange(pos,pos);};
+    if($('#resetEmployers'))$('#resetEmployers').onclick=()=>{employerQuery=employerRegion='';employerMode=employerSort='priority';employerLimit=24;render()};
     $('#employerMode').onchange=e=>{employerMode=e.target.value;employerLimit=24;render();$('#employerMode').focus()};
     $('#employerRegion').onchange=e=>{employerRegion=e.target.value;employerLimit=24;render();$('#employerRegion').focus()};
     $('#employerSort').onchange=e=>{employerSort=e.target.value;employerLimit=24;render();$('#employerSort').focus()};

@@ -1,0 +1,2 @@
+python-docx==1.2.0
+XlsxWriter==3.3.7
