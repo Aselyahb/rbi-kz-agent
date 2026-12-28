@@ -151,6 +151,40 @@ section{margin-top:16px}
 @media(max-width:1250px){.featured{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}}
 @media(max-width:980px){.morning{grid-template-columns:1fr}}
 @media(max-width:520px){.featured{grid-template-columns:repeat(2,minmax(0,1fr))}.featured .metric{padding:12px}.metric:last-child:nth-child(odd){grid-column:1/-1}.metric strong{font-size:20px}}
+/* Halyk-inspired palette, with readable light and dark surfaces. */
+:root{color-scheme:light;--bg:#f1f3f2;--card:#fff;--ink:#142820;--muted:#52645d;--line:#dce5df;--acc:#006b50;--up:#18783b;--down:#b32632;--warn:#865900;--na:#82948a;--deep:#00563f;--lime:#f8ec26;--soft:#e5f3eb}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10221c;--card:#183028;--ink:#edf6ef;--muted:#afc5b8;--line:#315044;--acc:#78dca3;--up:#80dfa1;--down:#ff999e;--warn:#f7ce73;--na:#749384;--deep:#00563f;--lime:#f8ec26;--soft:#214737}}
+.brand span{background:var(--deep);color:var(--lime);border-radius:9px}
+nav a[aria-current]{background:var(--soft);color:var(--acc);box-shadow:inset 3px 0 var(--acc)}
+.tabs button.on,.market-tabs button.on{background:var(--deep);border-color:var(--deep);color:white}
+.report .cover,.morning .lead{background:linear-gradient(115deg,#004d38,#007759)}
+.cover>div,.brief-label,.lead a,.lead-brief b{color:#e4f3a1}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.employer-hero{background:linear-gradient(115deg,#004d38,#007759);color:#fff;border:0;padding:clamp(20px,3vw,36px);margin-top:12px}
+.employer-hero h2{font-size:clamp(23px,2.4vw,34px);line-height:1.2;margin:4px 0 8px}
+.employer-hero p{max-width:75ch;margin:0;color:#e1f4e8}
+.employer-kicker{font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--lime)}
+.employer-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:14px 0}
+.employer-stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--muted);font-size:13px}
+.employer-stat strong{display:block;color:var(--acc);font-size:27px;line-height:1.25;font-variant-numeric:tabular-nums}
+.employer-filters{display:grid;grid-template-columns:minmax(180px,2fr) repeat(3,minmax(110px,1fr));gap:10px;align-items:end}
+.employer-filters label{display:grid;gap:5px;color:var(--muted);font-size:13px;font-weight:600;min-width:0}
+.employer-filters input,.employer-filters select{width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-size:15px}
+.employer-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:12px;align-items:start}
+.employer-card{margin:0;min-width:0;border-top:3px solid var(--acc)}
+.employer-card h3{font-size:19px;line-height:1.3;margin:0 0 7px}
+.employer-card .company-meta{color:var(--muted);font-size:13px}
+.employer-card .company-status{display:inline-block;background:var(--soft);color:var(--acc);border-radius:20px;padding:3px 9px;font-size:12px;font-weight:650;margin:10px 0}
+.company-fields{display:grid;grid-template-columns:minmax(85px,.65fr) minmax(0,1.35fr);gap:7px 12px;margin:10px 0;font-size:14px}
+.company-fields dt{color:var(--muted)}.company-fields dd{margin:0;font-weight:550;overflow-wrap:anywhere}
+.company-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.company-actions a,.employer-more{display:inline-block;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--acc);text-decoration:none;font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.employer-card details{border-top:1px solid var(--line);padding-top:9px;margin-top:10px}
+.employer-card summary{font-weight:650;color:var(--acc)}
+.employer-more{display:block;margin:16px auto}
+.employer-result-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:20px 0 10px}
+@media(max-width:1100px){.employer-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.employer-filters{grid-template-columns:1fr}}
 </style>
 </head>
 <body><div class="wrap" id="app"></div>
@@ -313,60 +347,59 @@ function marketHTML(D,comp){
   return top+tools+'<section id="marketResults" class="card">'+content+'</section>';
 }
 
-function employerHTML(D){
+let employerRegion='', employerSort='priority', employerLimit=24;
+function employerView(D){
   const data=D.employers||{}, all=data.companies||[], ai=data.analysis||{};
-  const ranked=[...all].sort((a,b)=>Number(!!b.assessment?.ready)-Number(!!a.assessment?.ready)||
-    (b.assessment?.total||0)-(a.assessment?.total||0)||a.name.localeCompare(b.name,'ru'));
-  const q=employerQuery.trim().toLowerCase();
-    const list=ranked.filter(c=>(!q||[c.name,c.bin,c.territory,c.registry_head,c.registry_address,c.registry_phone,c.registry_email,c.phone,c.email].join(' ').toLowerCase().includes(q))&&
-    (employerMode!=='ready'||c.assessment?.ready));
-  const ready=ranked.filter(c=>c.assessment?.ready);
-  const candidate=c=>{
-    const a=c.assessment||{}, review=ai[c.bin];
-    const refs=(c.evidence||[]).map(e=>link(e.url,e.source)+' · '+esc(e.checked)).join('<br>');
-    const signals=(c.signals||[]).map(s=>'<p>'+link(s.url,s.text)+' · проверено '+esc(s.checked)+'</p>').join('');
-    return `<section class="card employer-card"><h2>${esc(c.name)}</h2>
-      <div class="muted">БИН ${esc(c.bin)} · ${esc(c.territory||'территория не подтверждена')} · ${esc(a.total||0)} баллов</div>
-      <p><b>${a.ready?'Есть сигнал и корпоративный контакт':'Нужна дополнительная проверка'}</b></p>
-        <p><b>Руководитель по реестру</b> · ${esc(c.registry_head||'не найден')}</p>
-        <p><b>Контакты организации</b> · ${esc(c.phone||'')} ${esc(c.email||'')}
-        ${c.contact_url?link(c.contact_url,'Сайт компании'):''}</p>
-        <p><b>Контакты в Госзакупках</b> · ${esc(c.registry_phone||'')} ${esc(c.registry_email||'')}
-        ${c.registry_url?link(c.registry_url,'Карточка реестра'):'проверка ожидается'}
-        ${c.registry_checked?' · '+esc(c.registry_checked):''}</p>
-        ${c.registry_address?'<p>Адрес по реестру · '+esc(c.registry_address)+'</p>':''}
-      ${signals||'<p class="muted">Свежие сигналы не найдены.</p>'}
-      <p><b>Предварительный выбор · по правилам</b><br>${esc(a.recommendation||'')} · ${esc(a.reason||'')}</p>
-      ${a.opening?'<details><summary>Подготовка разговора · шаблон</summary><p>'+esc(a.opening)+'</p><ul>'+
-        (a.questions||[]).map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul></details>':''}
-      ${review?`<div class="entry"><b>Анализ Claude · ${esc(review.analyzed_at)}</b>
-        <p>Гипотеза · ${esc(review.hypothesis)}</p><p>Предложение · ${esc(review.proposal)}</p>
-        <p>Почему · ${esc(review.reason)}</p><p>Начало разговора · ${esc(review.opening)}</p>
-        <ul>${review.questions.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>
-        <p>Следующий шаг · ${esc(review.next_step)}</p></div>`:
-        '<p class="muted">Анализ Claude ещё не получен. Интерес компании не подтверждён.</p>'}
-      <details><summary>Источники и оценка</summary><p>${refs}</p>
-        ${c.identity_source?'<p>'+link(c.identity_source,'Источник реквизитов')+'</p>':''}
-        <p>${Object.entries(a.points||{}).map(([k,v])=>esc(({signal:'Сигнал',freshness:'Свежесть',contact:'Контакт',territory:'Территория',evidence:'Источники'})[k]||k)+' '+fmt(v)).join(' · ')}</p>
-      </details></section>`;
+  const hasContact=c=>!!(c.phone||c.email||c.registry_phone||c.registry_email);
+  const regions=[...new Set(all.map(c=>c.territory).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+  const query=employerQuery.trim().toLowerCase();
+  const filtered=all.filter(c=>
+    (!query||[c.name,c.bin,c.territory,c.registry_head,c.registry_address,c.registry_phone,c.registry_email,c.phone,c.email].join(' ').toLowerCase().includes(query))&&
+    (!employerRegion||c.territory===employerRegion)&&
+    (employerMode==='all'||(employerMode==='ready'&&c.assessment?.ready)||(employerMode==='contact'&&hasContact(c))||(employerMode==='missing'&&!hasContact(c))));
+  filtered.sort((a,b)=>employerSort==='name'?a.name.localeCompare(b.name,'ru'):
+    Number(!!b.assessment?.ready)-Number(!!a.assessment?.ready)||(b.assessment?.total||0)-(a.assessment?.total||0)||a.name.localeCompare(b.name,'ru'));
+  const stat=(n,t)=>'<div class="employer-stat"><strong>'+fmt(n)+'</strong>'+t+'</div>';
+  const card=c=>{
+    const a=c.assessment||{}, review=ai[c.bin], phone=c.phone||c.registry_phone||'', email=c.email||c.registry_email||'';
+    const tel=phone.replace(/[^\d+]/g,''), mail=/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)?email:'';
+    const field=(k,v)=>'<dt>'+k+'</dt><dd>'+esc(v||'Нет данных')+'</dd>';
+    const refs=(c.evidence||[]).map(e=>'<li>'+link(e.url,e.source)+' · '+esc(e.checked)+'</li>').join('');
+    const signals=(c.signals||[]).map(s=>'<p>'+link(s.url,s.text)+' · '+esc(s.published||s.checked)+'</p>').join('');
+    return `<section class="card employer-card"><h3>${esc(c.name)}</h3>
+      <div class="company-meta">БИН ${esc(c.bin)} · ${esc(c.territory||'Регион не указан')}</div>
+      <span class="company-status">${a.ready?'Сигнал и контакт':hasContact(c)?'Есть контакт':'Требуется проверка'} · ${esc(a.total||0)} баллов</span>
+      <dl class="company-fields">${field('Руководитель',c.registry_head)}${field('Телефон',phone)}${field('Email',email)}
+      ${c.registry_address?field('Адрес',c.registry_address):''}</dl>
+      <div class="company-actions">${tel?'<a href="tel:'+esc(tel)+'">Позвонить</a>':''}
+      ${mail?'<a href="mailto:'+esc(mail)+'">Написать</a>':''}
+      ${c.registry_url?link(c.registry_url,'Карточка реестра'):''}</div>
+      <details><summary>Сигналы и источники</summary>
+      <p class="muted">Контакты из реестра проверены ${esc(c.registry_checked||'дата не указана')}. Роль и актуальность уточните перед обращением.</p>
+      ${signals||'<p>Свежих сигналов нет.</p>'}<ul>${refs}</ul></details>
+      <details><summary>Предложение по зарплатному проекту</summary>
+      <p><b>${esc(a.recommendation||'')}</b> · ${esc(a.reason||'')}</p>
+      <p>${esc(review?.proposal||a.opening||'')}</p>
+      <ul>${(review?.questions||a.questions||[]).map(q=>'<li>'+esc(q)+'</li>').join('')}</ul>
+      <p class="muted">${review?'Анализ Claude':'Шаблон по правилам'} · интерес компании требует уточнения.</p></details>
+    </section>`;
   };
-  const sources=(data.sources||[]).map(s=>`<tr><td>${link(s.url,s.name)}</td><td>${esc(s.status)}</td><td>${fmt(s.count)}</td><td>${esc(s.error||s.checked)}</td></tr>`).join('');
-  const unmatched=(data.unmatched||[]).slice(0,50).map(r=>`<p>${esc(r.name)} · ${esc(r.territory||'')} · ${link(r.url,r.source)} · БИН не подтверждён</p>`).join('');
-  return `<section class="card"><h2>Поиск работодателей</h2>
-    <p>Открытые данные · сбор ${esc(data.day||'ещё не выполнен')}. Найдено ${all.length} организаций, с сигналом и контактом ${ready.length}.
-    Покрытие частичное. Интерес к зарплатному проекту требует уточнения.</p>
-    <div class="reportTools"><input id="employerSearch" type="search" placeholder="Название, БИН или регион" value="${esc(employerQuery)}">
-    <select id="employerMode"><option value="all" ${employerMode==='all'?'selected':''}>Все найденные</option>
-    <option value="ready" ${employerMode==='ready'?'selected':''}>С сигналом и контактом</option></select></div></section>
-    <section class="card"><h2>Приоритеты</h2><p>Показано ${Math.min(list.length,50)} из ${list.length}. Баллы отражают основания для проверки.</p>
-      ${ready.length?'<p>Первый кандидат для проверки · <b>'+esc(ready[0].name)+'</b></p>':
-        '<p class="muted">Пока нет кандидатов одновременно со свежим сигналом и подтверждённым корпоративным каналом.</p>'}</section>
-    ${list.slice(0,50).map(candidate).join('')||'<section class="card">Подходящих записей нет.</section>'}
-    <section class="card"><details><summary>Находки без подтверждённого БИН</summary>${unmatched||'Нет находок.'}</details></section>
-    <section class="card"><details><summary>Состояние источников</summary>
-      <p>Справочные страницы eGov и БНС не подтверждают отдельную компанию автоматически.</p>
-      <table><tr><th>Источник</th><th>Статус</th><th>Записей</th><th>Дата или ошибка</th></tr>${sources}</table>
-    </details></section>`;
+  const opt=(v,t,selected)=>'<option value="'+esc(v)+'" '+(selected?'selected':'')+'>'+esc(t)+'</option>';
+  return `<section class="card employer-hero"><div class="employer-kicker">RBI KZ · RETAIL</div>
+    <h2>Поиск работодателей</h2><p>Находите организации, проверяйте деловые контакты и готовьте разговор о зарплатном проекте. Обновление данных · ${esc(data.day||'нет данных')}.</p></section>
+    <div class="employer-stats">${stat(all.length,'Организаций')}${stat(all.filter(hasContact).length,'С контактами')}
+    ${stat(all.filter(c=>c.assessment?.ready).length,'С сигналом и контактом')}${stat(all.filter(c=>c.registry_head).length,'С ФИО руководителя')}</div>
+    <section class="card"><div class="employer-filters">
+      <label>Поиск<input id="employerSearch" type="search" placeholder="Название, БИН, ФИО, телефон" value="${esc(employerQuery)}"></label>
+      <label>Регион<select id="employerRegion">${opt('','Все регионы',!employerRegion)}${regions.map(r=>opt(r,r,r===employerRegion)).join('')}</select></label>
+      <label>Контакты<select id="employerMode">${[['all','Все'],['ready','С сигналом и контактом'],['contact','Есть контакт'],['missing','Без контакта']].map(([v,t])=>opt(v,t,v===employerMode)).join('')}</select></label>
+      <label>Порядок<select id="employerSort">${opt('priority','По приоритету',employerSort==='priority')}${opt('name','По названию',employerSort==='name')}</select></label>
+    </div></section>
+    <div class="employer-result-heading"><h2>Организации</h2><span class="muted">Показано ${Math.min(employerLimit,filtered.length)} из ${filtered.length}</span></div>
+    <div class="employer-results">${filtered.slice(0,employerLimit).map(card).join('')||'<section class="card">По заданным фильтрам ничего не найдено.</section>'}</div>
+    ${filtered.length>employerLimit?'<button class="employer-more" id="employerMore">Показать ещё</button>':''}
+    <section class="card"><details><summary>Состояние источников</summary><p>Охват частичный. Контакты из реестра требуют проверки перед обращением.</p>
+    <table><tr><th>Источник</th><th>Статус</th><th>Записей</th></tr>${(data.sources||[]).map(s=>'<tr><td>'+link(s.url,s.name)+'</td><td>'+esc(s.status)+'</td><td>'+fmt(s.count)+'</td></tr>').join('')}</table></details></section>`;
 }
 
 function render(){
@@ -508,7 +541,7 @@ function render(){
       <a class="jump" href="#banks" id="recentBanks">Изменения за неделю →</a></section></div>`;
   }
   const panels={
-    employers: page==='employers'?employerHTML(D):'',
+    employers: page==='employers'?employerView(D):'',
     overview: `${fx}${page==="overview"?briefing():""}<div class="brief-heading"><h2>Обзор исследования</h2></div><div class="grid summary">${summary}</div><div class="desk"><div class="grid">
       <section class="card focus"><h2>Приоритеты на 30 дней</h2>${priorities||'Нет рекомендаций на этот период.'}<a class="jump" href="#plan">Весь план действий →</a></section>
       <section class="card"><h2>Возможности роста</h2>${[...D.opportunities].sort((a,b)=>b.a+b.b+b.c-a.a-a.b-a.c).slice(0,3).map(x=>entry(esc(x.segment),link(x.url,x.title),esc(x.products))).join('')||'Нет данных'}<a class="jump" href="#radar">Все возможности →</a></section></div>
@@ -563,9 +596,12 @@ function render(){
   }
   if(page==='employers'){
     const input=$('#employerSearch');
-    input.oninput=e=>{employerQuery=e.target.value; const pos=e.target.selectionStart; render();
+    input.oninput=e=>{employerQuery=e.target.value; employerLimit=24; const pos=e.target.selectionStart; render();
       const next=$('#employerSearch'); next.focus(); if(pos!=null)next.setSelectionRange(pos,pos);};
-    $('#employerMode').onchange=e=>{employerMode=e.target.value;render();$('#employerMode').focus()};
+    $('#employerMode').onchange=e=>{employerMode=e.target.value;employerLimit=24;render();$('#employerMode').focus()};
+    $('#employerRegion').onchange=e=>{employerRegion=e.target.value;employerLimit=24;render();$('#employerRegion').focus()};
+    $('#employerSort').onchange=e=>{employerSort=e.target.value;employerLimit=24;render();$('#employerSort').focus()};
+    if($('#employerMore'))$('#employerMore').onclick=()=>{employerLimit+=24;render()};
   }
   if(page==='overview' && $('#recentBanks'))$('#recentBanks').onclick=()=>{bankTab=3;days=7;bankQuery=''};
   const menu=$('#menu'), nav=$('#sections');
