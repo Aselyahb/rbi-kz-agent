@@ -316,6 +316,15 @@ def reviewed_analysis(state, document):
             continue
         result[item['bin']] = {k: item[k] for k in (*fields, 'analyzed_at', 'evidence_urls')}
         result[item['bin']]['questions'] = questions
+        points = item.get('talking_points', [])
+        if isinstance(points, list) and len(points) <= 5 and all(isinstance(v, str) and 0 < len(v) <= 500 for v in points):
+            result[item['bin']]['talking_points'] = points
+        objections = item.get('objections', [])
+        if isinstance(objections, list) and len(objections) <= 5 and all(
+            isinstance(v, dict) and all(isinstance(v.get(k), str) and 0 < len(v[k]) <= 500 for k in ('objection', 'response'))
+            for v in objections
+        ):
+            result[item['bin']]['objections'] = [{k: v[k] for k in ('objection', 'response')} for v in objections]
         if item.get('fingerprint'):
             result[item['bin']]['fingerprint'] = item['fingerprint']
     return result
