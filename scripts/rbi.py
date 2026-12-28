@@ -588,6 +588,9 @@ def build_dashboard():
             offer["segment"] = "Розница" if "розничн" in offer["category"].lower() else "Бизнес" if any(
                 word in offer["category"].lower() for word in ("бизнес", "для ип", "мсб", "овердрафт малому")) else "Не указан"
     data["market"] = rjson(P("data", "daily", "market.json"), {})
+    from analytics.bank_research import attach
+    bank_queue = attach(data["market"] or {}, rjson(P("data", "bank-research", "results.json"), {}) or {}, now().date())
+    wjson(P("data", "bank-research", "queue.json"), bank_queue)
     data["employers"] = rjson(P("data", "employers", "latest.json"), {}) or {}
     from collectors.employers import reviewed_analysis, score, analysis_queue
     if data["employers"].get("day"):

@@ -16,6 +16,8 @@ on:
       - 'analytics/evidence.py'
       - 'data/daily/market.json'
       - 'collectors/market.py'
+      - 'analytics/bank_research.py'
+      - 'data/bank-research/**'
       - 'collectors/employers.py'
       - 'config/employer-sources.json'
       - 'data/employers/**'
@@ -62,7 +64,7 @@ jobs:
       - name: Save scheduled data
         if: github.event_name != 'push'
         run: |
-          git add -- data/latest.json data/daily/market.json data/daily/observations.json data/daily/weekly.json data/daily/index.html data/employers dashboard/build/index.html
+          git add -- data/bank-research/queue.json data/latest.json data/daily/market.json data/daily/observations.json data/daily/weekly.json data/daily/index.html data/employers dashboard/build/index.html
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -375,6 +375,10 @@ function marketHTML(D,comp){
     if(!c)return 'Проверка ещё не проводилась';
     const values=v=>(v.rates||[]).map(r=>'<div><b>'+esc(r.replace(/^ЖТСМ /,'ГЭСВ · ЖТСМ '))+'</b></div>').join('');
     const rows=[c,...(c.products||[])].map(v=>'<div>'+link(v.url,v.product||v.status)+(v.product&&!v.rates?.length?'<br>'+esc(v.status):'')+values(v)+'</div>');
+    for(const x of b.research||[]){
+      rows.push('<div class="dialog-note"><b>Проверка Claude · '+esc(x.checked)+'</b><br>'+link(x.source,x.product)+'<br>'+esc(x.condition)+'<details><summary>Основание</summary>'+esc(x.evidence)+'</details></div>');
+    }
+    if(!c.rates?.length&&!b.research?.length)rows.push('<small>В очереди Claude · подтверждения пока нет</small>');
     if(c.archive)rows.push('<div class="muted">Архив · '+esc(c.archive.day)+values(c.archive)+'</div>');
     for(const x of D.competitors.filter(x=>x.bank===b.name&&x.segment==='Бизнес'&&x.review==='verified'&&!x.conflict)){
       rows.push('<div>'+link(x.url,x.category)+' · '+esc(x.checked)+'<br>'+esc(x.condition)+'</div>');
@@ -382,6 +386,7 @@ function marketHTML(D,comp){
     return '<small>Обход · '+esc(c.day)+'</small>'+rows.join('<hr>');
   }
   const filtered=banks.filter(relevant);
+  const researchRows=filtered.flatMap(b=>(b.research||[]).map(x=>['Кредиты МСБ',esc(b.name),link(x.source,x.product),esc(x.condition)+' · Claude',esc(x.checked)]));
   const ref=v=>link(v.url,v.title);
   const terms=c=>`<table><tr><th>Продукт</th><th>Банк</th><th>Условия</th><th>Источник</th><th>Проверено</th></tr>${c}</table>`;
   let content='';
@@ -390,8 +395,8 @@ function marketHTML(D,comp){
       site(b)+(b.name==='Halyk Bank'?' · база':''),esc(b.detail||b.status)+(D.competitors.some(c=>c.bank===b.name)?'<br>'+esc([...new Set(D.competitors.filter(c=>c.bank===b.name).map(c=>c.segment))].join(' · ')):'<br>Нет подтверждённых условий'),businessResults(b),Object.keys(b.links).filter(k=>cats.includes(k)).length,esc(b.checked||'—'),
       ['Тарифы','Новости','Отделения'].filter(k=>b.links[k]).map(k=>link(b.links[k].url,k)).join(' · ')||'—']));
   }else if(bankTab===1){
-    content='<p>Предварительные фрагменты страниц. У одного банка могут быть разные сроки, суммы и программы. Проверьте условия по ссылке.</p>'+table(['Категория','Банк','Страница','Текст о ставке','Дата наблюдения'],filtered.flatMap(b=>[...items(b),...(!category||category==='Кредиты МСБ'?[b.credit,...(b.credit?.products||[])].filter(v=>v?.rates?.length).map(v=>['Кредиты МСБ',{...v,title:v.product||'Условия кредита',checked:v.day,direct:true}]):[])].map(([k,v])=>[
-      esc(k),esc(b.name),ref(v),esc(v.rates?.join(' · ')||'Требуется проверка')+(v.stale||(!v.direct&&!checked(b))?' · архив':''),esc(v.checked||b.checked||'—')])).sort((a,b)=>a[0].localeCompare(b[0],'ru')),'Для такой выборки нет распознанных страниц.');
+    content='<p>Предварительные фрагменты страниц. У одного банка могут быть разные сроки, суммы и программы. Проверьте условия по ссылке.</p>'+table(['Категория','Банк','Страница','Текст о ставке','Дата наблюдения'],(category&&category!=='Кредиты МСБ'?[]:researchRows).concat(filtered.flatMap(b=>[...items(b),...(!category||category==='Кредиты МСБ'?[b.credit,...(b.credit?.products||[])].filter(v=>v?.rates?.length).map(v=>['Кредиты МСБ',{...v,title:v.product||'Условия кредита',checked:v.day,direct:true}]):[])].map(([k,v])=>[
+      esc(k),esc(b.name),ref(v),esc(v.rates?.join(' · ')||'Требуется проверка')+(v.stale||(!v.direct&&!checked(b))?' · архив':''),esc(v.checked||b.checked||'—')]))).sort((a,b)=>a[0].localeCompare(b[0],'ru')),'Для такой выборки нет распознанных страниц.');
   }else if(bankTab===2){
     const comparable=D.competitors.filter(c=>!c.conflict && c.review==='verified' && ['Бизнес','Розница'].includes(c.segment));
     const shared=comparable.filter(c=>comparable.some(x=>x.category===c.category&&x.segment===c.segment&&x.bank==='Halyk Bank')&&comparable.some(x=>x.category===c.category&&x.segment===c.segment&&x.bank!=='Halyk Bank'));

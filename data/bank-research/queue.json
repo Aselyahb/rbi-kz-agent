@@ -1,0 +1,232 @@
+{
+ "day": "2026-12-29",
+ "total": 15,
+ "items": [
+  {
+   "bank": "ADCB Kazakhstan",
+   "legal": "АО \"Abu Dhabi Commercial Bank (Kazakhstan)\"",
+   "domains": [
+    "adcb.com"
+   ],
+   "observations": [
+    {
+     "url": "https://www.adcb.com/ru/kazakhstan/business/",
+     "reason": "HTTP 403 · сервер отказал в доступе",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": null
+  },
+  {
+   "bank": "Altyn Bank",
+   "legal": "АО \"Altyn Bank\" (ДБ China Citic Bank Corporation Limited)",
+   "domains": [
+    "altynbank.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://altynbank.kz/ru/business/kredity",
+     "reason": "Не удалось проверить сертификат TLS",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": null
+  },
+  {
+   "bank": "Bank RBK",
+   "legal": "АО \"Банк \"Bank RBK\"",
+   "domains": [
+    "bankrbk.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://bankrbk.kz/ru",
+     "reason": "Страница кредита МСБ не найдена",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": null
+  },
+  {
+   "bank": "Bereke Bank",
+   "legal": "АО \"Bereke Bank\" (ДБ Lesha Bank LLC (Public))",
+   "domains": [
+    "berekebank.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://berekebank.kz/ru/small_business/credits/classic",
+     "reason": "ГЭСВ не найдена в тексте продукта",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": null
+  },
+  {
+   "bank": "Freedom Bank",
+   "legal": "АО \"Фридом Банк Казахстан\"",
+   "domains": [
+    "bankffin.kz",
+    "business.bankffin.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://business.bankffin.kz/?lang=ru",
+     "reason": "HTTP 403 · сервер отказал в доступе",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": null
+  },
+  {
+   "bank": "Home Credit Bank",
+   "legal": "АО \"Home Credit Bank\" (Дочерний банк АО \"ForteBank\")",
+   "domains": [
+    "home.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://home.kz/ru",
+     "reason": "Не удалось проверить сертификат TLS",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": null
+  },
+  {
+   "bank": "ICBC Алматы",
+   "legal": "АО \"Торгово-промышленный Банк Китая в Алматы\"",
+   "domains": [
+    "kz.icbc.com.cn"
+   ],
+   "observations": [
+    {
+     "url": "https://www.kz.icbc.com.cn/ru/column/1438058492253847776.html",
+     "reason": "Страница кредита МСБ не найдена",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": null
+  },
+  {
+   "bank": "KZI Bank",
+   "legal": "АО \"ДОЧЕРНИЙ БАНК \"КАЗАХСТАН-ЗИРААТ ИНТЕРНЕШНЛ БАНК\"",
+   "domains": [
+    "kzibank.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://www.kzibank.kz/ru/orleu---business-support-programs-in-kazakhstan",
+     "reason": "ГЭСВ не найдена в тексте продукта",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": null
+  },
+  {
+   "bank": "Банк Китая в Казахстане",
+   "legal": "АО ДБ \"Банк Китая в Казахстане\"",
+   "domains": [
+    "bankofchina.com"
+   ],
+   "observations": [
+    {
+     "url": "https://www.bankofchina.com/kz/ru/cbservice/cb2/202608/t20260818_25686100.html",
+     "reason": "Индивидуальная ставка",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": null
+  },
+  {
+   "bank": "Банк ЦентрКредит",
+   "legal": "АО \"Банк ЦентрКредит\"",
+   "domains": [
+    "bcc.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://www.bcc.kz/business/loans/ip-online-credit/",
+     "reason": "доступ отклонён",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": null
+  },
+  {
+   "bank": "Евразийский банк",
+   "legal": "АО \"Евразийский банк\"",
+   "domains": [
+    "eubank.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://eubank.kz/ru/business-light",
+     "reason": "HTTP 403 · сервер отказал в доступе",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": null
+  },
+  {
+   "bank": "Заман-Банк",
+   "legal": "АО \"Исламский банк \"Заман-Банк\"",
+   "domains": [
+    "zamanbank.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://zamanbank.kz/business/business",
+     "reason": "Исламское финансирование · проверить наценку и условия",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": null
+  },
+  {
+   "bank": "Исламский банк ADCB",
+   "legal": "АО \"Исламский Банк \"ADCB\"",
+   "domains": [
+    "adcb.com"
+   ],
+   "observations": [
+    {
+     "url": "https://www.adcb.com/ru/kazakhstan/business/financing/goods-murabaha",
+     "reason": "HTTP 403 · сервер отказал в доступе",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": null
+  },
+  {
+   "bank": "Отбасы банк",
+   "legal": "АО \"Жилищный строительный сберегательный банк \"Отбасы банк\"",
+   "domains": [
+    "hcsbk.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://hcsbk.kz/ru/",
+     "reason": "HTTP 403 · сервер отказал в доступе",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": null
+  },
+  {
+   "bank": "Ситибанк Казахстан",
+   "legal": "АО \"Ситибанк Казахстан\"",
+   "domains": [
+    "citigroup.com"
+   ],
+   "observations": [
+    {
+     "url": "https://www.citigroup.com/global/about-us/global-presence/kazakhstan",
+     "reason": "Страница кредита МСБ не найдена",
+     "day": "2026-12-29"
+    }
+   ],
+   "last_verified": null
+  }
+ ]
+}
