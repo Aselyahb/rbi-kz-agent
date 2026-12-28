@@ -1,106 +1,106 @@
 {
  "day": "2026-12-29",
- "pending": 423,
+ "pending": 403,
  "total": 423,
  "items": [
   {
-   "bin": "020540003431",
-   "fingerprint": "5e849e93aa73667000ae5a27c486c86d38ffc28fa86d44cfd936509a2dc713c0",
+   "bin": "021140005901",
+   "fingerprint": "66304a79d11077c51c9f9a17f05d015ea8a9dd776b40687d7b8205d80ceb617d",
    "reason": "нет анализа"
   },
   {
-   "bin": "070140001211",
-   "fingerprint": "d016d85a4cdf379fc443ce7155402329a4fc9dfbbbdabd96f1d6289a9a067733",
+   "bin": "030240004044",
+   "fingerprint": "4b5321d4ddb3f1da462dd9613f10bec530e45ec9e26ae9f522e5f1f552d583d8",
    "reason": "нет анализа"
   },
   {
-   "bin": "090540019024",
-   "fingerprint": "6ed9e0eac819f64f74d67c29437ecee8ff6033fdbdefe952ebc079125ba15045",
+   "bin": "030640007340",
+   "fingerprint": "f848bc37e9ce0194858782aea1c2c3a6bfb6baa07073441553d783fe3db3121b",
    "reason": "нет анализа"
   },
   {
-   "bin": "111240016692",
-   "fingerprint": "c5524dabd5eab946dadcc287617c79489a1b0f59173bb01a00eae5cc70d1afe1",
+   "bin": "030840001834",
+   "fingerprint": "c1636d76424c4843678117b6933aca68a22616f024e449202ec855be8bc3cefa",
    "reason": "нет анализа"
   },
   {
-   "bin": "200340022944",
-   "fingerprint": "322c015989c40159bfa1d224506cc7e48c56135b92ae32aeae941c4e512d290d",
+   "bin": "030840005074",
+   "fingerprint": "7842647c45dc7f076a9b2ed1fd5046cab27bd5eb4c163d9dff7092a12f141459",
    "reason": "нет анализа"
   },
   {
-   "bin": "941240000193",
-   "fingerprint": "c0d32fc3af9527b14868e761bb64d0db486fbfb59936a8b3608ff2b23b078234",
-   "reason": "обновить анализ"
-  },
-  {
-   "bin": "991140001226",
-   "fingerprint": "613868a8f1631b80c8251cb490f1455f3e1f62049be78fb4943ec9152af12c0d",
-   "reason": "обновить анализ"
-  },
-  {
-   "bin": "000140006636",
-   "fingerprint": "c61aee96bb5804c49105c99df97cd28ed96fc046e1ef3f9e7e70a7939184d834",
+   "bin": "030840007972",
+   "fingerprint": "5a92734d95983e226d19bd4dbc93a7ce6af22752ac1416d52e4047fd56627a28",
    "reason": "нет анализа"
   },
   {
-   "bin": "000340000595",
-   "fingerprint": "d9b30988fddd9d4be7cb450bb7eb47656a6bfd3b92659abff323fea69c6ddbad",
+   "bin": "031140003134",
+   "fingerprint": "312b2a7d72b1d2b0a70629517dc913887df83ba03d61b672d1cab792fa12da32",
    "reason": "нет анализа"
   },
   {
-   "bin": "000940004074",
-   "fingerprint": "4321b403dc68ceebb15a919002a28fd6f3a59e6e5e6bb570b2fd0f750dc7b841",
+   "bin": "031140005735",
+   "fingerprint": "248c717d433f3436eb308ce6e70d9a2c0718d5e7b5f8dcf11bd8cd46a11c27cd",
    "reason": "нет анализа"
   },
   {
-   "bin": "001040000389",
-   "fingerprint": "ace1fe9d118cc02443c83e25ed6c9536871c5af5b0b0a3d0d9263dd33658bfaa",
+   "bin": "031240001439",
+   "fingerprint": "05ea7fa4ff6f48a44652b53072554fa53750f4954b9f93f4c0e4f96141e2d53b",
    "reason": "нет анализа"
   },
   {
-   "bin": "010140003386",
-   "fingerprint": "984ea77d2604a6966b46eb261cfb39f59e0ad52298116ebf5e2969e230f938b8",
+   "bin": "031240004790",
+   "fingerprint": "7a9a3a7587e2fd4d8161f7858c3302e6fd3ccaf194431147ab1dfdf0f664aee1",
    "reason": "нет анализа"
   },
   {
-   "bin": "010340001208",
-   "fingerprint": "9f5552a922bdf38128fc146f7eb36aea3cbf3cd4d38b873e915675e7e784a824",
+   "bin": "040140001989",
+   "fingerprint": "19d58f415f6bfdaa96df8d9fde79e458c677ce76c268c208a7d692def2fc4624",
    "reason": "нет анализа"
   },
   {
-   "bin": "010340013717",
-   "fingerprint": "79a1ce35fa6bff5298eaf9098bb2d71aa4e4f057d75e2514e7f64751f8ab6c32",
+   "bin": "040240006304",
+   "fingerprint": "1c604a70ba2f1e2d2e6cb8eb400495cd85944a0fccbb2c7c5f64c3b5a40835b3",
    "reason": "нет анализа"
   },
   {
-   "bin": "010640000429",
-   "fingerprint": "d2ab0af596b11fb0a173a2e043cc2f0dd34ae94f11deaef7ae1e56ea7c96781c",
+   "bin": "040240010070",
+   "fingerprint": "e2c0fa6580eb9fa77ca99803a059103b70dfee30b70a3c638fccbd224786398f",
    "reason": "нет анализа"
   },
   {
-   "bin": "010640003909",
-   "fingerprint": "a2f513e3b0391e8d726d8ef413e2ae800b89fd9c3b92ba7857adc5431074b963",
+   "bin": "040340000443",
+   "fingerprint": "475639f6b4280942aed52d6ea93356cd39a8ae202e594ea4f3aebd1272977809",
    "reason": "нет анализа"
   },
   {
-   "bin": "011040005639",
-   "fingerprint": "69d9b4fcef3fc70a6ab7229c18e5dc0dd127cd101349ebb476ec93a0060c7694",
+   "bin": "040340017626",
+   "fingerprint": "1609001e26213a2a30d66dcf984eebe79674386d36bf49da194683ce4c50131f",
    "reason": "нет анализа"
   },
   {
-   "bin": "020240007493",
-   "fingerprint": "7bb40612ca69140685fe7a6c6ac060a108092c6bfa4f3d7ca2719d8a4a890bf6",
+   "bin": "040440025115",
+   "fingerprint": "9fe6c2907504c6483a07cd6d56fd3644125e2eca94f7c527eafbd2cd090ae064",
    "reason": "нет анализа"
   },
   {
-   "bin": "020240011104",
-   "fingerprint": "d6313ead345bfe8574210398ee7dd0e62573636b1f7aefbb95164549f16d60da",
+   "bin": "040840003129",
+   "fingerprint": "f3f8df3d1d7dc16d0a80771c89a7c7b1b18f0e42ff179911f818e9d36edcb1da",
    "reason": "нет анализа"
   },
   {
-   "bin": "020940009554",
-   "fingerprint": "f4bbfea76c2e7aace4983ed92204dd7eab015204173bd77cb94e801cbd03ad2a",
+   "bin": "040840006282",
+   "fingerprint": "644a1110693e8a90e1c64cf57c3f38e225265e038b26f1a3d8a0aa6466348200",
+   "reason": "нет анализа"
+  },
+  {
+   "bin": "040940008331",
+   "fingerprint": "63140158cb176cae853a7299137deeabc62fbe1bc80b385afbd31ba18a3e9ad8",
+   "reason": "нет анализа"
+  },
+  {
+   "bin": "041040001037",
+   "fingerprint": "118a55bc55c96b51b9556b82dfe2ebf89485b37d4c4f19a142479e8e9ef88b0c",
    "reason": "нет анализа"
   }
  ]

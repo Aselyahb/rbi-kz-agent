@@ -1,0 +1,18 @@
+{
+ "pokazateli": [],
+ "early_warning": [],
+ "radar": [],
+ "konkurenty": [],
+ "sobytiya": [],
+ "issledovaniya": [
+  {
+   "Дата": "2026-12-29",
+   "Период анализа": "последние опубликованные данные на 29.12.2026; новые события по 28.12.2026",
+   "Модули": "Regional Pulse; Opportunity Radar; Early Warning; Competitor Intelligence; Source Verification (проходы 1 и 2); Action Plan 30/60/90; Executive Dashboard; Работодатели",
+   "Включено фактов (все ✅)": 41,
+   "Вынесено в ограничения": 17,
+   "Главные выводы (кратко)": "Приоритет: Stroi Construction и ТК Фарм Актобе; разобрано 20 работодателей, в очереди 403; показатели и тарифы без изменений",
+   "Файл отчёта": "data/runs/20261229-015504-weekly/report.md"
+  }
+ ]
+}
