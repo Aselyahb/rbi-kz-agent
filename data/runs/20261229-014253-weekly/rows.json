@@ -1,0 +1,19 @@
+{
+ "pokazateli": [],
+ "early_warning": [],
+ "radar": [],
+ "konkurenty": [],
+ "sobytiya": [],
+ "issledovaniya": [
+  {
+   "Дата": "2026-12-29",
+   "Период анализа": "последние опубликованные данные на 29.12.2026; новые события по 28.12.2026",
+   "Модули": "Regional Pulse; Opportunity Radar; Early Warning; Competitor Intelligence; Source Verification (проходы 1 и 2); Action Plan 30/60/90; Executive Dashboard",
+   "Включено фактов (все ✅)": 60,
+   "Вынесено в ограничения": 15,
+   "Главные выводы (кратко)": "Повторный запуск 29.12: новых публикаций нет; показатели, тарифы, события и план без изменений. Топ-3: R1, R3, R5",
+   "Файл отчёта": "data/runs/20261229-014253-weekly/report.md",
+   "verified": true
+  }
+ ]
+}
