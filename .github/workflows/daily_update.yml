@@ -1,8 +1,8 @@
 name: RBI daily public data
 on:
   schedule:
-    - cron: '0 2 * * *'  # 07:00 Kazakhstan
-    - cron: '37 3 * * *' # 08:37 second check
+    - cron: '0 0 * * *'  # 05:00 Kazakhstan (UTC+5)
+    - cron: '40 0 * * *' # 05:40 Kazakhstan, second pass before Claude
   workflow_dispatch:
   push:
     branches: [main]

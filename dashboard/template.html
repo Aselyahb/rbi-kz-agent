@@ -634,7 +634,7 @@ function render(){
     <div class="stamp"><span>Анализ Claude · ${stamp(weekly,8)}</span>
     <a href="#daily">Сбор данных · ${checked}</a>
     ${Object.keys(errors).length?'<a href="#daily">Без обновления: '+Object.keys(errors).length+'</a>':''}
-    ${daily.day && Date.now()-Date.parse(daily.checked_at||daily.day+'T07:00:00+05:00')>36*3600000?'<strong>Сбор задерживается</strong>':''}
+    ${daily.day && Date.now()-Date.parse(daily.checked_at||daily.day+'T05:00:00+05:00')>36*3600000?'<strong>Сбор задерживается</strong>':''}
     ${location.search.includes('offline=1')?'<strong>Открыта сохранённая копия</strong>':''}</div></div></header>`;
   const groups=['Все',...new Set(D.indicators.map(i=>i.group))];
   const list=D.indicators.filter(i=>group==='Все'||i.group===group);
