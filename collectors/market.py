@@ -101,18 +101,26 @@ def extract(page, base):
 def terms(page, field):
     """Extract explicit local rate excerpts only, never infer a product or rate."""
     text = plain(page)
-    matches = re.finditer(r'(?:ГЭСВ|ЖТСМ)\s*[:(–-]?\s*(?:от |жылдығы )?\d{1,3}(?:[.,]\d{1,3})?\s*%(?:\s*(?:до|[—–-]|-дан |-ден )\s*\d{1,3}(?:[.,]\d{1,3})?\s*%)?', text, re.I)
+    number = r'\d{1,3}(?:[.,]\d{1,4})?'
+    prefix = r'(?:ГЭСВ|ЖТСМ)\s*(?:\)\s*по Бизнес Кредиту от Kaspi Pay\s*)?[:(–—-]*\s*\(?\s*(?:от |жылдығы )?'
+    matches = re.finditer(prefix + number + r'\s*(?:%?\s*(?:до|-дан|-ден|[~—–-])\s*' + number + r'\s*)?%', text, re.I)
     result = []
     for match in matches:
         context = text[max(0, match.start()-45):match.start()]
-        if re.search(r'0\s*₸|калькулятор', context, re.I):
+        if re.search(r'(?<![0-9])0\s*₸|калькулятор', context, re.I):
             continue
         if field != 'Депозиты' and re.search(r'депозит|вклад|салым', context, re.I):
             continue
         if re.search(r'(?<![\d.,])0(?:[,.]0+)?\s*%', match[0]):
             continue
-        result.append(match[0])
-    return list(dict.fromkeys(result))[:4]
+        excerpt = match[0]
+        tail = re.match(r'\s*[-–—]\s*(' + number + r')\s*\)', text[match.end():])
+        if tail and '(' in excerpt:
+            excerpt += ' – ' + tail[1] + '%'
+        excerpt = re.sub(r'ГЭСВ\) по Бизнес Кредиту от Kaspi Pay — ', 'ГЭСВ ', excerpt, flags=re.I)
+        excerpt = re.sub(r'ГЭСВ:\s*\(', 'ГЭСВ ', excerpt, flags=re.I)
+        result.append(excerpt)
+    return list(dict.fromkeys(result))[:20]
 
 
 def inspect_bank(config, previous, day, download):
@@ -123,8 +131,8 @@ def inspect_bank(config, previous, day, download):
     old = previous.get('links', {})
     try:
         links = extract(download(row['url']), row['url'])
-    except ERRORS:
-        return dict(row, status='Нет обновления', checked=previous.get('checked'), links=old), events
+    except ERRORS as exc:
+        return dict(row, detail=failure(exc), status='Нет обновления', checked=previous.get('checked'), links=old), events
     if not links and old:
         return dict(row, status='Нет обновления', checked=previous.get('checked'), links=old), events
     for field, item in links.items():
@@ -155,6 +163,35 @@ def inspect_bank(config, previous, day, download):
     return dict(row, checked=day, links=links, status='Каталог найден' if links else 'Нет распознанных ссылок'), events
 
 
+def failure(exc):
+    if getattr(exc, 'code', None):
+        return {403:'HTTP 403 · сервер отказал в доступе',404:'HTTP 404 · страница не найдена',
+                429:'HTTP 429 · лимит запросов'}.get(exc.code, f'Ошибка HTTP {exc.code}')
+    if 'CERTIFICATE_VERIFY_FAILED' in str(exc):
+        return 'Не удалось проверить сертификат TLS'
+    if 'timed out' in str(exc).lower():
+        return 'Время ожидания истекло'
+    if isinstance(exc, ValueError):
+        return str(exc)[:95]
+    return 'Нет доступа · ошибка соединения'
+
+
+def rendered_bnk(url):
+    import shutil, subprocess, tempfile
+    chrome = shutil.which('google-chrome') or shutil.which('chromium') or r'C:\Program Files\Google\Chrome\Application\chrome.exe'
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        try:
+            proc = subprocess.run([chrome,'--headless=new','--user-data-dir='+folder,
+                                   '--virtual-time-budget=9000','--dump-dom',url],
+                                  capture_output=True,timeout=30,check=True)
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise ValueError('Не удалось загрузить динамическую страницу') from exc
+        html = proc.stdout.decode('utf8','replace')
+        if 'Кредит на инвестиционные цели' not in plain(html):
+            raise ValueError('Условия кредита не загрузились')
+        return html
+
+
 def credit_check(bank, pages, day, download):
     direct = pages.get(bank['name']) or bank['links'].get('Кредиты МСБ', {}).get('url')
     url = direct or bank.get('url')
@@ -169,19 +206,21 @@ def credit_check(bank, pages, day, download):
                 return dict(result, status='Страница кредита МСБ не найдена')
             result['url'] = item['url']
             page = download(item['url'])
+        if len(plain(page)) < 100 and download is fetch and url == 'https://bnkcommercialbank.kz/product-details/investmentPurposeRealEstateLoan':
+            page = rendered_bnk(url)
         if len(plain(page)) < 100:
-            raise ValueError('empty')
+            raise ValueError('Нет текста условий в HTML')
         if 'bcc.kz/business/loans/ip-online-credit' in result['url']:
             return dict(result, status='Расхождение условий BCC — нужна сверка')
         rates = terms(page, 'Кредиты МСБ')
-        if not rates:
-            rates = re.findall(r'ГЭСВ[: ]*[(] *[0-9.,]+% *[-–] *[0-9.,]+%? *[)]', plain(page), re.I)[:4]
         if 'индивидуально по каждому проекту' in plain(page):
             return dict(result, status='Индивидуальная ставка')
-
-        return dict(result, rates=rates, status='Фрагменты ГЭСВ для сверки' if rates else 'ГЭСВ не извлечена')
-    except ERRORS:
-        return dict(result, status='Нет доступа или данных')
+        status = 'ГЭСВ · сверить условия' if rates else 'ГЭСВ не найдена в тексте продукта'
+        if not rates and bank['name'] in ('Заман-Банк','Исламский банк ADCB'):
+            status = 'Исламское финансирование · проверить наценку и условия'
+        return dict(result, rates=rates, status=status)
+    except ERRORS as exc:
+        return dict(result, status=failure(exc))
 
 
 def check_all(banks, root, day, download=fetch):
@@ -190,6 +229,12 @@ def check_all(banks, root, day, download=fetch):
     with ThreadPoolExecutor(max_workers=6) as pool:
         checks = pool.map(lambda b: credit_check(b, pages, day, download), banks)
         for bank, check in zip(banks, checks):
+            if bank['name']=='Alatau City Bank' and check.get('rates'):
+                check['product']='Онлайн-кредит для ИП'
+                check['products']=[]
+                for slug,title in [('online-too','Онлайн-кредит для ТОО'),('light','Бизнес Лайт'),('standard','Бизнес Стандарт')]:
+                    item=credit_check(bank,{bank['name']:check['url'].rsplit('/',1)[0]+'/'+slug},day,download)
+                    check['products'].append(dict(item,product=title))
             bank['credit'] = check
 
 
@@ -226,6 +271,13 @@ def run(root, day, download=fetch):
     data = dict(schema=1, day=day, registry=REGISTER, registry_checked=checked, categories=list(FIELDS),
                 banks=[b for b,_ in results], changes=changes)
     check_all(data['banks'], root, day, download)
+    for bank in data['banks']:
+        old = prior.get(bank['legal'],{}).get('credit',{})
+        current = bank['credit']
+        if old.get('url') == current.get('url') and not current.get('rates') and 'Расхождение' not in current['status']:
+            archive = old if old.get('rates') else old.get('archive')
+            if archive and archive.get('url') == current.get('url'):
+                current['archive'] = {k:archive[k] for k in ('day','url','rates')}
     tmp = path.with_suffix('.tmp')
     tmp.write_text(json.dumps(data,ensure_ascii=False,indent=1)+'\n',encoding='utf8')
     tmp.replace(path)

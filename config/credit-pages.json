@@ -1,6 +1,6 @@
 {
-  "Alatau City Bank": "https://alataucitybank.kz/business/ru/credits",
-  "Bereke Bank": "https://berekebank.kz/ru/small_business/credits",
+  "Alatau City Bank": "https://alataucitybank.kz/business/ru/credits/online",
+  "Bereke Bank": "https://berekebank.kz/ru/small_business/credits/classic",
   "ForteBank": "https://business.forte.kz/ru/declaration",
   "KMF Банк": "https://kmf.kz/business/kmf-biznes/",
   "Kaspi Bank": "https://guide.kaspi.kz/partner/ru/business_kredit/conditions/q4140",
@@ -10,10 +10,11 @@
   "Заман-Банк": "https://zamanbank.kz/business/business",
   "Halyk Bank": "https://halykbank.kz/business/credit/onlainkredit-ip",
   "Нурбанк": "https://nurbank.kz/ru/legal/credits/smb-business/",
-  "Freedom Bank": "https://business.bankffin.kz/",
+  "Freedom Bank": "https://business.bankffin.kz/?lang=ru",
   "Шинхан Банк Казахстан": "https://www.shinhan.kz/ru/yuridicheskim-litsam/kreditovanie/",
   "ВТБ Казахстан": "https://www.vtb-bank.kz/smallbusiness/kredity/kreditovanie-malogo-biznesa/",
   "Altyn Bank": "https://altynbank.kz/ru/business/kredity",
   "Банк Китая в Казахстане": "https://www.bankofchina.com/kz/ru/cbservice/cb2/202608/t20260818_25686100.html",
-  "Исламский банк ADCB": "https://www.adcb.com/ru/kazakhstan/business/financing/goods-murabaha"
+  "Исламский банк ADCB": "https://www.adcb.com/ru/kazakhstan/business/financing/goods-murabaha",
+  "BNK Commercial Bank": "https://bnkcommercialbank.kz/product-details/investmentPurposeRealEstateLoan"
 }

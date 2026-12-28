@@ -370,17 +370,28 @@ function marketHTML(D,comp){
   function table(heads,rows,message='Нет совпадений.'){
     return rows.length?`<table><thead><tr>${heads.map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table>`:`<p class="muted">${message}</p>`;
   }
+  function businessResults(b){
+    const c=b.credit;
+    if(!c)return 'Проверка ещё не проводилась';
+    const values=v=>(v.rates||[]).map(r=>'<div><b>'+esc(r.replace(/^ЖТСМ /,'ГЭСВ · ЖТСМ '))+'</b></div>').join('');
+    const rows=[c,...(c.products||[])].map(v=>'<div>'+link(v.url,v.product||v.status)+(v.product&&!v.rates?.length?'<br>'+esc(v.status):'')+values(v)+'</div>');
+    if(c.archive)rows.push('<div class="muted">Архив · '+esc(c.archive.day)+values(c.archive)+'</div>');
+    for(const x of D.competitors.filter(x=>x.bank===b.name&&x.segment==='Бизнес'&&x.review==='verified'&&!x.conflict)){
+      rows.push('<div>'+link(x.url,x.category)+' · '+esc(x.checked)+'<br>'+esc(x.condition)+'</div>');
+    }
+    return '<small>Обход · '+esc(c.day)+'</small>'+rows.join('<hr>');
+  }
   const filtered=banks.filter(relevant);
   const ref=v=>link(v.url,v.title);
   const terms=c=>`<table><tr><th>Продукт</th><th>Банк</th><th>Условия</th><th>Источник</th><th>Проверено</th></tr>${c}</table>`;
   let content='';
   if(bankTab===0){
-    content='<details><summary>Условия и статус сверки ('+D.competitors.length+')</summary>'+terms(comp)+'</details><p>Ссылки найдены автоматически. Отсутствие ссылки не означает отсутствие продукта.</p>'+table(['Банк','Результат обхода','Кредиты бизнесу','Категорий из '+cats.length,'Последний доступ','Материалы'],filtered.map(b=>[
-      site(b)+(b.name==='Halyk Bank'?' · база':''),esc(b.status)+(D.competitors.some(c=>c.bank===b.name)?'<br>'+esc([...new Set(D.competitors.filter(c=>c.bank===b.name).map(c=>c.segment))].join(' · ')):'<br>Нет подтверждённых условий'),b.credit?link(b.credit.url,b.credit.status)+'<br>'+esc(b.credit.day)+'<br>'+esc((b.credit.rates||[]).join(' · ')):'—',Object.keys(b.links).filter(k=>cats.includes(k)).length,esc(b.checked||'—'),
+    content='<details><summary>Условия и статус сверки ('+D.competitors.length+')</summary>'+terms(comp)+'</details><p>Автоматический сбор показывает фрагменты для сверки. Условия из исследования отмечены датой проверки. HTTP 403 означает отказ сервера для запроса сборщика. Доступ через браузер может отличаться.</p>'+table(['Банк','Результат обхода','Кредиты бизнесу','Категорий из '+cats.length,'Последний доступ','Материалы'],filtered.map(b=>[
+      site(b)+(b.name==='Halyk Bank'?' · база':''),esc(b.detail||b.status)+(D.competitors.some(c=>c.bank===b.name)?'<br>'+esc([...new Set(D.competitors.filter(c=>c.bank===b.name).map(c=>c.segment))].join(' · ')):'<br>Нет подтверждённых условий'),businessResults(b),Object.keys(b.links).filter(k=>cats.includes(k)).length,esc(b.checked||'—'),
       ['Тарифы','Новости','Отделения'].filter(k=>b.links[k]).map(k=>link(b.links[k].url,k)).join(' · ')||'—']));
   }else if(bankTab===1){
-    content='<p>Предварительные фрагменты страниц. У одного банка могут быть разные сроки, суммы и программы. Проверьте условия по ссылке.</p>'+table(['Категория','Банк','Страница','Текст о ставке','Дата наблюдения'],filtered.flatMap(b=>items(b).map(([k,v])=>[
-      esc(k),esc(b.name),ref(v),esc(v.rates?.join(' · ')||'Требуется проверка')+(v.stale||!checked(b)?' · архив':''),esc(v.checked||b.checked||'—')])).sort((a,b)=>a[0].localeCompare(b[0],'ru')),'Для такой выборки нет распознанных страниц.');
+    content='<p>Предварительные фрагменты страниц. У одного банка могут быть разные сроки, суммы и программы. Проверьте условия по ссылке.</p>'+table(['Категория','Банк','Страница','Текст о ставке','Дата наблюдения'],filtered.flatMap(b=>[...items(b),...(!category||category==='Кредиты МСБ'?[b.credit,...(b.credit?.products||[])].filter(v=>v?.rates?.length).map(v=>['Кредиты МСБ',{...v,title:v.product||'Условия кредита',checked:v.day,direct:true}]):[])].map(([k,v])=>[
+      esc(k),esc(b.name),ref(v),esc(v.rates?.join(' · ')||'Требуется проверка')+(v.stale||(!v.direct&&!checked(b))?' · архив':''),esc(v.checked||b.checked||'—')])).sort((a,b)=>a[0].localeCompare(b[0],'ru')),'Для такой выборки нет распознанных страниц.');
   }else if(bankTab===2){
     const comparable=D.competitors.filter(c=>!c.conflict && c.review==='verified' && ['Бизнес','Розница'].includes(c.segment));
     const shared=comparable.filter(c=>comparable.some(x=>x.category===c.category&&x.segment===c.segment&&x.bank==='Halyk Bank')&&comparable.some(x=>x.category===c.category&&x.segment===c.segment&&x.bank!=='Halyk Bank'));
