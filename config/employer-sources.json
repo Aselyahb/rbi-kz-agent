@@ -12,6 +12,7 @@
   },
   "procurement_pages_per_run": 2,
   "procurement_page_limit": 200,
+  "registry_details_per_run": 40,
   "company_sites": [
     {
       "name": "ТОО Carlsberg Kazakhstan",

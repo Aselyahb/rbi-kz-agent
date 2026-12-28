@@ -92,6 +92,33 @@ def procurement(page, url, day):
     return result
 
 
+def registry_details(page, expected_bin, url, day):
+    """Read only explicit public organisation fields, never IIN/RNN or employee tables."""
+    page = re.sub(r'<!--.*?-->', '', page, flags=re.S)
+    fields = {}
+    for row in re.findall(r'<tr\b[^>]*>(.*?)</tr>', page, re.I | re.S):
+        match = re.search(r'<th\b[^>]*>(.*?)</th>\s*<td\b[^>]*>(.*?)</td>', row, re.I | re.S)
+        if match:
+            fields.setdefault(plain(match[1]).rstrip(':').casefold(), plain(match[2]))
+    if fields.get('бин участника') != expected_bin or not BIN.fullmatch(expected_bin):
+        raise ValueError('БИН карточки не совпадает')
+    result = dict(registry_checked=day, registry_url=url)
+    email = fields.get('e-mail', '')
+    if re.fullmatch(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', email):
+        result['registry_email'] = email
+    phone = fields.get('контактный телефон', '')
+    if re.fullmatch(r'[+\d()\s-]{7,25}', phone) and 7 <= len(re.sub(r'\D', '', phone)) <= 15:
+        result['registry_phone'] = phone
+    head = fields.get('фио', '')
+    if re.fullmatch(r'[A-ZА-ЯЁӘҒҚҢӨҰҮІҺ][A-ZА-ЯЁӘҒҚҢӨҰҮІҺа-яёәғқңөұүіһ\-]+(?:\s+[A-ZА-ЯЁӘҒҚҢӨҰҮІҺ][A-ZА-ЯЁӘҒҚҢӨҰҮІҺа-яёәғқңөұүіһ\-]+){1,2}', head):
+        result['registry_head'] = head
+    for label in ('юридический адрес', 'адрес местонахождения налогоплательщика'):
+        if fields.get(label):
+            result['registry_address'] = fields[label][:250]
+            break
+    return result
+
+
 def vacancies(page, day):
     # A vacancy is a signal, never a headcount or evidence of intent to buy.
     links = list(re.finditer(r'<a\b[^>]*href="(/ru/vacancy/[^"]+)"[^>]*>', page, re.I))
@@ -206,7 +233,8 @@ def score(company, day):
             return 0 <= (today - date.fromisoformat(stamp)).days <= days
         except (TypeError, ValueError):
             return False
-    contact = bool(company.get('phone') or company.get('email')) and fresh(company.get('contact_checked'), 7)
+    contact = (bool(company.get('phone') or company.get('email')) and fresh(company.get('contact_checked'), 7)) or (
+        bool(company.get('registry_phone') or company.get('registry_email')) and fresh(company.get('registry_checked'), 7))
     signals = [s for s in company.get('signals', []) if fresh(s.get('published'), 30)]
     # Observation date is not a publication date; no recency score without a dated event.
     points = dict(signal=30 if signals else 0, contact=20 if contact else 0,
@@ -317,6 +345,31 @@ def run(root, day, get=download):
             if row.get('name') == name and row.get('signal') and not row.get('bin'):
                 rows.append(dict(row, bin=matches[0]['bin']))
     companies = merge(old.get('companies', []), rows, cfg['company_sites'])
+    # Refresh detail pages gradually, prioritising unchecked records and recent signals.
+    candidates = []
+    for company in companies:
+        links = [e['url'] for e in company.get('evidence', []) if re.fullmatch(
+            r'https://old\.goszakup\.gov\.kz/ru/registry/show_supplier/\d+', e.get('url', ''))]
+        if links:
+            candidates.append((company, links[0]))
+    candidates.sort(key=lambda pair: (pair[0].get('registry_checked', ''), not bool(pair[0].get('signals')), pair[0]['bin']))
+    def detail(pair):
+        company, url = pair
+        try:
+            return company, registry_details(get(url), company['bin'], url, day), ''
+        except (OSError, ValueError) as exc:
+            return company, {}, str(exc)[:120]
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        details = list(pool.map(detail, candidates[:cfg.get('registry_details_per_run', 40)]))
+    for company, values, error in details:
+        if values:
+            for key in ('registry_phone', 'registry_email', 'registry_head', 'registry_address'):
+                company.pop(key, None)
+            company.update(values)
+    results.append(([], dict(name='Карточки Госзакупок', url=PROC, checked=day,
+                            status='частично' if any(err for _, _, err in details) else 'собрано',
+                            count=sum(bool(values) for _, values, _ in details),
+                            error=next((err for _, _, err in details if err), ''))))
     state = dict(day=day, companies=companies, sources=[s for _, s in results],
                  procurement_cursor=cursor, lookup_cursor=offset+min(20, len(unresolved)),
                  scope='Частичный охват открытых источников')

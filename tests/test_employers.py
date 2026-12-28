@@ -1,8 +1,22 @@
 import unittest
-from collectors.employers import procurement, vacancies, merge, score, reviewed_analysis, identity_name
+from collectors.employers import procurement, vacancies, merge, score, reviewed_analysis, identity_name, registry_details
 
 
 class EmployerTests(unittest.TestCase):
+    def test_registry_details_allowlist_and_bin(self):
+        page = '''<table><tr><th>БИН участника</th><td>123456789012</td></tr>
+        <tr><th>E-Mail:</th><td>office@example.kz</td></tr>
+        <tr><th>Контактный телефон:</th><td>87272555555</td></tr>
+        <tr><th>ИИН</th><td>111111111111</td></tr>
+        <tr><th>ФИО</th><td>ИВАНОВ ИВАН ИВАНОВИЧ</td></tr></table>
+        <!-- <tr><th>E-Mail:</th><td>wrong@example.kz</td></tr> -->'''
+        result = registry_details(page, '123456789012', 'https://example.kz/', '2026-12-29')
+        self.assertEqual(result['registry_email'], 'office@example.kz')
+        self.assertEqual(result['registry_head'], 'ИВАНОВ ИВАН ИВАНОВИЧ')
+        self.assertNotIn('111111111111', str(result))
+        with self.assertRaises(ValueError):
+            registry_details(page, '999999999999', '', '2026-12-29')
+
     def test_registry_excludes_personal_identifiers(self):
         html = """<table id="search-result"><tr><td>1</td><td><a href="https://old.goszakup.gov.kz/ru/registry/show_supplier/1">ТОО Альфа</a></td><td>123456789012</td></tr>
         <tr><td>2</td><td><a href="https://old.goszakup.gov.kz/ru/registry/show_supplier/2">ИП Пример</a></td><td>123456789012</td></tr></table>"""

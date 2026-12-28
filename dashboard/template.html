@@ -318,7 +318,7 @@ function employerHTML(D){
   const ranked=[...all].sort((a,b)=>Number(!!b.assessment?.ready)-Number(!!a.assessment?.ready)||
     (b.assessment?.total||0)-(a.assessment?.total||0)||a.name.localeCompare(b.name,'ru'));
   const q=employerQuery.trim().toLowerCase();
-  const list=ranked.filter(c=>(!q||[c.name,c.bin,c.territory].join(' ').toLowerCase().includes(q))&&
+    const list=ranked.filter(c=>(!q||[c.name,c.bin,c.territory,c.registry_head,c.registry_address,c.registry_phone,c.registry_email,c.phone,c.email].join(' ').toLowerCase().includes(q))&&
     (employerMode!=='ready'||c.assessment?.ready));
   const ready=ranked.filter(c=>c.assessment?.ready);
   const candidate=c=>{
@@ -328,8 +328,13 @@ function employerHTML(D){
     return `<section class="card employer-card"><h2>${esc(c.name)}</h2>
       <div class="muted">БИН ${esc(c.bin)} · ${esc(c.territory||'территория не подтверждена')} · ${esc(a.total||0)} баллов</div>
       <p><b>${a.ready?'Есть сигнал и корпоративный контакт':'Нужна дополнительная проверка'}</b></p>
-      <p>Контакт · ${c.phone?esc(c.phone):''} ${c.email?esc(c.email):''}
-      ${c.contact_url?link(c.contact_url,'Страница контактов'):'не подтверждён'}</p>
+        <p><b>Руководитель по реестру</b> · ${esc(c.registry_head||'не найден')}</p>
+        <p><b>Контакты организации</b> · ${esc(c.phone||'')} ${esc(c.email||'')}
+        ${c.contact_url?link(c.contact_url,'Сайт компании'):''}</p>
+        <p><b>Контакты в Госзакупках</b> · ${esc(c.registry_phone||'')} ${esc(c.registry_email||'')}
+        ${c.registry_url?link(c.registry_url,'Карточка реестра'):'проверка ожидается'}
+        ${c.registry_checked?' · '+esc(c.registry_checked):''}</p>
+        ${c.registry_address?'<p>Адрес по реестру · '+esc(c.registry_address)+'</p>':''}
       ${signals||'<p class="muted">Свежие сигналы не найдены.</p>'}
       <p><b>Предварительный выбор · по правилам</b><br>${esc(a.recommendation||'')} · ${esc(a.reason||'')}</p>
       ${a.opening?'<details><summary>Подготовка разговора · шаблон</summary><p>'+esc(a.opening)+'</p><ul>'+
