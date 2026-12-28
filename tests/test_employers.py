@@ -1,8 +1,24 @@
 import unittest
-from collectors.employers import procurement, vacancies, merge, score, reviewed_analysis, identity_name, registry_details
+from collectors.employers import procurement, vacancies, merge, score, reviewed_analysis, identity_name, registry_details, employer_fingerprint, analysis_queue
 
 
 class EmployerTests(unittest.TestCase):
+    def test_analysis_queue_resumes_and_reopens_on_change(self):
+        company = dict(bin='123456789012', name='ТОО Альфа', evidence=[dict(url='https://example.kz/')])
+        state = dict(day='2026-12-29', companies=[company])
+        item = dict(bin=company['bin'], fingerprint=employer_fingerprint(company), analyzed_at=state['day'],
+                    evidence_urls=['https://example.kz/'], hypothesis='h', proposal='p', reason='r', opening='o', next_step='n')
+        self.assertEqual(analysis_queue(state, dict(items=[item]))['pending'], 0)
+        company['territory'] = 'Алматы'
+        self.assertEqual(analysis_queue(state, dict(items=[item]))['pending'], 1)
+        self.assertEqual(reviewed_analysis(state, dict(items=[item])), {})
+
+    def test_analysis_queue_limit_includes_no_signal(self):
+        companies = [dict(bin=f'{n:012}', name=str(n), evidence=[dict(url='https://example.kz/')]) for n in range(25)]
+        queue = analysis_queue(dict(day='2026-12-29', companies=companies), {}, limit=20)
+        self.assertEqual(queue['pending'], 25)
+        self.assertEqual(len(queue['items']), 20)
+
     def test_registry_details_allowlist_and_bin(self):
         page = '''<table><tr><th>БИН участника</th><td>123456789012</td></tr>
         <tr><th>E-Mail:</th><td>office@example.kz</td></tr>

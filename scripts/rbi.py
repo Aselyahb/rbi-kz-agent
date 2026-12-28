@@ -589,12 +589,16 @@ def build_dashboard():
                 word in offer["category"].lower() for word in ("бизнес", "для ип", "мсб", "овердрафт малому")) else "Не указан"
     data["market"] = rjson(P("data", "daily", "market.json"), {})
     data["employers"] = rjson(P("data", "employers", "latest.json"), {}) or {}
-    from collectors.employers import reviewed_analysis, score
+    from collectors.employers import reviewed_analysis, score, analysis_queue
     if data["employers"].get("day"):
         for company in data["employers"].get("companies", []):
             company["assessment"] = score(company, data["employers"]["day"])
-    data["employers"]["analysis"] = reviewed_analysis(
-        data["employers"], rjson(P("data", "employers", "analysis.json"), {}) or {})
+    employer_document = rjson(P("data", "employers", "analysis.json"), {}) or {}
+    data["employers"]["analysis"] = reviewed_analysis(data["employers"], employer_document)
+    if data["employers"].get("day"):
+        queue = analysis_queue(data["employers"], employer_document)
+        wjson(P("data", "employers", "analysis-queue.json"), queue)
+        data["employers"]["analysis_progress"] = {k: queue[k] for k in ("pending", "total", "day")}
     data["reports"] = []
     for report in sorted(Path(P("data", "runs")).glob("*-weekly/report.md"), reverse=True):
         snapshot = report.with_name("snapshot.json")
@@ -605,6 +609,8 @@ def build_dashboard():
     st = status()
     data["status"] = {k: st.get(k, "") for k in ("last_success", "last_attempt", "last_result", "last_error",
                                                   "consecutive_failures")}
+    from dashboard.exports import export_portal
+    export_portal(data, P("dashboard", "build"))
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     start, end = "/*DATA-START*/", "/*DATA-END*/"
     i, j = tpl.index(start), tpl.index(end)

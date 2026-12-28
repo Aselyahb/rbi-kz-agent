@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 import json
 import re
+import hashlib
 
 from analytics.validation import plain, safe
 
@@ -254,6 +255,39 @@ def score(company, day):
                            'Кто принимает решение о подключении?'])
 
 
+def employer_fingerprint(company):
+    """Identify material changes without treating each recheck as a new fact."""
+    material = {k: company.get(k, '') for k in ('bin', 'name', 'territory', 'registry_head', 'registry_phone',
+                'registry_email', 'registry_address', 'phone', 'email', 'contact_url')}
+    material['evidence'] = sorted({e['url'] for e in company.get('evidence', []) if e.get('url')})
+    material['signals'] = sorted((s.get('url', ''), s.get('text', '')) for s in company.get('signals', []))
+    return hashlib.sha256(json.dumps(material, ensure_ascii=False, sort_keys=True).encode('utf8')).hexdigest()
+
+
+def analysis_queue(state, document, limit=20):
+    """Return a bounded, resumable queue for the scheduled Claude agent."""
+    saved = {i.get('bin'): i for i in document.get('items', []) if isinstance(i, dict)}
+    valid = reviewed_analysis(state, document)
+    pending = []
+    for company in state.get('companies', []):
+        if not company.get('evidence'):
+            continue
+        fingerprint = employer_fingerprint(company)
+        item = saved.get(company['bin'], {})
+        try:
+            age = (date.fromisoformat(state['day']) - date.fromisoformat(item['analyzed_at'])).days
+        except (KeyError, ValueError, TypeError):
+            age = 999
+        if item.get('fingerprint') == fingerprint and 0 <= age <= 30 and company['bin'] in valid:
+            continue
+        reason = 'нет анализа' if not item else 'обновить анализ'
+        ready = score(company, state['day'])['ready']
+        pending.append((not ready, bool(item), company['bin'], dict(bin=company['bin'], fingerprint=fingerprint, reason=reason)))
+    pending.sort(key=lambda p: p[:3])
+    return dict(day=state.get('day'), pending=len(pending), total=len(state.get('companies', [])),
+                items=[p[3] for p in pending[:limit]])
+
+
 def reviewed_analysis(state, document):
     """Publish only structured AI suggestions grounded in stored public evidence."""
     companies = {c['bin']: c for c in state.get('companies', [])}
@@ -268,7 +302,9 @@ def reviewed_analysis(state, document):
             continue
         try:
             age = (date.fromisoformat(state['day']) - date.fromisoformat(item['analyzed_at'])).days
-            if not 0 <= age <= 7:
+            if not 0 <= age <= (30 if item.get('fingerprint') == employer_fingerprint(company) else 7):
+                continue
+            if item.get('fingerprint') and item['fingerprint'] != employer_fingerprint(company):
                 continue
         except (ValueError, TypeError, KeyError):
             continue
@@ -280,6 +316,8 @@ def reviewed_analysis(state, document):
             continue
         result[item['bin']] = {k: item[k] for k in (*fields, 'analyzed_at', 'evidence_urls')}
         result[item['bin']]['questions'] = questions
+        if item.get('fingerprint'):
+            result[item['bin']]['fingerprint'] = item['fingerprint']
     return result
 
 

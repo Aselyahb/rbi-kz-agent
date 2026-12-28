@@ -205,6 +205,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .executive-opportunity{margin:0;min-width:0;border-top:3px solid var(--acc)}
 .executive-opportunity h3{font-size:17px;margin:4px 0 8px}
 .executive-score{font-size:12px;font-weight:700;color:var(--acc);background:var(--soft);border-radius:16px;padding:3px 9px}
+.employer-brief{border-left:4px solid var(--acc)}
+.employer-brief-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.employer-brief-item{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0;background:var(--card)}
+.employer-brief-item h3{font-size:16px;margin:5px 0;overflow-wrap:anywhere}
+.employer-brief-item p{font-size:13px;margin:5px 0}
+.employer-brief-item button{border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--acc);padding:7px 10px;font:inherit;font-size:13px;cursor:pointer}
+@media(max-width:1200px){.employer-brief-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.employer-brief-grid{grid-template-columns:1fr}}
 @media(max-width:1100px){.executive-opportunities{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.executive-grid,.executive-opportunities{grid-template-columns:1fr}}
 :root{--bg:#edf3ef;--line:#b9cfc1;--muted:#405b4d;--soft:#dceee3}
@@ -377,14 +385,26 @@ function marketHTML(D,comp){
 }
 
 let employerRegion='', employerSort='priority', employerLimit=24;
+function companyRegion(c){
+  const text=String(c.territory||'').toLowerCase();
+  const regions=[['Алматинская область','алматин'],['Акмолинская область','акмол'],['Актюбинская область','актюб'],
+    ['Атырауская область','атырау'],['Восточно-Казахстанская область','восточно-казахстан|вко'],
+    ['Западно-Казахстанская область','западно-казахстан|зко'],['Жамбылская область','жамбыл'],
+    ['Карагандинская область','караганд'],['Костанайская область','костанай'],['Кызылординская область','кызылордин'],
+    ['Мангистауская область','мангист'],['Павлодарская область','павлодар'],['Северо-Казахстанская область','северо-казахстан|ско'],
+    ['Туркестанская область','туркестанск'],['Область Абай','абайск|область абай'],
+    ['Область Жетісу','жетісу|жетысу'],['Область Ұлытау','ұлытау|улытау'],['Астана','астан'],
+    ['Алматы','алматы'],['Шымкент','шымкент']];
+  return regions.find(([,pattern])=>new RegExp(pattern,'i').test(text))?.[0]||'';
+}
 function employerView(D){
   const data=D.employers||{}, all=data.companies||[], ai=data.analysis||{};
   const hasContact=c=>!!(c.phone||c.email||c.registry_phone||c.registry_email);
-  const regions=[...new Set(all.map(c=>c.territory).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+  const regions=[...new Set(all.map(companyRegion).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
   const query=employerQuery.trim().toLowerCase();
   const filtered=all.filter(c=>
     (!query||[c.name,c.bin,c.territory,c.registry_head,c.registry_address,c.registry_phone,c.registry_email,c.phone,c.email].join(' ').toLowerCase().includes(query))&&
-    (!employerRegion||c.territory===employerRegion)&&
+    (!employerRegion||companyRegion(c)===employerRegion)&&
     (employerMode==='all'||(employerMode==='ready'&&c.assessment?.ready)||(employerMode==='contact'&&hasContact(c))||(employerMode==='missing'&&!hasContact(c))));
   filtered.sort((a,b)=>employerSort==='name'?a.name.localeCompare(b.name,'ru'):
     Number(!!b.assessment?.ready)-Number(!!a.assessment?.ready)||(b.assessment?.total||0)-(a.assessment?.total||0)||a.name.localeCompare(b.name,'ru'));
@@ -458,6 +478,9 @@ function companyDialogContent(c,kind,review){
     ${review?'<p>'+esc(review.reason)+'</p><p>Гипотеза Claude · '+esc(review.hypothesis)+'</p>':''}
     <h3>Как показать пользу</h3><p>Предложите бухгалтерии разобрать один цикл выплат. Уточните, сколько времени уходит на подготовку реестра, исправление ошибок и ответы сотрудникам. Обсудите порядок передачи и проверки реестра с банковским специалистом.</p>
     <p>Для сотрудников обсудите получение карт, информирование и поддержку. Подготовьте сравнение доступных условий и этапов подключения. Подтвердите тарифы и сроки перед обещаниями клиенту.</p>
+    <h3>Какие сервисы обсудить</h3><p>Начните с <a href="https://halykbank.kz/business/card/onlajn-zarplatnyj-proekt" target="_blank" rel="noopener">зарплатного проекта</a>.
+    Если важна дистанционная подача заявки, проверьте применимость <a href="https://halykbank.kz/business/other" target="_blank" rel="noopener">цифрового подключения</a>.
+    Если сотрудники заинтересованы в доступе к части зарплаты раньше выплаты, обсудите <a href="https://halykbank.kz/cards/zarplatnyj-proekt" target="_blank" rel="noopener">«Аванс онлайн»</a> и уточните действующие условия и расходы работодателя.</p>
     <h3>Как начать разговор</h3><p class="dialog-note">${esc(review?.opening||opening)}</p>
     <h3>Что спросить</h3><ul>${[...new Set(questions)].map(q=>'<li>'+esc(q)+'</li>').join('')}</ul>
     <h3>Как ответить на возражения</h3><ul>
@@ -478,6 +501,27 @@ function openCompanyDialog(bin,kind){
   $('#companyDialogClose').onclick=()=>dialog.close();
   dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
   dialog.showModal();
+}
+let overviewEmployerRegion='';
+function employerBrief(D){
+  const data=D.employers||{}, all=data.companies||[], ai=data.analysis||{};
+  const regions=[...new Set(all.map(companyRegion).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+  const eligible=all.filter(c=>!overviewEmployerRegion||companyRegion(c)===overviewEmployerRegion);
+  const top=[...eligible].sort((a,b)=>Number(!!b.assessment?.ready)-Number(!!a.assessment?.ready)||
+    (b.assessment?.total||0)-(a.assessment?.total||0)||a.name.localeCompare(b.name,'ru')).slice(0,4);
+  const progress=data.analysis_progress||{};
+  const options=['',...regions].map(r=>'<option value="'+esc(r)+'" '+(r===overviewEmployerRegion?'selected':'')+'>'+esc(r||'Весь Казахстан')+'</option>').join('');
+  const cards=top.map(c=>'<div class="employer-brief-item"><span class="executive-score">'+
+    (c.assessment?.ready?'Сигнал и контакт':'Проверить потребность')+'</span><h3>'+esc(c.name)+'</h3>'+
+    '<p class="muted">БИН '+esc(c.bin)+' · '+esc(c.territory||'регион не указан')+'</p>'+
+    '<p>'+esc(c.signals?.[0]?.text||'Свежий сигнал не найден')+'</p>'+
+    '<p class="muted">'+(ai[c.bin]?'План Claude':'План по правилам')+'</p>'+
+    '<button type="button" data-overview-company="'+esc(c.bin)+'">План предложения</button></div>').join('');
+  return `<section class="card employer-brief"><div class="executive-heading"><h2>Работодатели · приоритеты</h2><a class="jump" href="#employers">Все работодатели →</a></div>
+    <p class="muted">До 4 организаций для проверки. Баллы показывают основания для контакта, интерес компании требует уточнения.</p>
+    <div class="reportTools"><label>Территория <select id="overviewEmployerRegion">${options}</select></label>
+    <span class="muted">Планов Claude · ${fmt(Object.keys(ai).length)} из ${fmt(all.length)} · в очереди ${fmt(progress.pending??'—')}</span></div>
+    <div class="employer-brief-grid">${cards||'<p class="muted">Для территории данных нет.</p>'}</div></section>`;
 }
 function executiveOverview(D){
   const market=D.market||{}, daily=D.daily||{}, report=(D.reports||[])[0];
@@ -526,6 +570,7 @@ function executiveOverview(D){
         ${riskHTML||'<p class="muted">Повышенные риски в текущем срезе не отмечены.</p>'}
         <a class="jump" href="#risks">Все риски →</a></section>
     </div>
+    ${employerBrief(D)}
     <section><div class="executive-heading"><h2>Топ возможностей</h2><a class="jump" href="#radar">Все возможности →</a></div>
       <div class="executive-opportunities">${oppHTML||'<p class="muted">Недостаточно данных для оценки.</p>'}</div></section>
     <section><div class="executive-heading"><h2>Ключевые показатели</h2><a class="jump" href="#trend">Динамика →</a></div>
@@ -618,7 +663,7 @@ function render(){
       ${unavailable}</section>
       <div class="grid two">${feed}</div>`,
     sector: `<div class="grid kpis">${cards(D.indicators.filter(i=>i.group==='Банки'))||'Нет банковских показателей'}</div>`,
-    reports: reports.length?`<div class="reportTools"><select aria-label="Исследование" id="archive">${reports.map((r,i)=>`<option value="${i}">Исследование · ${esc(reportDate(r))}</option>`).join('')}</select><button id="print">Печать / PDF</button></div><article class="report"></article>`:'Пока нет исследований',
+    reports: reports.length?`<div class="reportTools"><select aria-label="Исследование" id="archive">${reports.map((r,i)=>`<option value="${i}">Исследование · ${esc(reportDate(r))}</option>`).join('')}</select><button id="print">Печать / PDF</button><a class="jump" href="rbi-summary.docx" download>Отчёт Word</a><a class="jump" href="employers.xlsx" download>Работодатели Excel</a></div><article class="report"></article>`:'Пока нет исследований',
     metrics: filters+`<div class="grid kpis" style="margin-top:12px">${cards(list)||'<div class="empty">Показателей пока нет.</div>'}</div>`,
     trend: filters+`<section class="card chart"><h2>Изменение к прошлому периоду</h2>${chart}</section>`+changes,
     risks: `<section class="card"><h2>Риски и ранние сигналы</h2>${warn?`<table><tr><th>Статус</th><th>Индикатор</th><th>Значение</th><th>Механизм</th><th></th></tr>${warn}</table>`:'<div class="muted">Нет данных.</div>'}</section>`,
@@ -669,6 +714,10 @@ function render(){
     $('#employerRegion').onchange=e=>{employerRegion=e.target.value;employerLimit=24;render();$('#employerRegion').focus()};
     $('#employerSort').onchange=e=>{employerSort=e.target.value;employerLimit=24;render();$('#employerSort').focus()};
     if($('#employerMore'))$('#employerMore').onclick=()=>{employerLimit+=24;render()};
+  }
+  if(page==='overview'){
+    app.querySelectorAll('[data-overview-company]').forEach(btn=>btn.onclick=()=>openCompanyDialog(btn.dataset.overviewCompany,'advice'));
+    if($('#overviewEmployerRegion'))$('#overviewEmployerRegion').onchange=e=>{overviewEmployerRegion=e.target.value;render();$('#overviewEmployerRegion').focus()};
   }
   if(page==='overview' && $('#recentBanks'))$('#recentBanks').onclick=()=>{bankTab=3;days=7;bankQuery=''};
   const menu=$('#menu'), nav=$('#sections');
