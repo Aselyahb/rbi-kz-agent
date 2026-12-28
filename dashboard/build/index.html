@@ -279,7 +279,7 @@ const pages = [
   ['reports','Отчёты','M5 3h10l4 4v14H5zM9 11h6m-6 5h6'],
   ['gaps','Ограничения','M12 3l8 3v6q0 6-8 10-8-4-8-10V6zM12 8v5m0 3v.2']
 ];
-let group='Все', employerQuery='', employerMode='priority';
+let group='Все', employerQuery='', employerMode='all';
 const tags={'ФАКТ':'fact','ВЫВОД':'insight','РЕКОМЕНДАЦИЯ':'advice','ГИПОТЕЗА':'hypothesis'};
 function inline(text,brief=false){
   const token=/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|https:\/\/[^\s<>\])]+|\*\*(.+?)\*\*|\[(ФАКТ|ВЫВОД|РЕКОМЕНДАЦИЯ|ГИПОТЕЗА)\]/g;
@@ -758,7 +758,7 @@ function render(){
     const input=$('#employerSearch');
     input.oninput=e=>{employerQuery=e.target.value; employerLimit=24; const pos=e.target.selectionStart; render();
       const next=$('#employerSearch'); next.focus(); if(pos!=null)next.setSelectionRange(pos,pos);};
-    if($('#resetEmployers'))$('#resetEmployers').onclick=()=>{employerQuery=employerRegion='';employerMode=employerSort='priority';employerLimit=24;render()};
+    if($('#resetEmployers'))$('#resetEmployers').onclick=()=>{employerQuery=employerRegion='';employerMode='all';employerSort='priority';employerLimit=24;render()};
     $('#employerMode').onchange=e=>{employerMode=e.target.value;employerLimit=24;render();$('#employerMode').focus()};
     $('#employerRegion').onchange=e=>{employerRegion=e.target.value;employerLimit=24;render();$('#employerRegion').focus()};
     $('#employerSort').onchange=e=>{employerSort=e.target.value;employerLimit=24;render();$('#employerSort').focus()};
