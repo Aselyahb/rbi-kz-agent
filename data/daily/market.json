@@ -63,7 +63,8 @@
     },
     "Новости": {
      "title": "Новости",
-     "url": "https://alataucitybank.kz/ru/articles/all"
+     "url": "https://alataucitybank.kz/ru/articles/all",
+     "articles": []
     },
     "Кредиты МСБ": {
      "title": "Кредиты",
