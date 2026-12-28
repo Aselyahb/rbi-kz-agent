@@ -78,4 +78,4 @@ assert.doesNotMatch(lead,/\]\(https:/);
 const sample=vm.runInContext("inline('Условия ([ссылка](https://halykbank.kz/credit/bez-zaloga)). <script>',true)",env);
 assert.match(sample, /href="https:\/\/halykbank.kz\/credit\/bez-zaloga"[^>]*>halykbank.kz ↗<\/a>/);
 assert.doesNotMatch(sample,/<script>/);
-if(dashboard.run_id==='20261227-172839-weekly')assert.ok(lead.includes('>halykbank.kz ↗</a>'));
+for(const label of ['Вывод','Возможность','Риск','Первый шаг'])assert.ok(lead.includes('<b>'+label+'</b>'),label);
