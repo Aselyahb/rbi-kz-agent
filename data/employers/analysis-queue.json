@@ -1,14 +1,8 @@
 {
  "day": "2026-12-29",
- "pending": 367,
+ "pending": 267,
  "total": 423,
  "items": [
-  {
-   "bin": "021140005901",
-   "fingerprint": "66304a79d11077c51c9f9a17f05d015ea8a9dd776b40687d7b8205d80ceb617d",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
   {
    "bin": "030240004044",
    "fingerprint": "4b5321d4ddb3f1da462dd9613f10bec530e45ec9e26ae9f522e5f1f552d583d8",
@@ -16,68 +10,8 @@
    "employee_count": null
   },
   {
-   "bin": "030640007340",
-   "fingerprint": "f848bc37e9ce0194858782aea1c2c3a6bfb6baa07073441553d783fe3db3121b",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "030840001834",
-   "fingerprint": "c1636d76424c4843678117b6933aca68a22616f024e449202ec855be8bc3cefa",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "030840007972",
-   "fingerprint": "5a92734d95983e226d19bd4dbc93a7ce6af22752ac1416d52e4047fd56627a28",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "031140005735",
-   "fingerprint": "248c717d433f3436eb308ce6e70d9a2c0718d5e7b5f8dcf11bd8cd46a11c27cd",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "031240001439",
-   "fingerprint": "05ea7fa4ff6f48a44652b53072554fa53750f4954b9f93f4c0e4f96141e2d53b",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "031240004790",
-   "fingerprint": "7a9a3a7587e2fd4d8161f7858c3302e6fd3ccaf194431147ab1dfdf0f664aee1",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "040140001989",
-   "fingerprint": "19d58f415f6bfdaa96df8d9fde79e458c677ce76c268c208a7d692def2fc4624",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "040340000443",
-   "fingerprint": "475639f6b4280942aed52d6ea93356cd39a8ae202e594ea4f3aebd1272977809",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "040840003129",
    "fingerprint": "f3f8df3d1d7dc16d0a80771c89a7c7b1b18f0e42ff179911f818e9d36edcb1da",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "041040001037",
-   "fingerprint": "118a55bc55c96b51b9556b82dfe2ebf89485b37d4c4f19a142479e8e9ef88b0c",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "050140004689",
-   "fingerprint": "3587b1b7ddb8e6c10aaf1abd2e4af989ad13cbf577674a35bb9beb37667c1522",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -94,236 +28,8 @@
    "employee_count": null
   },
   {
-   "bin": "050140011681",
-   "fingerprint": "478f1e0e4fdfa1c85bb2f321c77385eea454cd6164292f6bcb9bb8cbe61c189c",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "050140015406",
-   "fingerprint": "a02eff6e6e06ceeebe7d4a313fadf22b7e56c2588f0ae07216ff755a03f3511d",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "050340007303",
    "fingerprint": "659bdefee03f02b58b5c7c6ab536b792ec89d19fb13c2ca1cfb41f2147a50e5f",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "050440024555",
-   "fingerprint": "a2d1e0b9a43cd65a7c4bfb3acb3a846bd1a3ae10d90ec53897840b7a207cbcc1",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "050640000367",
-   "fingerprint": "9f3679a2b0c3a3c2f79ca9e63226c501de81d2edaa1307be5dc188565a7e6544",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "050740004026",
-   "fingerprint": "6dedff585033aa994a108a900698d2ddb9b2f529e2e285f56bceace6717c95e7",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "050740019531",
-   "fingerprint": "d289b21c324605c35b62ee8baa38f16d16abb3d5282047b2e5cb604b13cc5979",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "051240001452",
-   "fingerprint": "605e4325a5d5612fadce8ea132656070af0f3c09470dd00ab2c923147e73e1c3",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "060240006928",
-   "fingerprint": "39e1526d9f3be75727b53500174747ef44b08fe14e62c55254cb990b4b228a11",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "060240009147",
-   "fingerprint": "da754fe4e6e247c4079fd675ef56eed40dfeae75776d1df1caaf813a174bce99",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "060440009612",
-   "fingerprint": "5b75505652a09763d6168d6fd00ff5cdd1024b5378c7b52c167325b3a2a72a60",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "060440011179",
-   "fingerprint": "fcd9b2f8128d31adbc72e4239bd818a61579bc9b6284d65e7dac23e6cc003f2a",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "060640001000",
-   "fingerprint": "e3b7a69a64789a0dc0ae1028c6f8f99515abd81e9445a43408d658f05f75c82d",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "060740009425",
-   "fingerprint": "66e4b0cfd6254eafea77abb57431224d9322241fa75f2f0e604e6ebe52292d43",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "060840004190",
-   "fingerprint": "bfae911dd495ce73bc5e7367c2dae4c53d12e7a31a01d4c54ab1d53bd9dc6ea7",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "060840013162",
-   "fingerprint": "0ef1a3dabad7fdf98e6236ef09efde4d3e77701df2e96ddd591a34b0cf9cdcb6",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "061040016396",
-   "fingerprint": "28e78491d179de8d5861799c0e4e1fe73947ecc047c06f6eb50dd572edab043b",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "070140011156",
-   "fingerprint": "3b9ba7712299d76becdba30f23690c9d4ae2763e3457a202ae6e02acd2518fc3",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "070140020397",
-   "fingerprint": "baefd34c4fdbdccddb077997063d41ed0c98cb5f52b42ef62fae1a58ce17b3b0",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "070440004445",
-   "fingerprint": "eecaaf3bd86801caac806d353483b92b97bc9f56a03a39da6785cadcaa3faa46",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "070940023757",
-   "fingerprint": "801f895b9d05f8ff4e878b040237fb7d00f71ad5ef143965f0fe86f529295072",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "071040016586",
-   "fingerprint": "268f1975cca18dec0df1ca969cadac52496ef85ebb94d7bd3c82887fb599909e",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "071040020940",
-   "fingerprint": "08aca794860e3905b03c1127435b24eef0d9b5c3261825d3d95aad92dafa707b",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "071140022396",
-   "fingerprint": "e4dcc6b15969a0a19c95855809923407b886fb1b7ce5e3c80f72eabcbba1c113",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "080140016797",
-   "fingerprint": "f9fc332c66034cb497f10069e785ef5b48e6c683e118ff15517df055b5914e52",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "080440002054",
-   "fingerprint": "b2b801e43e121481615f68e190f418bab3e36e186a74b718e10f44822d2e9ccc",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "080440024184",
-   "fingerprint": "cd6954a2b4e9b01096ced089e9e17996c63e407edde7a4870a4ae24bc25cabe4",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "080640008833",
-   "fingerprint": "c49cb57747e36080f95e0053c4915eb81aa90617ceade43a6b883abfb43e10bb",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "081040018425",
-   "fingerprint": "cc0211171e82a7553d92d99c4e72fba25d1587b53213957b2ffe76b753de3c86",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "081040020566",
-   "fingerprint": "f7011fbc2a04548bc2e36c2f653488f853e7d954322aef304b356d1fa61194e3",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "081140010423",
-   "fingerprint": "b018917534b90bba74f0e40ba4f204072d46b460e9bc520208de42c46f4dce3d",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "090340006997",
-   "fingerprint": "8e1949a9a0c45b38677d3fb6b12fc4d6e7240fe4bad23c4602b0ed87ada83c3f",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "090440018449",
-   "fingerprint": "844540dc8a5afcf691f00da9f85b396a42d334934673bde7c30c63048f0be409",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "090740011829",
-   "fingerprint": "2ea6703a1cc1adccbf1231a7e04299955cf5e8a7077fa5557438e8d78b6a9204",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "090740011849",
-   "fingerprint": "7e0d311893bd47c5064f66f1e6f6535cb9f2f6ac49b6d34c9985f84585f657b2",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "090940015105",
-   "fingerprint": "4a991240bb623268e671b520b7c41a55398b75eee11bb15cfcd79556defd66ec",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "091140006952",
-   "fingerprint": "df8f6b2b63447293cbb795e7760bbd0f5f35a2a2cba9d7dd2ec9d05557069606",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "091240002051",
-   "fingerprint": "c95f324d367f7e4a874f1dcee98cd1b431589e3ff20e7ffb7ab40bbe55984c40",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "100140001051",
-   "fingerprint": "86231ab5b658771786702c5772cc30c6faf914b231a04787ac8e52d8bcd1805a",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -334,74 +40,14 @@
    "employee_count": null
   },
   {
-   "bin": "100340013250",
-   "fingerprint": "80b9c6a835ca1477a51c8669a3a2d432eafda48fb63747198b7b657e966bd296",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "100440014589",
-   "fingerprint": "b0eb302dc9234fc41ee7e8fd5de506405e3bbcd8fde755eacf707787c8f60de1",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "100440020405",
-   "fingerprint": "1c7c032f5ba68d7ec3175bb1be41dab17860a0634f4a198d4490c04bc171683b",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "100840000514",
-   "fingerprint": "43612d797c92988f236806957ca7231b2a4a0e2b5d3f6c07e362b4a84b8cf4d9",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "100940016554",
-   "fingerprint": "c8a5ec76666be8cb20c3dbfcfce236495bd4ebdd6117d5ab4a0be9e17a80f2ba",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "101140004306",
-   "fingerprint": "ce08777ca2197b95fa304a077b16572c223695731b92071aaeb3c6c2387e4fe3",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "101140012981",
-   "fingerprint": "28b3e998b69a7ea44d28ce447b8689951c92ae92cc6778c089852a67e28bfd28",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "101240006148",
-   "fingerprint": "bc7dbc2b4c9d2a581ac06645f67e2e0c1e4ae8ffcd51f3974bbc1f88b59e47a3",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "101240010235",
    "fingerprint": "b6025c27baf134420bd8723bcbb9e557bfc1eed7efe624ccdb5d3a27b2d78001",
    "reason": "нет анализа",
    "employee_count": null
   },
   {
-   "bin": "110140009673",
-   "fingerprint": "32ca6711f04366122b4fc9933f1679428f6788e6cf0a307334a676b3b46853f8",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "110140011734",
    "fingerprint": "11ce66f3aa60f6aa22459d181d46794bedb475f2185c129565e712c0f5205f14",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "110340019300",
-   "fingerprint": "065e3e394c380299549ed88f8739905080a36da8590aca01b923b56ef2be120f",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -460,12 +106,6 @@
    "employee_count": null
   },
   {
-   "bin": "120240022051",
-   "fingerprint": "ebaa7e936784c462f61220854b2782e3ea1eeb2a2287f83b7b7b5a76174b090d",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "120540014190",
    "fingerprint": "6d8c6190110f9f4f73e45e83c7ab3d22601c5261339686eb679e41d99e66d13b",
    "reason": "нет анализа",
@@ -498,12 +138,6 @@
   {
    "bin": "121140014496",
    "fingerprint": "ea4f9dee0d35d794d669bc778137f6ae87a02c953e934fe46ab4e51a39100d66",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "121140017014",
-   "fingerprint": "2d332023eef906f43cd8bda7fbe1c59e819253e3996e9da8516d75fdb7b0d00a",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -574,12 +208,6 @@
    "employee_count": null
   },
   {
-   "bin": "130440015157",
-   "fingerprint": "8ebddbd6935ebc8d7083ef74de614d58fc42107e4a81acf51b1c302a9594ff43",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "130640008111",
    "fingerprint": "dd13859fd48d35a9d5b58f3187c95d6e5e6fea5f4ac13f945462578c566ed010",
    "reason": "нет анализа",
@@ -616,32 +244,8 @@
    "employee_count": null
   },
   {
-   "bin": "140140004559",
-   "fingerprint": "961c86c5675ac3ebd9a4a92822ee4627f02fd9c3b91bfe25dce67068705d534a",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "140140031269",
    "fingerprint": "fbfec0a7ed97083e6ac70a50a1503f6a22308abeadf9a04baaf84ed760106429",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "140340025350",
-   "fingerprint": "baee5cd6ce2cf0a64b3c3205a89687642ab8398030e11dc7e6cf2622969a4bbc",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "140340025425",
-   "fingerprint": "aec7a803597f2994aba4f0a10bc99057ae3a3a19f835ed979de9dd876b3129b9",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "140340026785",
-   "fingerprint": "065335780c7dc3c0d73cac8a52f6be84a78f5152fb563197f78cef1665f03409",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -694,12 +298,6 @@
    "employee_count": null
   },
   {
-   "bin": "140940000317",
-   "fingerprint": "b2226499e839e10b561379945601a5476c748aef61f24317b5185ecc4e156598",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "141040005000",
    "fingerprint": "95985219aae5d115df94465ed9cdbdd99d7e1cd79146ba62ce87e754a85dbf92",
    "reason": "нет анализа",
@@ -718,12 +316,6 @@
    "employee_count": null
   },
   {
-   "bin": "150140002762",
-   "fingerprint": "bd6ab5186e06df82208b3fd5ea730950e25daf8ad931397b5c692be611c444fa",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "150240029956",
    "fingerprint": "3153d276f7b2e2616b2f25398ac3f380510bdb20db0c9a91ae95c6a7a6751710",
    "reason": "нет анализа",
@@ -738,12 +330,6 @@
   {
    "bin": "150640002285",
    "fingerprint": "bbd56b25749fcadd93dd8533556a3ab5c26b46042a3aabcf718e0488b758b7e5",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "150641015004",
-   "fingerprint": "03055c64aac071590c75e30616a57795b280aff52f1a8d235908806a84e32528",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -910,20 +496,8 @@
    "employee_count": null
   },
   {
-   "bin": "170840022766",
-   "fingerprint": "99e8f85de87a16393ad939872617a01184fa916ab7fff4cca75aef0078465c7e",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "170940004711",
    "fingerprint": "fe2cdfd27e1340ca6f97323a3d020d957cd782e25851c61b94d2ccf4fd5eaf71",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "170940019303",
-   "fingerprint": "006ff22f4c2085d5549d04c14e07e27f05481f28006d3217060e0fdbeb2adc89",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -1078,12 +652,6 @@
    "employee_count": null
   },
   {
-   "bin": "190540023826",
-   "fingerprint": "f808840eb0411d6d6e367f093fb725b7962121311eaedf6cf94e20b43017c484",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "190640006849",
    "fingerprint": "6fff181bdde467366d81a3df9cbc896ad971ad791b7ced2732a1e46cf73b045e",
    "reason": "нет анализа",
@@ -1092,12 +660,6 @@
   {
    "bin": "190740000021",
    "fingerprint": "9b02839dcb93dcd36c2347c84b4e0232de460a4c8b83467b68f8e2045b0f1145",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "190740030300",
-   "fingerprint": "fd1196ee7733bdb284c0e5d2c18b645041d8f711f5fcd13251ce754fbb4bbbf6",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -1116,12 +678,6 @@
   {
    "bin": "190940022298",
    "fingerprint": "5a2cbced2d6dc04e752c4146a2640b4e69d072fc615a1d87180f3552646a923b",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "190940028198",
-   "fingerprint": "31cf10ef5d4c1094c2a29b2a9075ab2777bc59c4ee44ad08904da5113545cde7",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -1252,12 +808,6 @@
    "employee_count": null
   },
   {
-   "bin": "201240017729",
-   "fingerprint": "256df3272bb81b3749f778505b27fbacf2ba3883c965eebdbbace76a1d9cfc93",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "210140036790",
    "fingerprint": "5be812a5411b09184de8f8b53de3d7cd92cd41ac25f60a7f93e0e6c7c695cf48",
    "reason": "нет анализа",
@@ -1300,12 +850,6 @@
    "employee_count": null
   },
   {
-   "bin": "210540034907",
-   "fingerprint": "778f19acd4246b49e2c337fbdbcffa4c0b257487b77da69ee344515a261e1326",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "210640007329",
    "fingerprint": "063e3d7a7e9ca42236165b81d5b88f54471cb6fc701e81260be382de5443b3e1",
    "reason": "нет анализа",
@@ -1318,26 +862,8 @@
    "employee_count": null
   },
   {
-   "bin": "211140019644",
-   "fingerprint": "16555b85b006e65dcd7eaea6374d133d4c3070d8e39ead1acd399f41e630b1f9",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "211240001477",
-   "fingerprint": "6b9d8bb56bbdaa851a1f192104885377de11ded2bdbcb8193b2cef0477b17965",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "220140002153",
    "fingerprint": "aa1aa19ea4194997b061d48420dda433c3f8a32799696c98a46f5b6884a9d83e",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "220140002202",
-   "fingerprint": "d287ca8523f2ab34bbc659e7c1f152d64a7de9e9452328c7764e8076c88295f9",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -1510,12 +1036,6 @@
    "employee_count": null
   },
   {
-   "bin": "230640026229",
-   "fingerprint": "a061078bec8618b248da5dd2c8f3b45a3f66f2ddde17a6edd23afba2aedb4811",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "230640034964",
    "fingerprint": "a791471a8fa2cb003741ae0bcb46ab3065ae1332fc458a89d8c3116a4f17a886",
    "reason": "нет анализа",
@@ -1524,18 +1044,6 @@
   {
    "bin": "230740000041",
    "fingerprint": "f2f72b8bc58e2c9ddee026ecac8578768da6268f3b3aa36c7b6354428b0dc365",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "230740022796",
-   "fingerprint": "b8cd0d175f5d604d3ffa7be75fa9725b43758ce2d509488db2d92d894c380082",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "230840025833",
-   "fingerprint": "96f1ce3904586e387f1e82ca7b2ff2efb87f9039ca8a89e69e6158d565cde48b",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -1566,12 +1074,6 @@
   {
    "bin": "230940035001",
    "fingerprint": "58c2cb9805081c546063fee8ddbb39cfc77c72e56d52d029858931cba75eb377",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "231040004587",
-   "fingerprint": "acb117af7f5037a6e639323eb909c1ce28c5c7805312ba2883dfc6104f5b1a1c",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -1702,12 +1204,6 @@
    "employee_count": null
   },
   {
-   "bin": "240940029376",
-   "fingerprint": "db18c7bb61925a362981133e4bdd1f048139d20c05e6fa5a05d601c214fddcbd",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "241040024563",
    "fingerprint": "6ecd900095f2d7a0c2307821c5827958a70079a9c93d6bbed839c5867060d8d0",
    "reason": "нет анализа",
@@ -1750,26 +1246,8 @@
    "employee_count": null
   },
   {
-   "bin": "250240015184",
-   "fingerprint": "f0e2e9e669e70e470bca3fdef188690c17dea8617161086606e04ad53894ed7d",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "250240023742",
    "fingerprint": "19d198151d45ed55cb1ebf87efe095efc78aa22fe5d7e2dbbc04673d9f2c823c",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "250340019339",
-   "fingerprint": "35a90361e111db5a01e66590f2c2d4e3b5ff6825e89572a372d4b9c426e1659f",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "250440000639",
-   "fingerprint": "5abd49e3d1198188a07543cbd35820395b0060fec2cee1bfeb0bd713a4905fdd",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -1810,12 +1288,6 @@
    "employee_count": null
   },
   {
-   "bin": "250840022743",
-   "fingerprint": "df057a369a18d0e7bfd7db366bd1e327dd56d6d7636fbf7f60890bec55708b3b",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "250840028099",
    "fingerprint": "204ed57e65b838d62838f9a6f3546c682a803cfa0a43d93a79cf5be33638f5ad",
    "reason": "нет анализа",
@@ -1852,20 +1324,8 @@
    "employee_count": null
   },
   {
-   "bin": "251040028786",
-   "fingerprint": "1282cefd70a2d18550c8b3a42c83ce822d819bd55090001e300fd0a4f48bf526",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "251240038760",
    "fingerprint": "769a4e76dfa6ddb73ba74a5dca76c7b28cbfeeb333805ec750f46e06a99d3f61",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "260240011788",
-   "fingerprint": "cbddf2adc9f7d0f47d4a419193eb1bdac79d094ddb852ad19b41ca1493fe8c7b",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -1878,18 +1338,6 @@
   {
    "bin": "260240013556",
    "fingerprint": "d2a6250f7f72386401a4c0f3e02831d8979729b56ec0efc1c0bd17235a488e54",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "260240023880",
-   "fingerprint": "08a7c8cdb4d7152ff8afe6275024b55148b0d25ed4ec05a9755265e36a071e0a",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "260241028153",
-   "fingerprint": "1a9baaa153b4c3bad31c839eb6e5af11bbf7ea2661a31f13768ffa2f02612621",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -2098,32 +1546,8 @@
    "employee_count": null
   },
   {
-   "bin": "950640000553",
-   "fingerprint": "953ebc32b2e7e4deac179a011791cb7bf70f9d069911e122b359b5b77b401fb8",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "970140003672",
-   "fingerprint": "592ed8aebe444d8debd53b29bb01e1cfc4dbd0bae533878b0f1c3cf260edddd9",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "970240002688",
-   "fingerprint": "1e30ba0c1ba41eca62273485d435043a2f9b5636a9e9cdb8cade20a4f8878e73",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "970340002949",
    "fingerprint": "5c0f67574b6caeca047d65dfa8015fd6ee1f95fe72fe90efd267113f5681d7ec",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "970840001354",
-   "fingerprint": "385426b6d894a5af39254c09081ebec8b4bcc32aa94de5b2810c3d8ddb71d6d3",
    "reason": "нет анализа",
    "employee_count": null
   },
@@ -2146,12 +1570,6 @@
    "employee_count": null
   },
   {
-   "bin": "980940001280",
-   "fingerprint": "8728501ddb9987ee5ed19f6b4109b0a419bcfb1ef20198841d80ad4c7ee81a50",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "981140001809",
    "fingerprint": "07f1f05937c687d0ef4aa866c5896dd25bf01ac47459d2626893c4ae09244bd9",
    "reason": "нет анализа",
@@ -2170,12 +1588,6 @@
    "employee_count": null
   },
   {
-   "bin": "990840002376",
-   "fingerprint": "b753e778d57d8ab27de16553d8e53a7fa94a3cb9c109b413cc1459cb6b0d6e0b",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
    "bin": "990940000105",
    "fingerprint": "589c7a2e3481911ecc45d324085cd61614caeed64592a13c72c45962eca8d6b6",
    "reason": "нет анализа",
@@ -2190,18 +1602,6 @@
   {
    "bin": "991040004544",
    "fingerprint": "6ebc9484e8d391527c321b95194e17ee10dba27bb9a17774152881aa2420f395",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "991140011888",
-   "fingerprint": "54c48156f7fb5d70347dee8a63f2ddfded7f07b310051964023866805de36d50",
-   "reason": "нет анализа",
-   "employee_count": null
-  },
-  {
-   "bin": "991141005373",
-   "fingerprint": "fc5e16a6222a15e83e7474baf76efd17eb46091a88d63c23d986ec6c19037122",
    "reason": "нет анализа",
    "employee_count": null
   }
