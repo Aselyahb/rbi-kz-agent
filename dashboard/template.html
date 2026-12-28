@@ -425,7 +425,7 @@ function render(){
       ['Возможность',bestOpportunity?bestOpportunity.title:'Недостаточно данных для оценки.'],
       ['Риск',topRisk?topRisk.indicator+' · '+topRisk.value+' ('+topRisk.period+')':'Повышенные риски в текущих данных не отмечены.'],
       ['Первый шаг',nextAction?nextAction.action:'Действие на 30 дней не определено.']
-    ].map(([label,value])=>`<div><b>${esc(label)}</b><span>${inline(cleanLine(value),true)}</span></div>`.join('');
+    ].map(([label,value])=>`<div><b>${esc(label)}</b><span>${inline(cleanLine(value),true)}</span></div>`).join('');
     const selected=[/базовая ставка/i,/годовая инфляция/i,/кредиты банковского сектора/i,/кредиты малому/i,/депозиты резидентов/i]
       .map(rx=>D.indicators.find(i=>rx.test(i.name))).filter(Boolean);
     const metrics=selected.map(i=>{
