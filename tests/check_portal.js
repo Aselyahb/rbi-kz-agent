@@ -15,7 +15,7 @@ const doc = {querySelector(s){
 const env = vm.createContext({document:doc,window:{scrollTo(){}},location:{search:'',hash:''}});
 vm.runInContext(script,env,{timeout:3000});
 const pages=vm.runInContext('pages.map(x=>x[0])',env);
-assert.equal(pages.length,12);
+assert.equal(pages.length,13);
 for(const page of pages){
   env.location.hash='#'+page;
   vm.runInContext('render()',env,{timeout:3000});
