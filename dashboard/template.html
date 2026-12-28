@@ -184,9 +184,26 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .employer-result-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:20px 0 10px}
 @media(max-width:1100px){.employer-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.employer-filters{grid-template-columns:1fr}}
+.company-actions button{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--acc);font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.company-actions button.primary{background:var(--deep);border-color:var(--deep);color:white}
+.company-dialog{width:min(760px,calc(100vw - 28px));max-height:min(88vh,850px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 16px 60px #163b2933}
+.company-dialog::backdrop{background:#102b20a6}
+.dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+.dialog-header h2{font-size:22px;margin:0 0 3px}.dialog-close{border:1px solid var(--line);background:var(--soft);color:var(--acc);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.dialog-body{padding:18px 24px 24px}.dialog-body h3{font-size:16px;color:var(--deep);margin:18px 0 6px}
+.dialog-body p{margin:6px 0 12px}.dialog-body li{margin-bottom:7px}.dialog-body ul,.dialog-body ol{padding-left:22px}
+.dialog-note{padding:12px 15px;border-left:3px solid var(--acc);background:var(--soft);border-radius:6px}
+@media(max-width:520px){.dialog-header,.dialog-body{padding:14px}}
+:root{--bg:#edf3ef;--line:#b9cfc1;--muted:#405b4d;--soft:#dceee3}
+.card,.employer-stat{border-color:var(--line);box-shadow:0 2px 5px #17472a12}
+.employer-card{border-top-color:var(--acc)}
+.employer-hero{border-left-color:var(--acc)}
+.company-dialog{border:1px solid #8eaf9b;box-shadow:0 18px 65px #123b2850}
+.employer-filters input,.employer-filters select{border-color:#9eb9a8}
 </style>
 </head>
 <body><div class="wrap" id="app"></div>
+<dialog id="companyDialog" class="company-dialog" aria-labelledby="companyDialogTitle"><div class="dialog-header"><div><h2 id="companyDialogTitle"></h2><div id="companyDialogMeta" class="muted"></div></div><button id="companyDialogClose" class="dialog-close" type="button" aria-label="Закрыть окно">Закрыть ×</button></div><div id="companyDialogBody" class="dialog-body"></div></dialog>
 <script>
 /* ===== ДАННЫЕ. Блок данных ниже заполняет скрипт scripts/rbi.py из data/latest.json
    (только проверенные открытые данные) и data/state/status.json. Вручную не редактировать. Демонстрационные данные запрещены. ===== */
@@ -360,11 +377,9 @@ function employerView(D){
     Number(!!b.assessment?.ready)-Number(!!a.assessment?.ready)||(b.assessment?.total||0)-(a.assessment?.total||0)||a.name.localeCompare(b.name,'ru'));
   const stat=(n,t)=>'<div class="employer-stat"><strong>'+fmt(n)+'</strong>'+t+'</div>';
   const card=c=>{
-    const a=c.assessment||{}, review=ai[c.bin], phone=c.phone||c.registry_phone||'', email=c.email||c.registry_email||'';
+    const a=c.assessment||{}, phone=c.phone||c.registry_phone||'', email=c.email||c.registry_email||'';
     const tel=phone.replace(/[^\d+]/g,''), mail=/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)?email:'';
     const field=(k,v)=>'<dt>'+k+'</dt><dd>'+esc(v||'Нет данных')+'</dd>';
-    const refs=(c.evidence||[]).map(e=>'<li>'+link(e.url,e.source)+' · '+esc(e.checked)+'</li>').join('');
-    const signals=(c.signals||[]).map(s=>'<p>'+link(s.url,s.text)+' · '+esc(s.published||s.checked)+'</p>').join('');
     return `<section class="card employer-card"><h3>${esc(c.name)}</h3>
       <div class="company-meta">БИН ${esc(c.bin)} · ${esc(c.territory||'Регион не указан')}</div>
       <span class="company-status">${a.ready?'Сигнал и контакт':hasContact(c)?'Есть контакт':'Требуется проверка'} · ${esc(a.total||0)} баллов</span>
@@ -373,14 +388,10 @@ function employerView(D){
       <div class="company-actions">${tel?'<a href="tel:'+esc(tel)+'">Позвонить</a>':''}
       ${mail?'<a href="mailto:'+esc(mail)+'">Написать</a>':''}
       ${c.registry_url?link(c.registry_url,'Карточка реестра'):''}</div>
-      <details><summary>Сигналы и источники</summary>
-      <p class="muted">Контакты из реестра проверены ${esc(c.registry_checked||'дата не указана')}. Роль и актуальность уточните перед обращением.</p>
-      ${signals||'<p>Свежих сигналов нет.</p>'}<ul>${refs}</ul></details>
-      <details><summary>Предложение по зарплатному проекту</summary>
-      <p><b>${esc(a.recommendation||'')}</b> · ${esc(a.reason||'')}</p>
-      <p>${esc(review?.proposal||a.opening||'')}</p>
-      <ul>${(review?.questions||a.questions||[]).map(q=>'<li>'+esc(q)+'</li>').join('')}</ul>
-      <p class="muted">${review?'Анализ Claude':'Шаблон по правилам'} · интерес компании требует уточнения.</p></details>
+        <div class="company-actions">
+          <button type="button" data-company="${esc(c.bin)}" data-kind="sources">Сигналы и источники</button>
+          <button type="button" class="primary" data-company="${esc(c.bin)}" data-kind="advice">План предложения</button>
+        </div>
     </section>`;
   };
   const opt=(v,t,selected)=>'<option value="'+esc(v)+'" '+(selected?'selected':'')+'>'+esc(t)+'</option>';
@@ -401,6 +412,60 @@ function employerView(D){
     <table><tr><th>Источник</th><th>Статус</th><th>Записей</th></tr>${(data.sources||[]).map(s=>'<tr><td>'+link(s.url,s.name)+'</td><td>'+esc(s.status)+'</td><td>'+fmt(s.count)+'</td></tr>').join('')}</table></details></section>`;
 }
 
+function companyDialogContent(c,kind,review){
+  const signals=c.signals||[], evidence=c.evidence||[];
+  if(kind==='sources'){
+    return '<div class="dialog-note">Даты показывают момент проверки источника. Перед обращением уточните актуальность контактов.</div>'+
+      '<h3>Сигналы активности</h3>'+(signals.length?'<ul>'+signals.map(s=>'<li>'+link(s.url,s.text)+' · '+esc(s.published||'дата публикации неизвестна')+'</li>').join('')+'</ul>':'<p>Подтверждённых сигналов пока нет.</p>')+
+      '<h3>Источники компании</h3><ul>'+evidence.map(e=>'<li>'+link(e.url,e.source)+' · проверено '+esc(e.checked)+'</li>').join('')+'</ul>'+
+      '<h3>Контакты реестра</h3><p>'+esc(c.registry_head||'Руководитель не указан')+' · '+esc(c.registry_phone||'')+' · '+esc(c.registry_email||'')+'</p>'+
+      (c.registry_url?link(c.registry_url,'Открыть карточку реестра'):'');
+  }
+  const name=c.name, region=c.territory||'', hiring=signals.some(s=>/ваканси|набор|рабочих мест/i.test(s.text||'')),
+    growth=signals.some(s=>/откры|запуск|расшир|создан|наладить|производств|мощност/i.test(s.text||''));
+  const context=hiring?'В открытых данных найдена вакансия. Возможно, компания нанимает сотрудников и ей важно удобно подключать новых работников.':
+    growth?'В источниках есть сообщение о развитии. Возможно, при расширении потребуется пересмотреть порядок выплат.':
+    'Данных о численности и порядке выплат недостаточно. Начните с уточнения потребности компании.';
+  const benefit=hiring?'Обсудите, как организовать подключение новых сотрудников и поддержку при первой выплате.':
+    growth?'Уточните, затрагивает ли развитие компании численность или новые подразделения. Предложите обсудить единый порядок подготовки и проверки зарплатных реестров для действующих и новых команд.':
+    'Предложите сравнить текущий процесс выплат с возможностями зарплатного проекта после уточнения объёма и требований.';
+  const signal=signals.find(s=>s.text && s.text!=='Опубликована вакансия')||signals[0];
+  const opening='Здравствуйте. Представляю Halyk Bank. Хотел бы обсудить организацию зарплатных выплат в '+name+'. '+
+    (signal && growth?'Мы увидели публикацию «'+signal.text+'». Планируется ли изменение численности сотрудников? ':
+    hiring?'Увидели вашу вакансию. Как вы сейчас подключаете новых сотрудников к выплатам? ':'')+
+    'Кто у вас отвечает за этот процесс? Можем коротко обсудить ваши задачи и подобрать подходящий вариант.';
+  const questions=[...(review?.questions||[]), 'Сколько сотрудников получают зарплату и как часто происходят выплаты?',
+    'Как сейчас передаётся зарплатный реестр и какая бухгалтерская система используется?',
+    'Что важнее всего при выборе банка и какие сложности возникают сейчас?',
+    'Кто принимает решение и когда удобно обсудить условия?'];
+  return `<div class="dialog-note"><b>Цель разговора</b><br>Выяснить потребности ${esc(name)} и договориться о предметной встрече по зарплатному проекту.</div>
+    <h3>На чём строится предложение</h3><p>${esc(context)} ${region?'Регион в источниках · '+esc(region)+'.':''}</p>
+    ${signals.length?'<ul>'+signals.map(s=>'<li>'+link(s.url,s.text)+' · '+esc(s.published||s.checked)+'</li>').join('')+'</ul>':''}
+    <h3>Что предложить</h3><p>${esc(review?.proposal||benefit)}</p>
+    ${review?'<p>'+esc(review.reason)+'</p><p>Гипотеза Claude · '+esc(review.hypothesis)+'</p>':''}
+    <h3>Как показать пользу</h3><p>Предложите бухгалтерии разобрать один цикл выплат. Уточните, сколько времени уходит на подготовку реестра, исправление ошибок и ответы сотрудникам. Обсудите порядок передачи и проверки реестра с банковским специалистом.</p>
+    <p>Для сотрудников обсудите получение карт, информирование и поддержку. Подготовьте сравнение доступных условий и этапов подключения. Подтвердите тарифы и сроки перед обещаниями клиенту.</p>
+    <h3>Как начать разговор</h3><p class="dialog-note">${esc(review?.opening||opening)}</p>
+    <h3>Что спросить</h3><ul>${[...new Set(questions)].map(q=>'<li>'+esc(q)+'</li>').join('')}</ul>
+    <h3>Как ответить на возражения</h3><ul>
+      <li>«У нас уже есть банк». Уточните, что устраивает компанию и что хотелось бы улучшить. Предложите сравнение по согласованным критериям.</li>
+      <li>«Переход сложный». Предложите обсудить этапы подключения, проверку реестра и поддержку сотрудников с ответственным специалистом.</li>
+      <li>«Не видим выгоды». Уточните расходы и время на текущий процесс. Рассчитайте возможный эффект после получения данных.</li></ul>
+    <h3>Следующий шаг</h3><p>${esc(review?.next_step||'Договоритесь о встрече с ответственным за расчёт зарплаты. Подготовьте перечень требований и согласуйте дату обсуждения условий.')}</p>
+    <p class="muted">${review?'Рекомендация Claude':'Рекомендация по правилам на основе открытых данных'} · заинтересованность компании и условия подключения требуют подтверждения.</p>
+    ${evidence.length?'<p>Основания · '+evidence.map(e=>link(e.url,e.source)).join(' · ')+'</p>':''}`;
+}
+function openCompanyDialog(bin,kind){
+  const company=(DATA.employers?.companies||[]).find(c=>c.bin===bin);
+  if(!company)return;
+  const dialog=$('#companyDialog');
+  $('#companyDialogTitle').textContent=kind==='sources'?'Сигналы и источники':'План предложения зарплатного проекта';
+  $('#companyDialogMeta').textContent=company.name+' · БИН '+company.bin;
+  $('#companyDialogBody').innerHTML=companyDialogContent(company,kind,DATA.employers?.analysis?.[bin]);
+  $('#companyDialogClose').onclick=()=>dialog.close();
+  dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+  dialog.showModal();
+}
 function render(){
   const D=DATA, app=$('#app');
   const [page,title]=pages.find(([id])=>location.hash==='#'+id)||pages[0];
@@ -594,6 +659,7 @@ function render(){
     if($('#lookback'))$('#lookback').onchange=e=>{days=Number(e.target.value);render();$('#lookback').focus()};
   }
   if(page==='employers'){
+    app.querySelectorAll('[data-company]').forEach(btn=>btn.onclick=()=>openCompanyDialog(btn.dataset.company,btn.dataset.kind));
     const input=$('#employerSearch');
     input.oninput=e=>{employerQuery=e.target.value; employerLimit=24; const pos=e.target.selectionStart; render();
       const next=$('#employerSearch'); next.focus(); if(pos!=null)next.setSelectionRange(pos,pos);};
