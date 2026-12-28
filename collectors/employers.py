@@ -317,8 +317,6 @@ def run(root, day, get=download):
             if row.get('name') == name and row.get('signal') and not row.get('bin'):
                 rows.append(dict(row, bin=matches[0]['bin']))
     companies = merge(old.get('companies', []), rows, cfg['company_sites'])
-    for company in companies:
-        company['assessment'] = score(company, day)
     state = dict(day=day, companies=companies, sources=[s for _, s in results],
                  procurement_cursor=cursor, lookup_cursor=offset+min(20, len(unresolved)),
                  scope='Частичный охват открытых источников')
@@ -328,7 +326,7 @@ def run(root, day, get=download):
     state['unmatched'] = [r for r in rows if not r.get('bin') and normalized(r['name']) not in known][:200]
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_suffix('.tmp')
-    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=1)+'\n', encoding='utf8')
+    tmp.write_text(json.dumps(state, ensure_ascii=False, separators=(',', ':'))+'\n', encoding='utf8')
     tmp.replace(target)
     print('Работодатели:', len(companies), 'Источников:', len(jobs), 'Ошибок:', sum(s['status']=='ошибка' for _, s in results))
     return 0 if any(s['status']=='собрано' for _, s in results) else 1
