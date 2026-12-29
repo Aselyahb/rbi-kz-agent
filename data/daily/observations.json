@@ -2,40 +2,40 @@
  "region": "Республика Казахстан",
  "sources": {
   "НБРК": {
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "rows": [
     {
      "name": "USD",
-     "period": "2026-12-28",
-     "value": 456.73,
+     "period": "2026-12-29",
+     "value": 456.13,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     },
     {
      "name": "EUR",
-     "period": "2026-12-28",
-     "value": 488.52,
+     "period": "2026-12-29",
+     "value": 487.28,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     },
     {
      "name": "CNY",
-     "period": "2026-12-28",
-     "value": 68.36,
+     "period": "2026-12-29",
+     "value": 68.25,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     },
     {
      "name": "RUB",
-     "period": "2026-12-28",
-     "value": 5.56,
+     "period": "2026-12-29",
+     "value": 5.54,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     }
    ]
   },
   "БНС": {
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "rows": [
     {
      "name": "Население",
@@ -61,7 +61,7 @@
    ]
   },
   "Новости БНС": {
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "rows": [
     {
      "name": "За десять лет число детей в Казахстане выросло почти на 1,5 млн",
@@ -116,7 +116,7 @@
    ]
   },
   "Halyk": {
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "rows": [
     {
      "name": "Halyk · онлайн-кредит ИП · ГЭСВ",
@@ -128,149 +128,6 @@
   }
  },
  "changes": [
-  {
-   "day": "2026-12-22",
-   "source": "НБРК",
-   "row": {
-    "name": "USD",
-    "period": "2026-12-23",
-    "value": 464.08,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "previous": null,
-   "delta": ""
-  },
-  {
-   "day": "2026-12-22",
-   "source": "НБРК",
-   "row": {
-    "name": "EUR",
-    "period": "2026-12-23",
-    "value": 496.52,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "previous": null,
-   "delta": ""
-  },
-  {
-   "day": "2026-12-22",
-   "source": "НБРК",
-   "row": {
-    "name": "CNY",
-    "period": "2026-12-23",
-    "value": 69.22,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "previous": null,
-   "delta": ""
-  },
-  {
-   "day": "2026-12-22",
-   "source": "НБРК",
-   "row": {
-    "name": "RUB",
-    "period": "2026-12-23",
-    "value": 5.61,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "previous": null,
-   "delta": ""
-  },
-  {
-   "day": "2026-12-22",
-   "source": "БНС",
-   "row": {
-    "name": "Население",
-    "period": "1 ноября 2026",
-    "value": 20646602.0,
-    "unit": "чел.",
-    "url": "https://stat.gov.kz/ru/"
-   },
-   "previous": null,
-   "delta": ""
-  },
-  {
-   "day": "2026-12-22",
-   "source": "БНС",
-   "row": {
-    "name": "ИПЦ годовой",
-    "period": "ноябрь 2026",
-    "value": 109.2,
-    "unit": "%",
-    "url": "https://stat.gov.kz/ru/"
-   },
-   "previous": null,
-   "delta": ""
-  },
-  {
-   "day": "2026-12-22",
-   "source": "БНС",
-   "row": {
-    "name": "Безработица",
-    "period": "III квартал 2026",
-    "value": 4.5,
-    "unit": "%",
-    "url": "https://stat.gov.kz/ru/"
-   },
-   "previous": null,
-   "delta": ""
-  },
-  {
-   "day": "2026-12-22",
-   "source": "Новости БНС",
-   "row": {
-    "name": "Промышленное производство за январь-ноябрь 2026 года выросло на 4,1%",
-    "url": "https://stat.gov.kz/ru/news/promyshlennoe-proizvodstvo-za-yanvar-noyabr-2026-goda-vyroslo-na-4-1/"
-   },
-   "previous": null,
-   "delta": ""
-  },
-  {
-   "day": "2026-12-22",
-   "source": "Новости БНС",
-   "row": {
-    "name": "Впервые поступившие на госслужбу сотрудники приняли присягу",
-    "url": "https://stat.gov.kz/ru/news/vpervye-postupivshie-na-gossluzhbu-sotrudniki-prinyali-prisyagu-/"
-   },
-   "previous": null,
-   "delta": ""
-  },
-  {
-   "day": "2026-12-22",
-   "source": "Новости БНС",
-   "row": {
-    "name": "165 тыс. единиц автотранспортных средств поставлено на учет в ноябре",
-    "url": "https://stat.gov.kz/ru/news/165-tys-edinits-avtotransportnykh-sredstv-postavleno-na-uchet-v-noyabre/"
-   },
-   "previous": null,
-   "delta": ""
-  },
-  {
-   "day": "2026-12-22",
-   "source": "Новости БНС",
-   "row": {
-    "name": "Сотрудница Бюро стала обладателем номинации «Читающий государственный служащий»",
-    "url": "https://stat.gov.kz/ru/news/sotrudnitsa-byuro-stala-obladatelem-nominatsii-chitayushchiy-gosudarstvennyy-sluzhashchiy/"
-   },
-   "previous": null,
-   "delta": ""
-  },
-  {
-   "day": "2026-12-22",
-   "source": "Halyk",
-   "row": {
-    "name": "Halyk · онлайн-кредит ИП · ГЭСВ",
-    "value": "27.5–46",
-    "unit": "%",
-    "url": "https://halykbank.kz/business/credit/onlainkredit-ip"
-   },
-   "previous": null,
-   "delta": ""
-  },
   {
    "day": "2026-12-23",
    "source": "Новости БНС",
@@ -816,12 +673,88 @@
    },
    "previous": null,
    "delta": ""
+  },
+  {
+   "day": "2026-12-29",
+   "source": "НБРК",
+   "row": {
+    "name": "USD",
+    "period": "2026-12-29",
+    "value": 456.13,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "USD",
+    "period": "2026-12-28",
+    "value": 456.73,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.13%"
+  },
+  {
+   "day": "2026-12-29",
+   "source": "НБРК",
+   "row": {
+    "name": "EUR",
+    "period": "2026-12-29",
+    "value": 487.28,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "EUR",
+    "period": "2026-12-28",
+    "value": 488.52,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.25%"
+  },
+  {
+   "day": "2026-12-29",
+   "source": "НБРК",
+   "row": {
+    "name": "CNY",
+    "period": "2026-12-29",
+    "value": 68.25,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "CNY",
+    "period": "2026-12-28",
+    "value": 68.36,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.16%"
+  },
+  {
+   "day": "2026-12-29",
+   "source": "НБРК",
+   "row": {
+    "name": "RUB",
+    "period": "2026-12-29",
+    "value": 5.54,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "RUB",
+    "period": "2026-12-28",
+    "value": 5.56,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-0.36%"
   }
  ],
  "errors": {
   "BCC": "доступ отклонён"
  },
- "day": "2026-12-28",
- "checked_at": "2026-12-28T19:23+05:00",
+ "day": "2026-12-29",
+ "checked_at": "2026-12-29T06:40+05:00",
  "fallbacks": {}
 }

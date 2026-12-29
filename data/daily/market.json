@@ -279,14 +279,14 @@
    "name": "Home Credit Bank",
    "url": "https://home.kz/ru",
    "legal": "АО \"Home Credit Bank\" (Дочерний банк АО \"ForteBank\")",
-   "detail": "Не удалось проверить сертификат TLS",
+   "detail": "Время ожидания истекло",
    "status": "Нет обновления",
    "checked": null,
    "links": {},
    "credit": {
     "day": "2026-12-29",
     "url": "https://home.kz/ru",
-    "status": "Не удалось проверить сертификат TLS"
+    "status": "Время ожидания истекло"
    }
   },
   {
