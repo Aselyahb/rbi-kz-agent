@@ -1,6 +1,25 @@
 {
  "day": "2026-12-30",
- "pending": 0,
+ "pending": 3,
  "total": 471,
- "items": []
+ "items": [
+  {
+   "bin": "050640002859",
+   "fingerprint": "dfec8f3f017646caa39e93e2a4c859ece046e80681707c4bdca09b76ce84d5d8",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "061040016396",
+   "fingerprint": "d16a8e110b80330cb7142f5e3f65d08baf901aeec59ad2c1aca633733ea5b263",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "120240021251",
+   "fingerprint": "3d291c2599e500d21b7a6293f92e5f88cfb599a20a23d6f7de0a296487e010f8",
+   "reason": "обновить анализ",
+   "employee_count": null
+  }
+ ]
 }
