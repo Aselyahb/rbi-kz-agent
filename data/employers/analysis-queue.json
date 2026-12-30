@@ -1,6 +1,6 @@
 {
- "day": "2026-12-29",
- "pending": 57,
+ "day": "2026-12-30",
+ "pending": 58,
  "total": 471,
  "items": [
   {
@@ -324,6 +324,12 @@
   {
    "bin": "080640010409",
    "fingerprint": "42e750676098d32ebe3c4eac640b2f48decf32f6ec02822e48de72a42a3c6726",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "130340018891",
+   "fingerprint": "c8d0545cb5bd8f6b64e61daa34bd60602382a5e479e08b6bb6749e16895d3ead",
    "reason": "обновить анализ",
    "employee_count": null
   },

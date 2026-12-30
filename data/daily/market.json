@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "day": "2026-12-29",
+ "day": "2026-12-30",
  "registry": "https://www.gov.kz/org/ardfm/financial-organizations/24?lang=ru",
- "registry_checked": "2026-12-29",
+ "registry_checked": "2026-12-30",
  "categories": [
   "Премиальное обслуживание",
   "Аванс до зарплаты",
@@ -30,7 +30,7 @@
    "checked": null,
    "links": {},
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://www.adcb.com/ru/kazakhstan/business/",
     "status": "HTTP 403 · сервер отказал в доступе"
    }
@@ -39,7 +39,7 @@
    "name": "Alatau City Bank",
    "url": "https://alataucitybank.kz/ru",
    "legal": "АО \"Alatau City Bank\"",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "links": {
     "Депозиты": {
      "title": "Депозиты",
@@ -51,7 +51,7 @@
       "ГЭСВ 12.75–12.81%",
       "ГЭСВ 14.87–14.93%"
      ],
-     "checked": "2026-12-29"
+     "checked": "2026-12-30"
     },
     "Карты": {
      "title": "Карты",
@@ -67,7 +67,7 @@
      "rates": [
       "ГЭСВ от 0,1% до 17,8%"
      ],
-     "checked": "2026-12-29"
+     "checked": "2026-12-30"
     },
     "Отделения": {
      "title": "Отделения",
@@ -93,7 +93,7 @@
    },
    "status": "Каталог найден",
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://alataucitybank.kz/business/ru/credits/online",
     "status": "ГЭСВ · сверить условия",
     "rates": [
@@ -102,7 +102,7 @@
     "product": "Онлайн-кредит для ИП",
     "products": [
      {
-      "day": "2026-12-29",
+      "day": "2026-12-30",
       "url": "https://alataucitybank.kz/business/ru/credits/online-too",
       "status": "ГЭСВ · сверить условия",
       "rates": [
@@ -111,7 +111,7 @@
       "product": "Онлайн-кредит для ТОО"
      },
      {
-      "day": "2026-12-29",
+      "day": "2026-12-30",
       "url": "https://alataucitybank.kz/business/ru/credits/light",
       "status": "ГЭСВ · сверить условия",
       "rates": [
@@ -120,7 +120,7 @@
       "product": "Бизнес Лайт"
      },
      {
-      "day": "2026-12-29",
+      "day": "2026-12-30",
       "url": "https://alataucitybank.kz/business/ru/credits/standard",
       "status": "ГЭСВ · сверить условия",
       "rates": [
@@ -140,7 +140,7 @@
    "checked": null,
    "links": {},
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://altynbank.kz/ru/business/kredity",
     "status": "Не удалось проверить сертификат TLS"
    }
@@ -149,7 +149,7 @@
    "name": "Bereke Bank",
    "url": "https://berekebank.kz/ru",
    "legal": "АО \"Bereke Bank\" (ДБ Lesha Bank LLC (Public))",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "links": {
     "Ипотека": {
      "title": "Ипотека",
@@ -161,7 +161,7 @@
      "rates": [
       "ГЭСВ от 33,80% до 45,80%"
      ],
-     "checked": "2026-12-29"
+     "checked": "2026-12-30"
     },
     "Карты": {
      "title": "Карта рассрочки Alğa",
@@ -174,7 +174,7 @@
       "ГЭСВ от 26,49% до 28,49%",
       "ГЭСВ от 29,94% до 32,51%"
      ],
-     "checked": "2026-12-29"
+     "checked": "2026-12-30"
     },
     "Зарплатные проекты": {
      "title": "Зарплатный проект",
@@ -189,7 +189,7 @@
       "ГЭСВ – 11,90%",
       "ГЭСВ — 7,20%"
      ],
-     "checked": "2026-12-29"
+     "checked": "2026-12-30"
     },
     "Премиальное обслуживание": {
      "title": "Акционный депозит",
@@ -240,7 +240,7 @@
    },
    "status": "Каталог найден",
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://berekebank.kz/ru/small_business/credits/classic",
     "status": "ГЭСВ не найдена в тексте продукта",
     "rates": []
@@ -250,7 +250,7 @@
    "name": "ForteBank",
    "url": "https://bank.forte.kz/ru",
    "legal": "АО \"ForteBank\"",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "links": {
     "Карты": {
      "title": "Карты Карты",
@@ -267,7 +267,7 @@
    },
    "status": "Каталог найден",
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://business.forte.kz/ru/declaration",
     "status": "ГЭСВ · сверить условия",
     "rates": [
@@ -279,21 +279,21 @@
    "name": "Home Credit Bank",
    "url": "https://home.kz/ru",
    "legal": "АО \"Home Credit Bank\" (Дочерний банк АО \"ForteBank\")",
-   "detail": "Время ожидания истекло",
+   "detail": "HTTP 403 · сервер отказал в доступе",
    "status": "Нет обновления",
    "checked": null,
    "links": {},
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://home.kz/ru",
-    "status": "Время ожидания истекло"
+    "status": "HTTP 403 · сервер отказал в доступе"
    }
   },
   {
    "name": "KMF Банк",
    "url": "https://kmf.kz/",
    "legal": "АО \"KMF Банк\"",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "links": {
     "Депозиты": {
      "title": "Депозиттер",
@@ -304,7 +304,7 @@
       "ЖТСМ 15,28%",
       "ЖТСМ 17,7%"
      ],
-     "checked": "2026-12-29"
+     "checked": "2026-12-30"
     },
     "Кредиты МСБ": {
      "title": "Кредиттер",
@@ -330,7 +330,7 @@
    },
    "status": "Каталог найден",
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://kmf.kz/business/kmf-biznes/",
     "status": "ГЭСВ · сверить условия",
     "rates": [
@@ -342,7 +342,7 @@
    "name": "Kaspi Bank",
    "url": "https://guide.kaspi.kz/client/ru",
    "legal": "АО \"Kaspi Bank\"",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "links": {
     "Цифровые сервисы": {
      "title": "Мобильное приложение",
@@ -371,19 +371,24 @@
    },
    "status": "Каталог найден",
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://guide.kaspi.kz/partner/ru/business_kredit/conditions/q4140",
-    "status": "ГЭСВ · сверить условия",
-    "rates": [
-     "ГЭСВ 46%"
-    ]
+    "status": "ГЭСВ не найдена в тексте продукта",
+    "rates": [],
+    "archive": {
+     "day": "2026-12-29",
+     "url": "https://guide.kaspi.kz/partner/ru/business_kredit/conditions/q4140",
+     "rates": [
+      "ГЭСВ 46%"
+     ]
+    }
    }
   },
   {
    "name": "Bank RBK",
    "url": "https://bankrbk.kz/ru",
    "legal": "АО \"Банк \"Bank RBK\"",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "links": {
     "Карты": {
      "title": "Открыть карту",
@@ -395,12 +400,12 @@
      "rates": [
       "ГЭСВ 18.60%"
      ],
-     "checked": "2026-12-29"
+     "checked": "2026-12-30"
     }
    },
    "status": "Каталог найден",
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://bankrbk.kz/ru",
     "status": "Страница кредита МСБ не найдена"
    }
@@ -414,7 +419,7 @@
    "checked": null,
    "links": {},
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://www.bcc.kz/business/loans/ip-online-credit/",
     "status": "доступ отклонён"
    }
@@ -423,7 +428,7 @@
    "name": "KZI Bank",
    "url": "https://www.kzibank.kz/ru",
    "legal": "АО \"ДОЧЕРНИЙ БАНК \"КАЗАХСТАН-ЗИРААТ ИНТЕРНЕШНЛ БАНК\"",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "links": {
     "Депозиты": {
      "title": "Депозиты",
@@ -441,7 +446,7 @@
    },
    "status": "Каталог найден",
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://www.kzibank.kz/ru/orleu---business-support-programs-in-kazakhstan",
     "status": "ГЭСВ не найдена в тексте продукта",
     "rates": []
@@ -456,7 +461,7 @@
    "checked": null,
    "links": {},
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://eubank.kz/ru/business-light",
     "status": "HTTP 403 · сервер отказал в доступе"
    }
@@ -470,7 +475,7 @@
    "checked": null,
    "links": {},
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://hcsbk.kz/ru/",
     "status": "HTTP 403 · сервер отказал в доступе"
    }
@@ -484,7 +489,7 @@
    "checked": null,
    "links": {},
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://www.adcb.com/ru/kazakhstan/business/financing/goods-murabaha",
     "status": "HTTP 403 · сервер отказал в доступе"
    }
@@ -493,7 +498,7 @@
    "name": "Заман-Банк",
    "url": "https://zamanbank.kz/",
    "legal": "АО \"Исламский банк \"Заман-Банк\"",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "links": {
     "Депозиты": {
      "title": "Депозиттер",
@@ -524,7 +529,7 @@
    },
    "status": "Каталог найден",
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://zamanbank.kz/business/business",
     "status": "Исламское финансирование · проверить наценку и условия",
     "rates": []
@@ -539,7 +544,7 @@
    "checked": null,
    "links": {},
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://bnkcommercialbank.kz/product-details/investmentPurposeRealEstateLoan",
     "status": "ГЭСВ · сверить условия",
     "rates": [
@@ -551,7 +556,7 @@
    "name": "Halyk Bank",
    "url": "https://halykbank.kz/ru",
    "legal": "АО \"Народный Банк Казахстана\"",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "links": {
     "Отделения": {
      "title": "Банк на карте",
@@ -563,7 +568,7 @@
      "rates": [
       "ГЭСВ от 28,70% до 45,89%"
      ],
-     "checked": "2026-12-29"
+     "checked": "2026-12-30"
     },
     "Ипотека": {
      "title": "Ипотека",
@@ -572,7 +577,7 @@
       "ГЭСВ от 7,24%",
       "ГЭСВ от 1,51% до 19,55%"
      ],
-     "checked": "2026-12-29"
+     "checked": "2026-12-30"
     },
     "Автокредиты": {
      "title": "Автокредит",
@@ -581,7 +586,7 @@
       "ГЭСВ от 4,10% до 7,50%",
       "ГЭСВ: от 13,75% до 14,50%"
      ],
-     "checked": "2026-12-29"
+     "checked": "2026-12-30"
     },
     "Депозиты": {
      "title": "Депозиты",
@@ -609,7 +614,7 @@
      "rates": [
       "ГЭСВ от 22,5%"
      ],
-     "checked": "2026-12-29"
+     "checked": "2026-12-30"
     },
     "Эквайринг": {
      "title": "Эквайринг",
@@ -624,16 +629,16 @@
      "url": "https://halykbank.kz/about/press_center",
      "articles": [
       {
+       "name": "Уведомление о закрытии текущих счетов юридических лиц и индивидуальных предпринимателей, на которых отсутствуют деньги более одного года 29.12.2026",
+       "url": "https://halykbank.kz/about/press_center/news/9743"
+      },
+      {
        "name": "Уведомление о проведении корпоративного события по ETF ARK Innovation 24.12.2026",
        "url": "https://halykbank.kz/about/press_center/news/9742"
       },
       {
        "name": "График проведения платежей в системе Onlinebank c 31 декабря 2026 по 5 января 2027 г. (по времени г. Астаны) 23.12.2026",
        "url": "https://halykbank.kz/about/press_center/news/9740"
-      },
-      {
-       "name": "Двадцать лет на Лондонской бирже: доверие, проверенное временем 17.12.2026",
-       "url": "https://halykbank.kz/about/press_center/news/9739"
       }
      ]
     },
@@ -644,7 +649,7 @@
    },
    "status": "Каталог найден",
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://halykbank.kz/business/credit/onlainkredit-ip",
     "status": "ГЭСВ · сверить условия",
     "rates": [
@@ -656,7 +661,7 @@
    "name": "Нурбанк",
    "url": "https://nurbank.kz/ru/",
    "legal": "АО \"Нурбанк\"",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "links": {
     "Карты": {
      "title": "Карта",
@@ -699,11 +704,11 @@
    },
    "status": "Каталог найден",
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://nurbank.kz/ru/legal/credits/smb-business/",
     "status": "ГЭСВ · сверить условия",
     "rates": [
-     "ГЭСВ от 25,6% до 34,0%"
+     "ГЭСВ от 24,81% до 31,64%"
     ]
    }
   },
@@ -711,11 +716,11 @@
    "name": "Ситибанк Казахстан",
    "url": "https://www.citigroup.com/global/about-us/global-presence/kazakhstan",
    "legal": "АО \"Ситибанк Казахстан\"",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "links": {},
    "status": "Нет распознанных ссылок",
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://www.citigroup.com/global/about-us/global-presence/kazakhstan",
     "status": "Страница кредита МСБ не найдена"
    }
@@ -724,7 +729,7 @@
    "name": "ICBC Алматы",
    "url": "https://www.kz.icbc.com.cn/ru/column/1438058492253847776.html",
    "legal": "АО \"Торгово-промышленный Банк Китая в Алматы\"",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "links": {
     "Новости": {
      "title": "Новости",
@@ -738,7 +743,7 @@
    },
    "status": "Каталог найден",
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://www.kz.icbc.com.cn/ru/column/1438058492253847776.html",
     "status": "Страница кредита МСБ не найдена"
    }
@@ -752,7 +757,7 @@
    "checked": null,
    "links": {},
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://business.bankffin.kz/?lang=ru",
     "status": "HTTP 403 · сервер отказал в доступе"
    }
@@ -761,7 +766,7 @@
    "name": "Шинхан Банк Казахстан",
    "url": "https://www.shinhan.kz/ru/",
    "legal": "АО \"Шинхан Банк Казахстан\"",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "links": {
     "Депозиты": {
      "title": "Вклады",
@@ -793,7 +798,7 @@
      "rates": [
       "ГЭСВ от 20,0% до 35,0%"
      ],
-     "checked": "2026-12-29"
+     "checked": "2026-12-30"
     },
     "Новости": {
      "title": "Все новости",
@@ -816,7 +821,7 @@
    },
    "status": "Каталог найден",
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://www.shinhan.kz/ru/yuridicheskim-litsam/kreditovanie/",
     "status": "ГЭСВ · сверить условия",
     "rates": [
@@ -828,7 +833,7 @@
    "name": "Банк Китая в Казахстане",
    "url": "https://www.bankofchina.com/kz/ru/",
    "legal": "АО ДБ \"Банк Китая в Казахстане\"",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "links": {
     "Депозиты": {
      "title": "Депозиты и счета",
@@ -854,7 +859,7 @@
    },
    "status": "Каталог найден",
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://www.bankofchina.com/kz/ru/cbservice/cb2/202608/t20260818_25686100.html",
     "status": "Индивидуальная ставка"
    }
@@ -863,7 +868,7 @@
    "name": "ВТБ Казахстан",
    "url": "https://www.vtb-bank.kz/",
    "legal": "ДО АО \"Банк ВТБ (Казахстан)\"",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "links": {
     "Премиальное обслуживание": {
      "title": "Private Banking",
@@ -913,7 +918,7 @@
       "ГЭСВ 25,28% – 35,48%",
       "ГЭСВ 26,87% – 37,18%"
      ],
-     "checked": "2026-12-29"
+     "checked": "2026-12-30"
     },
     "Новости": {
      "title": "Новости и пресс-релизы",
@@ -936,7 +941,7 @@
    },
    "status": "Каталог найден",
    "credit": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "url": "https://www.vtb-bank.kz/smallbusiness/kredity/kreditovanie-malogo-biznesa/",
     "status": "ГЭСВ · сверить условия",
     "rates": [
