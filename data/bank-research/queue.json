@@ -48,21 +48,6 @@
    "last_verified": null
   },
   {
-   "bank": "Kaspi Bank",
-   "legal": "АО \"Kaspi Bank\"",
-   "domains": [
-    "guide.kaspi.kz"
-   ],
-   "observations": [
-    {
-     "url": "https://guide.kaspi.kz/partner/ru/business_kredit/conditions/q4140",
-     "reason": "ГЭСВ не найдена в тексте продукта",
-     "day": "2026-12-30"
-    }
-   ],
-   "last_verified": null
-  },
-  {
    "bank": "Евразийский банк",
    "legal": "АО \"Евразийский банк\"",
    "domains": [
@@ -123,97 +108,6 @@
    "last_verified": null
   },
   {
-   "bank": "Altyn Bank",
-   "legal": "АО \"Altyn Bank\" (ДБ China Citic Bank Corporation Limited)",
-   "domains": [
-    "altynbank.kz"
-   ],
-   "observations": [
-    {
-     "url": "https://altynbank.kz/ru/business/kredity",
-     "reason": "Не удалось проверить сертификат TLS",
-     "day": "2026-12-30"
-    }
-   ],
-   "last_verified": "2026-12-29"
-  },
-  {
-   "bank": "Bereke Bank",
-   "legal": "АО \"Bereke Bank\" (ДБ Lesha Bank LLC (Public))",
-   "domains": [
-    "berekebank.kz"
-   ],
-   "observations": [
-    {
-     "url": "https://berekebank.kz/ru/small_business/credits/classic",
-     "reason": "ГЭСВ не найдена в тексте продукта",
-     "day": "2026-12-30"
-    }
-   ],
-   "last_verified": "2026-12-29"
-  },
-  {
-   "bank": "Freedom Bank",
-   "legal": "АО \"Фридом Банк Казахстан\"",
-   "domains": [
-    "bankffin.kz",
-    "business.bankffin.kz"
-   ],
-   "observations": [
-    {
-     "url": "https://business.bankffin.kz/?lang=ru",
-     "reason": "HTTP 403 · сервер отказал в доступе",
-     "day": "2026-12-30"
-    }
-   ],
-   "last_verified": "2026-12-29"
-  },
-  {
-   "bank": "ICBC Алматы",
-   "legal": "АО \"Торгово-промышленный Банк Китая в Алматы\"",
-   "domains": [
-    "kz.icbc.com.cn"
-   ],
-   "observations": [
-    {
-     "url": "https://www.kz.icbc.com.cn/ru/column/1438058492253847776.html",
-     "reason": "Страница кредита МСБ не найдена",
-     "day": "2026-12-30"
-    }
-   ],
-   "last_verified": "2026-12-29"
-  },
-  {
-   "bank": "KZI Bank",
-   "legal": "АО \"ДОЧЕРНИЙ БАНК \"КАЗАХСТАН-ЗИРААТ ИНТЕРНЕШНЛ БАНК\"",
-   "domains": [
-    "kzibank.kz"
-   ],
-   "observations": [
-    {
-     "url": "https://www.kzibank.kz/ru/orleu---business-support-programs-in-kazakhstan",
-     "reason": "ГЭСВ не найдена в тексте продукта",
-     "day": "2026-12-30"
-    }
-   ],
-   "last_verified": "2026-12-29"
-  },
-  {
-   "bank": "Банк Китая в Казахстане",
-   "legal": "АО ДБ \"Банк Китая в Казахстане\"",
-   "domains": [
-    "bankofchina.com"
-   ],
-   "observations": [
-    {
-     "url": "https://www.bankofchina.com/kz/ru/cbservice/cb2/202608/t20260818_25686100.html",
-     "reason": "Индивидуальная ставка",
-     "day": "2026-12-30"
-    }
-   ],
-   "last_verified": "2026-12-29"
-  },
-  {
    "bank": "Банк ЦентрКредит",
    "legal": "АО \"Банк ЦентрКредит\"",
    "domains": [
@@ -229,6 +123,112 @@
    "last_verified": "2026-12-29"
   },
   {
+   "bank": "Altyn Bank",
+   "legal": "АО \"Altyn Bank\" (ДБ China Citic Bank Corporation Limited)",
+   "domains": [
+    "altynbank.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://altynbank.kz/ru/business/kredity",
+     "reason": "Не удалось проверить сертификат TLS",
+     "day": "2026-12-30"
+    }
+   ],
+   "last_verified": "2026-12-30"
+  },
+  {
+   "bank": "Bereke Bank",
+   "legal": "АО \"Bereke Bank\" (ДБ Lesha Bank LLC (Public))",
+   "domains": [
+    "berekebank.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://berekebank.kz/ru/small_business/credits/classic",
+     "reason": "ГЭСВ не найдена в тексте продукта",
+     "day": "2026-12-30"
+    }
+   ],
+   "last_verified": "2026-12-30"
+  },
+  {
+   "bank": "Freedom Bank",
+   "legal": "АО \"Фридом Банк Казахстан\"",
+   "domains": [
+    "bankffin.kz",
+    "business.bankffin.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://business.bankffin.kz/?lang=ru",
+     "reason": "HTTP 403 · сервер отказал в доступе",
+     "day": "2026-12-30"
+    }
+   ],
+   "last_verified": "2026-12-30"
+  },
+  {
+   "bank": "ICBC Алматы",
+   "legal": "АО \"Торгово-промышленный Банк Китая в Алматы\"",
+   "domains": [
+    "kz.icbc.com.cn"
+   ],
+   "observations": [
+    {
+     "url": "https://www.kz.icbc.com.cn/ru/column/1438058492253847776.html",
+     "reason": "Страница кредита МСБ не найдена",
+     "day": "2026-12-30"
+    }
+   ],
+   "last_verified": "2026-12-30"
+  },
+  {
+   "bank": "KZI Bank",
+   "legal": "АО \"ДОЧЕРНИЙ БАНК \"КАЗАХСТАН-ЗИРААТ ИНТЕРНЕШНЛ БАНК\"",
+   "domains": [
+    "kzibank.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://www.kzibank.kz/ru/orleu---business-support-programs-in-kazakhstan",
+     "reason": "ГЭСВ не найдена в тексте продукта",
+     "day": "2026-12-30"
+    }
+   ],
+   "last_verified": "2026-12-30"
+  },
+  {
+   "bank": "Kaspi Bank",
+   "legal": "АО \"Kaspi Bank\"",
+   "domains": [
+    "guide.kaspi.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://guide.kaspi.kz/partner/ru/business_kredit/conditions/q4140",
+     "reason": "ГЭСВ не найдена в тексте продукта",
+     "day": "2026-12-30"
+    }
+   ],
+   "last_verified": "2026-12-30"
+  },
+  {
+   "bank": "Банк Китая в Казахстане",
+   "legal": "АО ДБ \"Банк Китая в Казахстане\"",
+   "domains": [
+    "bankofchina.com"
+   ],
+   "observations": [
+    {
+     "url": "https://www.bankofchina.com/kz/ru/cbservice/cb2/202608/t20260818_25686100.html",
+     "reason": "Индивидуальная ставка",
+     "day": "2026-12-30"
+    }
+   ],
+   "last_verified": "2026-12-30"
+  },
+  {
    "bank": "Заман-Банк",
    "legal": "АО \"Исламский банк \"Заман-Банк\"",
    "domains": [
@@ -241,7 +241,7 @@
      "day": "2026-12-30"
     }
    ],
-   "last_verified": "2026-12-29"
+   "last_verified": "2026-12-30"
   }
  ]
 }
