@@ -1,6 +1,49 @@
 {
  "day": "2026-12-31",
- "pending": 0,
+ "pending": 7,
  "total": 471,
- "items": []
+ "items": [
+  {
+   "bin": "941240000193",
+   "fingerprint": "c0d32fc3af9527b14868e761bb64d0db486fbfb59936a8b3608ff2b23b078234",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "101140000968",
+   "fingerprint": "e75ec21ee0bb24971170d41c89605d8ec3c94c1752aaeb11f232289ec5437f35",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "141240009625",
+   "fingerprint": "9433ff05998018a02ead6881e53e29df9735a5b4179c51d388f933d822f021df",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "150140002722",
+   "fingerprint": "8cdc8ab8b708610c7e5a28c97153725647aba68ea52b9c236ff6e80c707c95cf",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "160240028711",
+   "fingerprint": "f3300c217ef293ed304a3e2b4fccfcae66abca9f070f7753644a72f069f78f8f",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "160440023193",
+   "fingerprint": "396114595876c63623a819324d8424b558a9d0938fa95b3d7cd549d4e9aa471f",
+   "reason": "обновить анализ",
+   "employee_count": null
+  },
+  {
+   "bin": "160640008701",
+   "fingerprint": "4a48b39d953886d892a13a3ddcf04f5dedb1333c164917faa4718122322b4eb8",
+   "reason": "обновить анализ",
+   "employee_count": null
+  }
+ ]
 }
