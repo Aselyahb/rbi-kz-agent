@@ -2,40 +2,40 @@
  "region": "Республика Казахстан",
  "sources": {
   "НБРК": {
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "rows": [
     {
      "name": "USD",
-     "period": "2026-12-31",
-     "value": 452.45,
+     "period": "2027-01-01",
+     "value": 456.76,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     },
     {
      "name": "EUR",
-     "period": "2026-12-31",
-     "value": 480.05,
+     "period": "2027-01-01",
+     "value": 483.98,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     },
     {
      "name": "CNY",
-     "period": "2026-12-31",
-     "value": 67.92,
+     "period": "2027-01-01",
+     "value": 68.53,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     },
     {
      "name": "RUB",
-     "period": "2026-12-31",
-     "value": 5.44,
+     "period": "2027-01-01",
+     "value": 5.37,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     }
    ]
   },
   "БНС": {
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "rows": [
     {
      "name": "Население",
@@ -61,8 +61,18 @@
    ]
   },
   "Новости БНС": {
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "rows": [
+    {
+     "name": "Ізім-Сары, Іңкәр-Сезім, Ізбасқан и Абай-Нұр. Какие редкие имена давали детям в Казахстане в 2026 году",
+     "url": "https://stat.gov.kz/ru/news/izim-sary-i-k-r-sezim-izbas-an-i-abay-n-r-kakie-redkie-imena-davali-detyam-v-kazakhstane-v-2026-godu/",
+     "period": "2026-12-31"
+    },
+    {
+     "name": "Ключевые результаты развития национальной статистики в 2026 году",
+     "url": "https://stat.gov.kz/ru/news/klyuchevye-rezultaty-razvitiya-natsionalnoy-statistiki-v-2026-godu/",
+     "period": "2026-12-31"
+    },
     {
      "name": "Подведены итоги конкурса «Лидеры изменений»",
      "url": "https://stat.gov.kz/ru/news/podvedeny-itogi-konkursa-lidery-izmeneniy/",
@@ -102,16 +112,6 @@
      "name": "165 тыс. единиц автотранспортных средств поставлено на учет в ноябре",
      "url": "https://stat.gov.kz/ru/news/165-tys-edinits-avtotransportnykh-sredstv-postavleno-na-uchet-v-noyabre/",
      "period": "2026-12-21"
-    },
-    {
-     "name": "Сотрудница Бюро стала обладателем номинации «Читающий государственный служащий»",
-     "url": "https://stat.gov.kz/ru/news/sotrudnitsa-byuro-stala-obladatelem-nominatsii-chitayushchiy-gosudarstvennyy-sluzhashchiy/",
-     "period": "2026-12-21"
-    },
-    {
-     "name": "О выполнении строительных работ в январе-ноябре 2026 года",
-     "url": "https://stat.gov.kz/ru/news/o-vypolnenii-stroitelnykh-rabot-v-yanvare-noyabre-2026-goda/",
-     "period": "2026-12-18"
     }
    ]
   },
@@ -128,93 +128,6 @@
   }
  },
  "changes": [
-  {
-   "day": "2026-12-25",
-   "source": "НБРК",
-   "row": {
-    "name": "USD",
-    "period": "2026-12-25",
-    "value": 459.23,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "previous": {
-    "name": "USD",
-    "period": "2026-12-24",
-    "value": 461.66,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "delta": "-0.53%"
-  },
-  {
-   "day": "2026-12-25",
-   "source": "НБРК",
-   "row": {
-    "name": "EUR",
-    "period": "2026-12-25",
-    "value": 490.69,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "previous": {
-    "name": "EUR",
-    "period": "2026-12-24",
-    "value": 493.19,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "delta": "-0.51%"
-  },
-  {
-   "day": "2026-12-25",
-   "source": "НБРК",
-   "row": {
-    "name": "CNY",
-    "period": "2026-12-25",
-    "value": 68.76,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "previous": {
-    "name": "CNY",
-    "period": "2026-12-24",
-    "value": 68.88,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "delta": "-0.17%"
-  },
-  {
-   "day": "2026-12-25",
-   "source": "НБРК",
-   "row": {
-    "name": "RUB",
-    "period": "2026-12-25",
-    "value": 5.57,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "previous": {
-    "name": "RUB",
-    "period": "2026-12-24",
-    "value": 5.58,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "delta": "-0.18%"
-  },
-  {
-   "day": "2026-12-25",
-   "source": "Новости БНС",
-   "row": {
-    "name": "Для казахстанцев строится больше жилья",
-    "url": "https://stat.gov.kz/ru/news/v-kazakhstane-vvedeno-17-4-mln-kvadratnykh-metrov-zhilya-/",
-    "period": "2026-12-25"
-   },
-   "previous": null,
-   "delta": ""
-  },
   {
    "day": "2026-12-26",
    "source": "НБРК",
@@ -714,12 +627,111 @@
     "url": "https://nationalbank.kz/rss/rates_all.xml"
    },
    "delta": "-1.09%"
+  },
+  {
+   "day": "2027-01-01",
+   "source": "НБРК",
+   "row": {
+    "name": "USD",
+    "period": "2027-01-01",
+    "value": 456.76,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "USD",
+    "period": "2026-12-31",
+    "value": 452.45,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "+0.95%"
+  },
+  {
+   "day": "2027-01-01",
+   "source": "НБРК",
+   "row": {
+    "name": "EUR",
+    "period": "2027-01-01",
+    "value": 483.98,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "EUR",
+    "period": "2026-12-31",
+    "value": 480.05,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "+0.82%"
+  },
+  {
+   "day": "2027-01-01",
+   "source": "НБРК",
+   "row": {
+    "name": "CNY",
+    "period": "2027-01-01",
+    "value": 68.53,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "CNY",
+    "period": "2026-12-31",
+    "value": 67.92,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "+0.90%"
+  },
+  {
+   "day": "2027-01-01",
+   "source": "НБРК",
+   "row": {
+    "name": "RUB",
+    "period": "2027-01-01",
+    "value": 5.37,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "RUB",
+    "period": "2026-12-31",
+    "value": 5.44,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "-1.29%"
+  },
+  {
+   "day": "2027-01-01",
+   "source": "Новости БНС",
+   "row": {
+    "name": "Ізім-Сары, Іңкәр-Сезім, Ізбасқан и Абай-Нұр. Какие редкие имена давали детям в Казахстане в 2026 году",
+    "url": "https://stat.gov.kz/ru/news/izim-sary-i-k-r-sezim-izbas-an-i-abay-n-r-kakie-redkie-imena-davali-detyam-v-kazakhstane-v-2026-godu/",
+    "period": "2026-12-31"
+   },
+   "previous": null,
+   "delta": ""
+  },
+  {
+   "day": "2027-01-01",
+   "source": "Новости БНС",
+   "row": {
+    "name": "Ключевые результаты развития национальной статистики в 2026 году",
+    "url": "https://stat.gov.kz/ru/news/klyuchevye-rezultaty-razvitiya-natsionalnoy-statistiki-v-2026-godu/",
+    "period": "2026-12-31"
+   },
+   "previous": null,
+   "delta": ""
   }
  ],
  "errors": {
+  "Halyk": "HTTP Error 403: Forbidden",
   "BCC": "доступ отклонён"
  },
- "day": "2026-12-31",
- "checked_at": "2026-12-31T06:42+05:00",
+ "day": "2027-01-01",
+ "checked_at": "2027-01-01T05:56+05:00",
  "fallbacks": {}
 }
