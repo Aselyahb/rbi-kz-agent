@@ -2,32 +2,32 @@
  "region": "Республика Казахстан",
  "sources": {
   "НБРК": {
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "rows": [
     {
      "name": "USD",
-     "period": "2027-01-01",
+     "period": "2027-01-02",
      "value": 456.76,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     },
     {
      "name": "EUR",
-     "period": "2027-01-01",
+     "period": "2027-01-02",
      "value": 483.98,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     },
     {
      "name": "CNY",
-     "period": "2027-01-01",
+     "period": "2027-01-02",
      "value": 68.53,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
     },
     {
      "name": "RUB",
-     "period": "2027-01-01",
+     "period": "2027-01-02",
      "value": 5.37,
      "unit": "₸ за 1",
      "url": "https://nationalbank.kz/rss/rates_all.xml"
@@ -35,7 +35,7 @@
    ]
   },
   "БНС": {
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "rows": [
     {
      "name": "Население",
@@ -61,7 +61,7 @@
    ]
   },
   "Новости БНС": {
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "rows": [
     {
      "name": "Ізім-Сары, Іңкәр-Сезім, Ізбасқан и Абай-Нұр. Какие редкие имена давали детям в Казахстане в 2026 году",
@@ -128,93 +128,6 @@
   }
  },
  "changes": [
-  {
-   "day": "2026-12-26",
-   "source": "НБРК",
-   "row": {
-    "name": "USD",
-    "period": "2026-12-26",
-    "value": 456.73,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "previous": {
-    "name": "USD",
-    "period": "2026-12-25",
-    "value": 459.23,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "delta": "-0.54%"
-  },
-  {
-   "day": "2026-12-26",
-   "source": "НБРК",
-   "row": {
-    "name": "EUR",
-    "period": "2026-12-26",
-    "value": 488.52,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "previous": {
-    "name": "EUR",
-    "period": "2026-12-25",
-    "value": 490.69,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "delta": "-0.44%"
-  },
-  {
-   "day": "2026-12-26",
-   "source": "НБРК",
-   "row": {
-    "name": "CNY",
-    "period": "2026-12-26",
-    "value": 68.36,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "previous": {
-    "name": "CNY",
-    "period": "2026-12-25",
-    "value": 68.76,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "delta": "-0.58%"
-  },
-  {
-   "day": "2026-12-26",
-   "source": "НБРК",
-   "row": {
-    "name": "RUB",
-    "period": "2026-12-26",
-    "value": 5.56,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "previous": {
-    "name": "RUB",
-    "period": "2026-12-25",
-    "value": 5.57,
-    "unit": "₸ за 1",
-    "url": "https://nationalbank.kz/rss/rates_all.xml"
-   },
-   "delta": "-0.18%"
-  },
-  {
-   "day": "2026-12-26",
-   "source": "Новости БНС",
-   "row": {
-    "name": "В Бюро провели правовое обучение по вопросам рассмотрения обращений граждан",
-    "url": "https://stat.gov.kz/ru/news/v-byuro-proveli-pravovoe-obuchenie-po-voprosam-rassmotreniya-obrashcheniy-grazhdan/",
-    "period": "2026-12-25"
-   },
-   "previous": null,
-   "delta": ""
-  },
   {
    "day": "2026-12-27",
    "source": "НБРК",
@@ -725,13 +638,89 @@
    },
    "previous": null,
    "delta": ""
+  },
+  {
+   "day": "2027-01-02",
+   "source": "НБРК",
+   "row": {
+    "name": "USD",
+    "period": "2027-01-02",
+    "value": 456.76,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "USD",
+    "period": "2027-01-01",
+    "value": 456.76,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "+0.00%"
+  },
+  {
+   "day": "2027-01-02",
+   "source": "НБРК",
+   "row": {
+    "name": "EUR",
+    "period": "2027-01-02",
+    "value": 483.98,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "EUR",
+    "period": "2027-01-01",
+    "value": 483.98,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "+0.00%"
+  },
+  {
+   "day": "2027-01-02",
+   "source": "НБРК",
+   "row": {
+    "name": "CNY",
+    "period": "2027-01-02",
+    "value": 68.53,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "CNY",
+    "period": "2027-01-01",
+    "value": 68.53,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "+0.00%"
+  },
+  {
+   "day": "2027-01-02",
+   "source": "НБРК",
+   "row": {
+    "name": "RUB",
+    "period": "2027-01-02",
+    "value": 5.37,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "previous": {
+    "name": "RUB",
+    "period": "2027-01-01",
+    "value": 5.37,
+    "unit": "₸ за 1",
+    "url": "https://nationalbank.kz/rss/rates_all.xml"
+   },
+   "delta": "+0.00%"
   }
  ],
  "errors": {
   "Halyk": "HTTP Error 403: Forbidden",
   "BCC": "доступ отклонён"
  },
- "day": "2027-01-01",
- "checked_at": "2027-01-01T06:50+05:00",
+ "day": "2027-01-02",
+ "checked_at": "2027-01-02T05:52+05:00",
  "fallbacks": {}
 }

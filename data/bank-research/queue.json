@@ -1,5 +1,5 @@
 {
- "day": "2027-01-01",
+ "day": "2027-01-02",
  "total": 17,
  "items": [
   {
@@ -12,7 +12,7 @@
     {
      "url": "https://www.adcb.com/ru/kazakhstan/business/",
      "reason": "HTTP 403 · сервер отказал в доступе",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": null
@@ -27,7 +27,7 @@
     {
      "url": "https://bankrbk.kz/ru",
      "reason": "Страница кредита МСБ не найдена",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": null
@@ -42,7 +42,7 @@
     {
      "url": "https://halykbank.kz/business/credit/onlainkredit-ip",
      "reason": "HTTP 403 · сервер отказал в доступе",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": null
@@ -57,7 +57,7 @@
     {
      "url": "https://home.kz/ru",
      "reason": "HTTP 403 · сервер отказал в доступе",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": null
@@ -72,7 +72,7 @@
     {
      "url": "https://eubank.kz/ru/business-light",
      "reason": "HTTP 403 · сервер отказал в доступе",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": null
@@ -87,7 +87,7 @@
     {
      "url": "https://www.adcb.com/ru/kazakhstan/business/financing/goods-murabaha",
      "reason": "HTTP 403 · сервер отказал в доступе",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": null
@@ -102,7 +102,7 @@
     {
      "url": "https://hcsbk.kz/ru/",
      "reason": "HTTP 403 · сервер отказал в доступе",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": null
@@ -117,7 +117,7 @@
     {
      "url": "https://www.citigroup.com/global/about-us/global-presence/kazakhstan",
      "reason": "Страница кредита МСБ не найдена",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": null
@@ -132,7 +132,7 @@
     {
      "url": "https://altynbank.kz/ru/business/kredity",
      "reason": "Не удалось проверить сертификат TLS",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": "2027-01-01"
@@ -146,8 +146,8 @@
    "observations": [
     {
      "url": "https://berekebank.kz/ru/small_business/credits/classic",
-     "reason": "Время ожидания истекло",
-     "day": "2027-01-01"
+     "reason": "ГЭСВ не найдена в тексте продукта",
+     "day": "2027-01-02"
     }
    ],
    "last_verified": "2027-01-01"
@@ -163,7 +163,7 @@
     {
      "url": "https://business.bankffin.kz/?lang=ru",
      "reason": "HTTP 403 · сервер отказал в доступе",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": "2027-01-01"
@@ -178,7 +178,7 @@
     {
      "url": "https://www.kz.icbc.com.cn/ru/column/1438058492253847776.html",
      "reason": "Страница кредита МСБ не найдена",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": "2027-01-01"
@@ -193,7 +193,7 @@
     {
      "url": "https://www.kzibank.kz/ru/orleu---business-support-programs-in-kazakhstan",
      "reason": "ГЭСВ не найдена в тексте продукта",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": "2027-01-01"
@@ -208,7 +208,7 @@
     {
      "url": "https://guide.kaspi.kz/partner/ru/business_kredit/conditions/q4140",
      "reason": "ГЭСВ не найдена в тексте продукта",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": "2027-01-01"
@@ -223,7 +223,7 @@
     {
      "url": "https://www.bankofchina.com/kz/ru/cbservice/cb2/202608/t20260818_25686100.html",
      "reason": "Индивидуальная ставка",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": "2027-01-01"
@@ -238,7 +238,7 @@
     {
      "url": "https://www.bcc.kz/business/loans/ip-online-credit/",
      "reason": "доступ отклонён",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": "2027-01-01"
@@ -253,7 +253,7 @@
     {
      "url": "https://zamanbank.kz/business/business",
      "reason": "Исламское финансирование · проверить наценку и условия",
-     "day": "2027-01-01"
+     "day": "2027-01-02"
     }
    ],
    "last_verified": "2027-01-01"
