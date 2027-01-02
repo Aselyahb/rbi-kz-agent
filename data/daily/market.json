@@ -539,17 +539,21 @@
    "name": "BNK Commercial Bank",
    "url": "https://eq.bnkcommercialbank.kz/landing",
    "legal": "АО \"Коммерческий Банк БиЭнКей\"",
-   "detail": "нет содержимого",
+   "detail": "Время ожидания истекло",
    "status": "Нет обновления",
    "checked": null,
    "links": {},
    "credit": {
     "day": "2027-01-02",
     "url": "https://bnkcommercialbank.kz/product-details/investmentPurposeRealEstateLoan",
-    "status": "ГЭСВ · сверить условия",
-    "rates": [
-     "ГЭСВ от 27.64% до 29.26%"
-    ]
+    "status": "Время ожидания истекло",
+    "archive": {
+     "day": "2027-01-02",
+     "url": "https://bnkcommercialbank.kz/product-details/investmentPurposeRealEstateLoan",
+     "rates": [
+      "ГЭСВ от 27.64% до 29.26%"
+     ]
+    }
    }
   },
   {

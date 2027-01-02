@@ -1,6 +1,6 @@
 {
  "day": "2027-01-02",
- "total": 17,
+ "total": 18,
  "items": [
   {
    "bank": "ADCB Kazakhstan",
@@ -12,6 +12,22 @@
     {
      "url": "https://www.adcb.com/ru/kazakhstan/business/",
      "reason": "HTTP 403 · сервер отказал в доступе",
+     "day": "2027-01-02"
+    }
+   ],
+   "last_verified": null
+  },
+  {
+   "bank": "BNK Commercial Bank",
+   "legal": "АО \"Коммерческий Банк БиЭнКей\"",
+   "domains": [
+    "bnkcommercialbank.kz",
+    "eq.bnkcommercialbank.kz"
+   ],
+   "observations": [
+    {
+     "url": "https://bnkcommercialbank.kz/product-details/investmentPurposeRealEstateLoan",
+     "reason": "Время ожидания истекло",
      "day": "2027-01-02"
     }
    ],
